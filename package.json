@@ -1,0 +1,9 @@
+{
+	"name": "virev-sdk-python",
+	"version": "0.0.0",
+	"private": true,
+	"description": "Workspace entry so turbo runs the Python SDK's unit tests in CI; the package itself is pyproject.toml.",
+	"scripts": {
+		"test": "bash scripts/test.sh"
+	}
+}

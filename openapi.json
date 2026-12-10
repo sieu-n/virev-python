@@ -1,0 +1,5686 @@
+{
+	"openapi": "3.0.3",
+	"info": {
+		"title": "Social media data API reference",
+		"version": "5.0.0",
+		"description": "Profiles, posts, comments and ads from Instagram, TikTok, TikTok Shop, YouTube, LinkedIn, Facebook, the Meta Ad Library, Xiaohongshu, and Douyin, plus emails and Instagram DMs. A profile read costs $0.50 per 1,000 profiles, and a call that fails costs nothing.\n\n## Your first call\n\n1. [Sign up](/sign-up) and top up $1. Your balance becomes $5.\n2. Copy your `kb_live_…` key from [API keys](/dashboard/keys). Keep it on your server, never in browser or app code.\n3. Send the key in the `Authorization: Bearer` header.\n\n```bash\ncurl \"https://api.virev.ai/v1/instagram/web_profile_info?handle=mrbeast\" \\\n  -H \"Authorization: Bearer $VIREV_API_KEY\"\n```\n\nEvery answer is `{ data, meta }`. `meta` holds the cost, your balance after the call and a `request_id`, which also comes in the `X-Request-Id` header.\n\n```json\n{\n  \"data\": { \"...\": \"operation payload\" },\n  \"meta\": {\n    \"cost\": \"$0.0002\",\n    \"balance\": \"$4.9998\",\n    \"request_id\": \"req_de5f6bdc8ee143b29e5533ec34728e50\"\n  }\n}\n```\n\n## Errors\n\nNo error is billed. Each one answers an HTTP status and `{ \"error\": { \"code\", \"message\", \"request_id\" } }`.\n\n- `invalid_request` (400): A required parameter is missing or malformed.\n- `invalid_api_key` (401): The API key is missing, malformed or revoked.\n- `key_expired` (401): The API key passed its expiry date. Create a new key under [API keys](/dashboard/keys).\n- `key_deactivated` (401): Someone in your organization deactivated the API key. Activate it under [API keys](/dashboard/keys), or use another key.\n- `insufficient_balance` (402): Your balance is below this call's price. Top up, then retry.\n- `account_unavailable` (403): The platform does not show this account to the public, because it is private, hidden, restricted or gone. Do not retry.\n- `not_found` (404): The profile, advertiser or crawled page was not found.\n- `job_not_found` (404): The job id does not exist, has expired or belongs to another account.\n- `not_cached` (404): `cached=cache_only` found nothing saved for these arguments. Call again with `cached=auto` to fetch it.\n- `pipeline_paused` (409): Web search is paused on our side. Retry later.\n- `gone` (410): The path is retired. The message names the path that replaced it.\n- `target_tls_failed`, `target_refused`, `target_unreachable`, `target_unavailable` (424): The site a web scraping call asked for failed, and the code says how.\n- `rate_limit_exceeded` (429): Your organization passed its per-minute limit. Wait for `Retry-After`.\n- `rate_limited` (429): The platform slowed this read. Retry after `Retry-After`.\n- `upstream_error` (502 or 504): The platform read failed or timed out.\n- `scrape_blocked` (502): The platform blocked this read. Retry it.\n- `proxy_provider_down` (503): Live reads are down on our side. Retry after `Retry-After`.\n- `source_paused` (503): This source is paused. Retry later, after `Retry-After` if it is sent.\n- `profile_unreadable` (503): The email finder could not read the account in time. Retry, or use the thorough level, which waits longer.\n- `auth_unavailable`, `rate_limit_unavailable` or `billing_unavailable` (503): We could not check the key, count the call or confirm the charge, so no data came back. Retry.\n\nInstagram DM calls answer more codes of their own, and each message says what to do next.\n\n## Rate limits\n\nEach organization gets 300 requests per minute, shared by all its API keys. Every response carries `X-RateLimit-Limit`, `X-RateLimit-Remaining` and `X-RateLimit-Reset`. On a `429`, wait for the `Retry-After` header before you retry.\n\n## Media URLs\n\nImage and video URLs from a live read expire, often within hours. A stored answer swaps expired image URLs for our copy, which works for at least 7 days with no API key. Video URLs are not copied and may expire."
+	},
+	"servers": [
+		{
+			"url": "/",
+			"description": "Current environment"
+		},
+		{
+			"url": "https://api.virev.ai",
+			"description": "Production"
+		}
+	],
+	"paths": {
+		"/v2/instagram/creator": {
+			"get": {
+				"tags": ["Instagram API"],
+				"operationId": "v2InstagramCreator",
+				"summary": "Creator",
+				"x-dashboard-cost": "$0.034867",
+				"x-definition": "src/lib/v2/catalog.ts",
+				"x-example-query": {
+					"handle": "mrbeast",
+					"include": "account,posts:36,followers:36,following:36,email,ai,similar,tagged:36,highlights,about"
+				},
+				"x-link-patterns": {
+					"input": "handle",
+					"patterns": ["^(https?://)?((www|m|web|mobile)\\.)?instagram\\.com/[\\w.]+/?([?#].*)?$"],
+					"priority": 1000000
+				},
+				"description": "One Instagram account: pick its details, posts, followers, email, AI profile and more.\n\nA list part takes a count, such as `posts:200`, and `email:thorough` also reads linked accounts and guessed sites, within about 30 s.",
+				"security": [
+					{
+						"bearerAuth": []
+					}
+				],
+				"parameters": [
+					{
+						"name": "handle",
+						"in": "query",
+						"required": true,
+						"description": "Instagram handle, `@handle` or profile URL.",
+						"schema": {
+							"type": "string"
+						},
+						"example": "mrbeast"
+					},
+					{
+						"name": "include",
+						"in": "query",
+						"required": false,
+						"description": "The parts to read, as a comma list, each written `<part>[:<setting>][:raw][@<max_age>]`. Default `account,posts`.\n- `account` Account details: Followers, following, posts count, bio, links and flags. $0.0002. Takes `account:raw`. Default.\n- `posts` Posts: The latest posts and reels, newest first, with their counts. $0.17 per 1,000 distinct posts. With no count it reads 208 posts (about 58 s); a call answers up to 297 (about 75 s) and runs a larger count as a job. Takes `posts_since` and `posts_until`. Takes `posts:raw`. Default.\n- `followers` Followers: The accounts that follow it. Instagram lists about 50 followers of a large account and all of a smaller one. $0.04 per 1,000 distinct followers. With no count it reads 84 followers (about 50 s); a call answers up to 483 (about 288 s) and runs a larger count as a job. On a small list, a later page can repeat accounts an earlier page returned. A /v1 call bills every row it returns, repeats included. A v2 call with a count returns and bills each account once, also in the job that reads on after the call. Takes `followers:raw`.\n- `following` Following: The accounts it follows. $0.02 per 1,000 distinct accounts. With no count it reads 188 accounts (about 50 s); a call answers up to 1,081 (about 288 s) and runs a larger count as a job. On a small list, a later page can repeat accounts an earlier page returned. A /v1 call bills every row it returns, repeats included. A v2 call with a count returns and bills each account once, also in the job that reads on after the call. Takes `following:raw`.\n- `email` Email: The best business email we find for the account, from its bio, links and sibling accounts. An answer with no email is not billed. $0.0200.\n- `ai` AI profile: Niche, audience, brand fit and a summary, read from cache or made fresh. $0.0500.\n- `similar` Similar accounts: The accounts Instagram suggests next to this one. $0.0001. Takes `similar:raw`.\n- `tagged` Tagged posts: The posts other accounts tagged it in. $0.72 per 10,000 distinct posts. With no count it reads 222 posts (about 58 s); a call answers up to 693 (about 173 s) and runs a larger count as a job. Takes `tagged:raw`.\n- `highlights` Story highlights: The account's story highlights. $0.0001. Takes `highlights:raw`.\n- `about` About this account: Join date, country and former usernames. $0.0100. Takes `about:raw`.",
+						"schema": {
+							"type": "string",
+							"default": "account,posts"
+						},
+						"examples": {
+							"default": {
+								"value": "account,posts:36,followers:36,following:36,email,ai,similar,tagged:36,highlights,about",
+								"x-disabled": true
+							}
+						}
+					},
+					{
+						"name": "max_age",
+						"in": "query",
+						"required": false,
+						"description": "How old a saved read may be. `0` always reads live, `24h` (default, also `86400`) answers a read saved in the last 24 hours and reads live past that, `any` answers saved reads only. It applies to every part except a raw part, which reads live, and the AI profile, which keeps its own saved profile; the email part keeps a find for 21 days under `24h`. `<part>@<max_age>` in `include` sets one part apart.",
+						"schema": {
+							"type": "string",
+							"enum": ["0", "24h", "any"],
+							"default": "24h"
+						},
+						"examples": {
+							"default": {
+								"value": "24h",
+								"x-disabled": true
+							}
+						}
+					},
+					{
+						"name": "files",
+						"in": "query",
+						"required": false,
+						"description": "The files to host, as a comma list of `thumbnail`, `image`, `video`: an account’s profile picture, a post’s cover, its pictures at full size or its video. We save each listed file of the included parts and link it under the item’s `files`, and each link works for 7 to 8 days. The call bills the saved files by their size. Leave `files` off and download each file yourself from the platform links in the answer.",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"name": "cursor",
+						"in": "query",
+						"required": false,
+						"description": "The `next_cursor` of an earlier answer, with `include` naming that one list.",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"name": "posts_since",
+						"in": "query",
+						"required": false,
+						"description": "Keep `posts` to items on or after this date: `2025-09-01` or an RFC3339 time with a zone. The read ends at the count or this date, whichever it reaches first.",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"name": "posts_until",
+						"in": "query",
+						"required": false,
+						"description": "Keep `posts` to items on or before this date; `2025-09-30` covers that whole day in UTC.",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"name": "callback_url",
+						"in": "query",
+						"required": false,
+						"description": "An HTTPS URL that gets one POST when a crawl job this call started ends, with the job and its cost. It applies to each list whose rest runs as a job; a call that starts none ignores it. Send the POST’s Authorization in the `Callback-Authorization` header.",
+						"schema": {
+							"type": "string",
+							"format": "uri"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Each included part under its key in `data`, and the total cost in `meta`. A list whose count is past what one call answers holds the items that fit, and `jobs` names the crawl job that reads the rest.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": ["data", "meta"],
+									"properties": {
+										"data": {
+											"type": "object",
+											"properties": {
+												"account": {
+													"anyOf": [
+														{
+															"$ref": "#/components/schemas/Profile"
+														},
+														{
+															"type": "object",
+															"additionalProperties": true
+														}
+													],
+													"description": "Account details",
+													"nullable": true
+												},
+												"posts": {
+													"type": "object",
+													"required": ["items", "next_cursor", "has_more"],
+													"properties": {
+														"items": {
+															"type": "array",
+															"items": {
+																"$ref": "#/components/schemas/Post"
+															}
+														},
+														"next_cursor": {
+															"type": "string",
+															"nullable": true,
+															"description": "Send it as `cursor`, with `include` naming this list, to read on."
+														},
+														"has_more": {
+															"type": "boolean"
+														},
+														"resumes_at": {
+															"type": "string",
+															"format": "date-time",
+															"nullable": true,
+															"description": "Set when the list stopped because every source that reads it has used its pages for the day: when it can read on from `next_cursor`."
+														}
+													},
+													"nullable": true,
+													"description": "Posts"
+												},
+												"followers": {
+													"type": "object",
+													"required": ["items", "next_cursor", "has_more"],
+													"properties": {
+														"items": {
+															"type": "array",
+															"items": {
+																"$ref": "#/components/schemas/Account"
+															}
+														},
+														"next_cursor": {
+															"type": "string",
+															"nullable": true,
+															"description": "Send it as `cursor`, with `include` naming this list, to read on."
+														},
+														"has_more": {
+															"type": "boolean"
+														},
+														"resumes_at": {
+															"type": "string",
+															"format": "date-time",
+															"nullable": true,
+															"description": "Set when the list stopped because every source that reads it has used its pages for the day: when it can read on from `next_cursor`."
+														}
+													},
+													"nullable": true,
+													"description": "Followers"
+												},
+												"following": {
+													"type": "object",
+													"required": ["items", "next_cursor", "has_more"],
+													"properties": {
+														"items": {
+															"type": "array",
+															"items": {
+																"$ref": "#/components/schemas/Account"
+															}
+														},
+														"next_cursor": {
+															"type": "string",
+															"nullable": true,
+															"description": "Send it as `cursor`, with `include` naming this list, to read on."
+														},
+														"has_more": {
+															"type": "boolean"
+														},
+														"resumes_at": {
+															"type": "string",
+															"format": "date-time",
+															"nullable": true,
+															"description": "Set when the list stopped because every source that reads it has used its pages for the day: when it can read on from `next_cursor`."
+														}
+													},
+													"nullable": true,
+													"description": "Following"
+												},
+												"email": {
+													"$ref": "#/components/schemas/ContactFindResult",
+													"nullable": true,
+													"description": "Email"
+												},
+												"ai": {
+													"$ref": "#/components/schemas/EnrichmentResponseData",
+													"nullable": true,
+													"description": "AI profile"
+												},
+												"similar": {
+													"anyOf": [
+														{
+															"type": "array",
+															"items": {
+																"$ref": "#/components/schemas/Account"
+															}
+														},
+														{
+															"type": "object",
+															"additionalProperties": true
+														}
+													],
+													"description": "Similar accounts",
+													"nullable": true
+												},
+												"tagged": {
+													"type": "object",
+													"required": ["items", "next_cursor", "has_more"],
+													"properties": {
+														"items": {
+															"type": "array",
+															"items": {
+																"$ref": "#/components/schemas/Post"
+															}
+														},
+														"next_cursor": {
+															"type": "string",
+															"nullable": true,
+															"description": "Send it as `cursor`, with `include` naming this list, to read on."
+														},
+														"has_more": {
+															"type": "boolean"
+														},
+														"resumes_at": {
+															"type": "string",
+															"format": "date-time",
+															"nullable": true,
+															"description": "Set when the list stopped because every source that reads it has used its pages for the day: when it can read on from `next_cursor`."
+														}
+													},
+													"nullable": true,
+													"description": "Tagged posts"
+												},
+												"highlights": {
+													"anyOf": [
+														{
+															"type": "array",
+															"items": {
+																"$ref": "#/components/schemas/Highlight"
+															}
+														},
+														{
+															"type": "object",
+															"additionalProperties": true
+														}
+													],
+													"description": "Story highlights",
+													"nullable": true
+												},
+												"about": {
+													"anyOf": [
+														{
+															"$ref": "#/components/schemas/About"
+														},
+														{
+															"type": "object",
+															"additionalProperties": true
+														}
+													],
+													"description": "About this account",
+													"nullable": true
+												}
+											}
+										},
+										"meta": {
+											"$ref": "#/components/schemas/V2Meta"
+										},
+										"errors": {
+											"type": "array",
+											"description": "Present when a part failed. Each failed part is not billed.",
+											"items": {
+												"$ref": "#/components/schemas/V2PartError"
+											}
+										},
+										"jobs": {
+											"type": "array",
+											"description": "Present when a list’s count is past what one call answers. The list in `data` holds the items this call answered, and each job here reads the rest of its `part`.",
+											"items": {
+												"allOf": [
+													{
+														"$ref": "#/components/schemas/V2Job"
+													},
+													{
+														"type": "object",
+														"required": ["part"],
+														"properties": {
+															"part": {
+																"type": "string",
+																"example": "posts"
+															}
+														}
+													}
+												]
+											}
+										}
+									}
+								}
+							}
+						}
+					},
+					"400": {
+						"$ref": "#/components/responses/InvalidRequest"
+					},
+					"401": {
+						"$ref": "#/components/responses/Unauthorized"
+					},
+					"402": {
+						"$ref": "#/components/responses/InsufficientBalance"
+					},
+					"403": {
+						"description": "Instagram does not show this account to the public: it is private, hidden or restricted, or it no longer exists. Retrying will not change the answer until the account changes. You are not charged.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelope"
+								}
+							}
+						}
+					},
+					"404": {
+						"description": "`cached=cache_only` found nothing saved for these arguments (`not_cached`; call again with `cached=auto` to fetch it), or the account, post, highlight, or location does not exist (`not_found`).",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelope"
+								}
+							}
+						}
+					},
+					"429": {
+						"$ref": "#/components/responses/RateLimitExceeded"
+					},
+					"502": {
+						"$ref": "#/components/responses/UpstreamError"
+					},
+					"503": {
+						"$ref": "#/components/responses/BillingUnavailable"
+					},
+					"504": {
+						"$ref": "#/components/responses/UpstreamTimeout"
+					}
+				}
+			}
+		},
+		"/v2/instagram/post": {
+			"get": {
+				"tags": ["Instagram API"],
+				"operationId": "v2InstagramPost",
+				"summary": "Post",
+				"x-dashboard-cost": "$0.002101",
+				"x-definition": "src/lib/v2/catalog.ts",
+				"x-example-query": {
+					"url": "DWl4ib2DhCY",
+					"include": "post,comments:36,likers"
+				},
+				"x-link-patterns": {
+					"input": "url",
+					"patterns": ["^(https?://)?((www|m|web|mobile)\\.)?instagram\\.com/([\\w.]+/)?(p|reels?|tv)/[\\w-]+"],
+					"priority": 1000000
+				},
+				"description": "One post or reel: pick its details, comments and likers.\n\nA list part takes a count, such as `comments:200`.",
+				"security": [
+					{
+						"bearerAuth": []
+					}
+				],
+				"parameters": [
+					{
+						"name": "url",
+						"in": "query",
+						"required": true,
+						"description": "Post or reel URL, or its shortcode.",
+						"schema": {
+							"type": "string"
+						},
+						"example": "DWl4ib2DhCY"
+					},
+					{
+						"name": "include",
+						"in": "query",
+						"required": false,
+						"description": "The parts to read, as a comma list, each written `<part>[:<setting>][:raw][@<max_age>]`. Default `post,comments`.\n- `post` Post details: Caption, counts, media and author. $0.0009. Default.\n- `comments` Comments: Its comments. $0.38 per 100,000 distinct comments. With no count it reads 323 comments (about 60 s); a call answers up to 1,577 (about 289 s) and runs a larger count as a job. Takes `comments_since` and `comments_until`. Takes `comments:raw`. Default.\n- `likers` Likers: The accounts that liked the post. $0.0100. Takes `likers:raw`.",
+						"schema": {
+							"type": "string",
+							"default": "post,comments"
+						},
+						"examples": {
+							"default": {
+								"value": "post,comments:36,likers",
+								"x-disabled": true
+							}
+						}
+					},
+					{
+						"name": "max_age",
+						"in": "query",
+						"required": false,
+						"description": "How old a saved read may be. `0` always reads live, `24h` (default, also `86400`) answers a read saved in the last 24 hours and reads live past that, `any` answers saved reads only. It applies to every part except a raw part, which reads live, and the AI profile, which keeps its own saved profile; the email part keeps a find for 21 days under `24h`. `<part>@<max_age>` in `include` sets one part apart.",
+						"schema": {
+							"type": "string",
+							"enum": ["0", "24h", "any"],
+							"default": "24h"
+						},
+						"examples": {
+							"default": {
+								"value": "24h",
+								"x-disabled": true
+							}
+						}
+					},
+					{
+						"name": "files",
+						"in": "query",
+						"required": false,
+						"description": "The files to host, as a comma list of `thumbnail`, `image`, `video`: an account’s profile picture, a post’s cover, its pictures at full size or its video. We save each listed file of the included parts and link it under the item’s `files`, and each link works for 7 to 8 days. The call bills the saved files by their size. Leave `files` off and download each file yourself from the platform links in the answer.",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"name": "cursor",
+						"in": "query",
+						"required": false,
+						"description": "The `next_cursor` of an earlier answer, with `include` naming that one list.",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"name": "comments_since",
+						"in": "query",
+						"required": false,
+						"description": "Keep `comments` to items on or after this date: `2025-09-01` or an RFC3339 time with a zone. The read ends at the count or this date, whichever it reaches first.",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"name": "comments_until",
+						"in": "query",
+						"required": false,
+						"description": "Keep `comments` to items on or before this date; `2025-09-30` covers that whole day in UTC.",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"name": "callback_url",
+						"in": "query",
+						"required": false,
+						"description": "An HTTPS URL that gets one POST when a crawl job this call started ends, with the job and its cost. It applies to each list whose rest runs as a job; a call that starts none ignores it. Send the POST’s Authorization in the `Callback-Authorization` header.",
+						"schema": {
+							"type": "string",
+							"format": "uri"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Each included part under its key in `data`, and the total cost in `meta`. A list whose count is past what one call answers holds the items that fit, and `jobs` names the crawl job that reads the rest.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": ["data", "meta"],
+									"properties": {
+										"data": {
+											"type": "object",
+											"properties": {
+												"post": {
+													"$ref": "#/components/schemas/Post",
+													"nullable": true,
+													"description": "Post details"
+												},
+												"comments": {
+													"type": "object",
+													"required": ["items", "next_cursor", "has_more"],
+													"properties": {
+														"items": {
+															"type": "array",
+															"items": {
+																"$ref": "#/components/schemas/Comment"
+															}
+														},
+														"next_cursor": {
+															"type": "string",
+															"nullable": true,
+															"description": "Send it as `cursor`, with `include` naming this list, to read on."
+														},
+														"has_more": {
+															"type": "boolean"
+														},
+														"resumes_at": {
+															"type": "string",
+															"format": "date-time",
+															"nullable": true,
+															"description": "Set when the list stopped because every source that reads it has used its pages for the day: when it can read on from `next_cursor`."
+														}
+													},
+													"nullable": true,
+													"description": "Comments"
+												},
+												"likers": {
+													"anyOf": [
+														{
+															"type": "array",
+															"items": {
+																"$ref": "#/components/schemas/Account"
+															}
+														},
+														{
+															"type": "object",
+															"additionalProperties": true
+														}
+													],
+													"description": "Likers",
+													"nullable": true
+												}
+											}
+										},
+										"meta": {
+											"$ref": "#/components/schemas/V2Meta"
+										},
+										"errors": {
+											"type": "array",
+											"description": "Present when a part failed. Each failed part is not billed.",
+											"items": {
+												"$ref": "#/components/schemas/V2PartError"
+											}
+										},
+										"jobs": {
+											"type": "array",
+											"description": "Present when a list’s count is past what one call answers. The list in `data` holds the items this call answered, and each job here reads the rest of its `part`.",
+											"items": {
+												"allOf": [
+													{
+														"$ref": "#/components/schemas/V2Job"
+													},
+													{
+														"type": "object",
+														"required": ["part"],
+														"properties": {
+															"part": {
+																"type": "string",
+																"example": "posts"
+															}
+														}
+													}
+												]
+											}
+										}
+									}
+								}
+							}
+						}
+					},
+					"400": {
+						"$ref": "#/components/responses/InvalidRequest"
+					},
+					"401": {
+						"$ref": "#/components/responses/Unauthorized"
+					},
+					"402": {
+						"$ref": "#/components/responses/InsufficientBalance"
+					},
+					"404": {
+						"description": "`cached=cache_only` found nothing saved for these arguments (`not_cached`; call again with `cached=auto` to fetch it), or the account, post, highlight, or location does not exist (`not_found`).",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelope"
+								}
+							}
+						}
+					},
+					"429": {
+						"$ref": "#/components/responses/RateLimitExceeded"
+					},
+					"502": {
+						"$ref": "#/components/responses/UpstreamError"
+					},
+					"503": {
+						"$ref": "#/components/responses/BillingUnavailable"
+					},
+					"504": {
+						"$ref": "#/components/responses/UpstreamTimeout"
+					}
+				}
+			}
+		},
+		"/v2/tiktok/creator": {
+			"get": {
+				"tags": ["TikTok API"],
+				"operationId": "v2TikTokCreator",
+				"summary": "Creator",
+				"x-dashboard-cost": "$0.00459",
+				"x-definition": "src/lib/v2/catalog.ts",
+				"x-example-query": {
+					"handle": "mrbeast",
+					"include": "account,posts:36,followers:36,following:36,email,playlists"
+				},
+				"x-link-patterns": {
+					"input": "handle",
+					"patterns": ["^(https?://)?((www|m|web|mobile)\\.)?tiktok\\.com/@[\\w.-]+/?([?#].*)?$"],
+					"priority": 1000000
+				},
+				"description": "One TikTok account: pick its details, videos, followers, email and more.\n\nA list part takes a count, such as `posts:200`, and `email:thorough` also reads linked accounts and guessed sites, within about 30 s.",
+				"security": [
+					{
+						"bearerAuth": []
+					}
+				],
+				"parameters": [
+					{
+						"name": "handle",
+						"in": "query",
+						"required": true,
+						"description": "TikTok handle, `@handle` or profile URL.",
+						"schema": {
+							"type": "string"
+						},
+						"example": "mrbeast"
+					},
+					{
+						"name": "include",
+						"in": "query",
+						"required": false,
+						"description": "The parts to read, as a comma list, each written `<part>[:<setting>][:raw][@<max_age>]`. Default `account,posts`.\n- `account` Account details: Followers, likes, videos count, bio, links and flags. $0.0005. Default.\n- `posts` Videos: The latest videos, newest first, with their counts. $0.17 per 10,000 distinct videos. With no count it reads 245 videos (about 58 s); a call answers up to 1,190 (about 278 s) and runs a larger count as a job. Takes `posts_since` and `posts_until`. Takes `posts:raw`. Default.\n- `followers` Followers: The accounts that follow it. $0.30 per 100,000 distinct followers. With no count it reads 810 followers (about 59 s); a call answers up to 4,020 (about 290 s) and runs a larger count as a job. Takes `followers:raw`.\n- `following` Following: The accounts it follows. $0.39 per 100,000 distinct accounts. With no count it reads 150 accounts (about 51 s); a call answers up to 840 (about 286 s) and runs a larger count as a job. Takes `following:raw`.\n- `email` Email: The best business email we find for the account, from its bio, links and sibling accounts. An answer with no email is not billed. $0.0200.\n- `playlists` Playlists: The account's playlists, with each one's video count. $0.0001. Takes `playlists:raw`.",
+						"schema": {
+							"type": "string",
+							"default": "account,posts"
+						},
+						"examples": {
+							"default": {
+								"value": "account,posts:36,followers:36,following:36,email,playlists",
+								"x-disabled": true
+							}
+						}
+					},
+					{
+						"name": "max_age",
+						"in": "query",
+						"required": false,
+						"description": "How old a saved read may be. `0` always reads live, `24h` (default, also `86400`) answers a read saved in the last 24 hours and reads live past that, `any` answers saved reads only. It applies to every part except a raw part, which reads live, and the AI profile, which keeps its own saved profile; the email part keeps a find for 21 days under `24h`. `<part>@<max_age>` in `include` sets one part apart.",
+						"schema": {
+							"type": "string",
+							"enum": ["0", "24h", "any"],
+							"default": "24h"
+						},
+						"examples": {
+							"default": {
+								"value": "24h",
+								"x-disabled": true
+							}
+						}
+					},
+					{
+						"name": "files",
+						"in": "query",
+						"required": false,
+						"description": "The files to host, as a comma list of `thumbnail`, `video`: an account’s profile picture, a post’s cover, its pictures at full size or its video. We save each listed file of the included parts and link it under the item’s `files`, and each link works for 7 to 8 days. The call bills the saved files by their size. Leave `files` off and download each file yourself from the platform links in the answer.",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"name": "cursor",
+						"in": "query",
+						"required": false,
+						"description": "The `next_cursor` of an earlier answer, with `include` naming that one list.",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"name": "posts_since",
+						"in": "query",
+						"required": false,
+						"description": "Keep `posts` to items on or after this date: `2025-09-01` or an RFC3339 time with a zone. The read ends at the count or this date, whichever it reaches first.",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"name": "posts_until",
+						"in": "query",
+						"required": false,
+						"description": "Keep `posts` to items on or before this date; `2025-09-30` covers that whole day in UTC.",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"name": "callback_url",
+						"in": "query",
+						"required": false,
+						"description": "An HTTPS URL that gets one POST when a crawl job this call started ends, with the job and its cost. It applies to each list whose rest runs as a job; a call that starts none ignores it. Send the POST’s Authorization in the `Callback-Authorization` header.",
+						"schema": {
+							"type": "string",
+							"format": "uri"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Each included part under its key in `data`, and the total cost in `meta`. A list whose count is past what one call answers holds the items that fit, and `jobs` names the crawl job that reads the rest.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": ["data", "meta"],
+									"properties": {
+										"data": {
+											"type": "object",
+											"properties": {
+												"account": {
+													"$ref": "#/components/schemas/Profile",
+													"nullable": true,
+													"description": "Account details"
+												},
+												"posts": {
+													"type": "object",
+													"required": ["items", "next_cursor", "has_more"],
+													"properties": {
+														"items": {
+															"type": "array",
+															"items": {
+																"$ref": "#/components/schemas/Post"
+															}
+														},
+														"next_cursor": {
+															"type": "string",
+															"nullable": true,
+															"description": "Send it as `cursor`, with `include` naming this list, to read on."
+														},
+														"has_more": {
+															"type": "boolean"
+														},
+														"resumes_at": {
+															"type": "string",
+															"format": "date-time",
+															"nullable": true,
+															"description": "Set when the list stopped because every source that reads it has used its pages for the day: when it can read on from `next_cursor`."
+														}
+													},
+													"nullable": true,
+													"description": "Videos"
+												},
+												"followers": {
+													"type": "object",
+													"required": ["items", "next_cursor", "has_more"],
+													"properties": {
+														"items": {
+															"type": "array",
+															"items": {
+																"$ref": "#/components/schemas/Account"
+															}
+														},
+														"next_cursor": {
+															"type": "string",
+															"nullable": true,
+															"description": "Send it as `cursor`, with `include` naming this list, to read on."
+														},
+														"has_more": {
+															"type": "boolean"
+														},
+														"resumes_at": {
+															"type": "string",
+															"format": "date-time",
+															"nullable": true,
+															"description": "Set when the list stopped because every source that reads it has used its pages for the day: when it can read on from `next_cursor`."
+														}
+													},
+													"nullable": true,
+													"description": "Followers"
+												},
+												"following": {
+													"type": "object",
+													"required": ["items", "next_cursor", "has_more"],
+													"properties": {
+														"items": {
+															"type": "array",
+															"items": {
+																"$ref": "#/components/schemas/Account"
+															}
+														},
+														"next_cursor": {
+															"type": "string",
+															"nullable": true,
+															"description": "Send it as `cursor`, with `include` naming this list, to read on."
+														},
+														"has_more": {
+															"type": "boolean"
+														},
+														"resumes_at": {
+															"type": "string",
+															"format": "date-time",
+															"nullable": true,
+															"description": "Set when the list stopped because every source that reads it has used its pages for the day: when it can read on from `next_cursor`."
+														}
+													},
+													"nullable": true,
+													"description": "Following"
+												},
+												"email": {
+													"$ref": "#/components/schemas/ContactFindResult",
+													"nullable": true,
+													"description": "Email"
+												},
+												"playlists": {
+													"anyOf": [
+														{
+															"type": "array",
+															"items": {
+																"$ref": "#/components/schemas/Playlist"
+															}
+														},
+														{
+															"type": "object",
+															"additionalProperties": true
+														}
+													],
+													"description": "Playlists",
+													"nullable": true
+												}
+											}
+										},
+										"meta": {
+											"$ref": "#/components/schemas/V2Meta"
+										},
+										"errors": {
+											"type": "array",
+											"description": "Present when a part failed. Each failed part is not billed.",
+											"items": {
+												"$ref": "#/components/schemas/V2PartError"
+											}
+										},
+										"jobs": {
+											"type": "array",
+											"description": "Present when a list’s count is past what one call answers. The list in `data` holds the items this call answered, and each job here reads the rest of its `part`.",
+											"items": {
+												"allOf": [
+													{
+														"$ref": "#/components/schemas/V2Job"
+													},
+													{
+														"type": "object",
+														"required": ["part"],
+														"properties": {
+															"part": {
+																"type": "string",
+																"example": "posts"
+															}
+														}
+													}
+												]
+											}
+										}
+									}
+								}
+							}
+						}
+					},
+					"400": {
+						"$ref": "#/components/responses/InvalidRequest"
+					},
+					"401": {
+						"$ref": "#/components/responses/Unauthorized"
+					},
+					"402": {
+						"$ref": "#/components/responses/InsufficientBalance"
+					},
+					"404": {
+						"description": "`cached=cache_only` found nothing saved for these arguments (`not_cached`; call again with `cached=auto` to fetch it), or the TikTok account or item does not exist (`not_found`). You are not charged.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelope"
+								}
+							}
+						}
+					},
+					"429": {
+						"$ref": "#/components/responses/RateLimitExceeded"
+					},
+					"502": {
+						"$ref": "#/components/responses/UpstreamError"
+					},
+					"503": {
+						"$ref": "#/components/responses/BillingUnavailable"
+					},
+					"504": {
+						"$ref": "#/components/responses/UpstreamTimeout"
+					}
+				}
+			}
+		},
+		"/v2/tiktok/post": {
+			"get": {
+				"tags": ["TikTok API"],
+				"operationId": "v2TikTokVideo",
+				"summary": "Video",
+				"x-dashboard-cost": "$0.002093",
+				"x-definition": "src/lib/v2/catalog.ts",
+				"x-example-query": {
+					"url": "https://www.tiktok.com/@mrbeast/video/7707741942771191054",
+					"include": "post,comments:36,transcript,related"
+				},
+				"x-link-patterns": {
+					"input": "url",
+					"patterns": ["^(https?://)?((www|m|web|mobile)\\.)?tiktok\\.com/@[\\w.-]+/(video|photo)/\\d+"],
+					"priority": 1000000
+				},
+				"description": "One TikTok video: pick its details, comments, transcript and related videos.\n\nA list part takes a count, such as `comments:200`.",
+				"security": [
+					{
+						"bearerAuth": []
+					}
+				],
+				"parameters": [
+					{
+						"name": "url",
+						"in": "query",
+						"required": true,
+						"description": "TikTok video URL, `https://www.tiktok.com/@handle/video/<id>`.",
+						"schema": {
+							"type": "string"
+						},
+						"example": "https://www.tiktok.com/@mrbeast/video/7707741942771191054"
+					},
+					{
+						"name": "include",
+						"in": "query",
+						"required": false,
+						"description": "The parts to read, as a comma list, each written `<part>[:<setting>][:raw][@<max_age>]`. Default `post,comments`.\n- `post` Video details: Caption, counts, sound and author. $0.0007. Default.\n- `comments` Comments: Its comments. $0.57 per 100,000 distinct comments. With no count it reads 247 comments (about 58 s); a call answers up to 1,248 (about 289 s) and runs a larger count as a job. Takes `comments:raw`. Default.\n- `transcript` Transcript: The video's caption track as text, when TikTok has one. $0.0006.\n- `related` Related videos: The videos TikTok shows next to this one. $0.0003. Takes `related:raw`.",
+						"schema": {
+							"type": "string",
+							"default": "post,comments"
+						},
+						"examples": {
+							"default": {
+								"value": "post,comments:36,transcript,related",
+								"x-disabled": true
+							}
+						}
+					},
+					{
+						"name": "max_age",
+						"in": "query",
+						"required": false,
+						"description": "How old a saved read may be. `0` always reads live, `24h` (default, also `86400`) answers a read saved in the last 24 hours and reads live past that, `any` answers saved reads only. It applies to every part except a raw part, which reads live, and the AI profile, which keeps its own saved profile; the email part keeps a find for 21 days under `24h`. `<part>@<max_age>` in `include` sets one part apart.",
+						"schema": {
+							"type": "string",
+							"enum": ["0", "24h", "any"],
+							"default": "24h"
+						},
+						"examples": {
+							"default": {
+								"value": "24h",
+								"x-disabled": true
+							}
+						}
+					},
+					{
+						"name": "files",
+						"in": "query",
+						"required": false,
+						"description": "The files to host, as a comma list of `thumbnail`, `video`: an account’s profile picture, a post’s cover, its pictures at full size or its video. We save each listed file of the included parts and link it under the item’s `files`, and each link works for 7 to 8 days. The call bills the saved files by their size. Leave `files` off and download each file yourself from the platform links in the answer.",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"name": "cursor",
+						"in": "query",
+						"required": false,
+						"description": "The `next_cursor` of an earlier answer, with `include` naming that one list.",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"name": "callback_url",
+						"in": "query",
+						"required": false,
+						"description": "An HTTPS URL that gets one POST when a crawl job this call started ends, with the job and its cost. It applies to each list whose rest runs as a job; a call that starts none ignores it. Send the POST’s Authorization in the `Callback-Authorization` header.",
+						"schema": {
+							"type": "string",
+							"format": "uri"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Each included part under its key in `data`, and the total cost in `meta`. A list whose count is past what one call answers holds the items that fit, and `jobs` names the crawl job that reads the rest.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": ["data", "meta"],
+									"properties": {
+										"data": {
+											"type": "object",
+											"properties": {
+												"post": {
+													"$ref": "#/components/schemas/Post",
+													"nullable": true,
+													"description": "Video details"
+												},
+												"comments": {
+													"type": "object",
+													"required": ["items", "next_cursor", "has_more"],
+													"properties": {
+														"items": {
+															"type": "array",
+															"items": {
+																"$ref": "#/components/schemas/Comment"
+															}
+														},
+														"next_cursor": {
+															"type": "string",
+															"nullable": true,
+															"description": "Send it as `cursor`, with `include` naming this list, to read on."
+														},
+														"has_more": {
+															"type": "boolean"
+														},
+														"resumes_at": {
+															"type": "string",
+															"format": "date-time",
+															"nullable": true,
+															"description": "Set when the list stopped because every source that reads it has used its pages for the day: when it can read on from `next_cursor`."
+														}
+													},
+													"nullable": true,
+													"description": "Comments"
+												},
+												"transcript": {
+													"$ref": "#/components/schemas/Transcript",
+													"nullable": true,
+													"description": "Transcript"
+												},
+												"related": {
+													"anyOf": [
+														{
+															"type": "array",
+															"items": {
+																"$ref": "#/components/schemas/Post"
+															}
+														},
+														{
+															"type": "object",
+															"additionalProperties": true
+														}
+													],
+													"description": "Related videos",
+													"nullable": true
+												}
+											}
+										},
+										"meta": {
+											"$ref": "#/components/schemas/V2Meta"
+										},
+										"errors": {
+											"type": "array",
+											"description": "Present when a part failed. Each failed part is not billed.",
+											"items": {
+												"$ref": "#/components/schemas/V2PartError"
+											}
+										},
+										"jobs": {
+											"type": "array",
+											"description": "Present when a list’s count is past what one call answers. The list in `data` holds the items this call answered, and each job here reads the rest of its `part`.",
+											"items": {
+												"allOf": [
+													{
+														"$ref": "#/components/schemas/V2Job"
+													},
+													{
+														"type": "object",
+														"required": ["part"],
+														"properties": {
+															"part": {
+																"type": "string",
+																"example": "posts"
+															}
+														}
+													}
+												]
+											}
+										}
+									}
+								}
+							}
+						}
+					},
+					"400": {
+						"$ref": "#/components/responses/InvalidRequest"
+					},
+					"401": {
+						"$ref": "#/components/responses/Unauthorized"
+					},
+					"402": {
+						"$ref": "#/components/responses/InsufficientBalance"
+					},
+					"404": {
+						"description": "`cached=cache_only` found nothing saved for these arguments (`not_cached`; call again with `cached=auto` to fetch it), or the TikTok account or item does not exist (`not_found`). You are not charged.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelope"
+								}
+							}
+						}
+					},
+					"429": {
+						"$ref": "#/components/responses/RateLimitExceeded"
+					},
+					"502": {
+						"$ref": "#/components/responses/UpstreamError"
+					},
+					"503": {
+						"$ref": "#/components/responses/BillingUnavailable"
+					},
+					"504": {
+						"$ref": "#/components/responses/UpstreamTimeout"
+					}
+				}
+			}
+		},
+		"/v2/youtube/creator": {
+			"get": {
+				"tags": ["YouTube API"],
+				"operationId": "v2YouTubeChannel",
+				"summary": "Channel",
+				"x-dashboard-cost": "$0.01077",
+				"x-definition": "src/lib/v2/catalog.ts",
+				"x-example-query": {
+					"handle": "@MrBeast",
+					"include": "account,posts:36,shorts:36,lives:36,email,playlists:36"
+				},
+				"x-link-patterns": {
+					"input": "handle",
+					"patterns": ["^(https?://)?((www|m|web|mobile)\\.)?youtube\\.com/(@[\\w.-]+|channel/UC[\\w-]+)"],
+					"priority": 1000000
+				},
+				"description": "One YouTube channel: pick its details, videos, Shorts, email and more.\n\nA list part takes a count, such as `posts:200`, and `email:thorough` also reads linked accounts and guessed sites, within about 30 s.",
+				"security": [
+					{
+						"bearerAuth": []
+					}
+				],
+				"parameters": [
+					{
+						"name": "handle",
+						"in": "query",
+						"required": true,
+						"description": "Channel `@handle`, `UC…` id or channel URL.",
+						"schema": {
+							"type": "string"
+						},
+						"example": "@MrBeast"
+					},
+					{
+						"name": "include",
+						"in": "query",
+						"required": false,
+						"description": "The parts to read, as a comma list, each written `<part>[:<setting>][:raw][@<max_age>]`. Default `account,posts`.\n- `account` Channel details: Subscribers, views, description and links. $0.0013. Takes `account:raw`. Default.\n- `posts` Videos: The latest videos, newest first, with their counts. $0.32 per 10,000 distinct videos. With no count it reads 300 videos (about 60 s); a call answers up to 1,440 (about 288 s) and runs a larger count as a job. Takes `posts:raw`. Default.\n- `shorts` Shorts: The latest Shorts, newest first. $0.30 per 10,000 distinct Shorts. With no count it reads 144 Shorts (about 59 s); a call answers up to 672 (about 274 s) and runs a larger count as a job. Takes `shorts:raw`.\n- `lives` Live streams: The latest live streams, newest first. $0.32 per 10,000 distinct streams. With no count it reads 156 streams (about 53 s); a call answers up to 858 (about 288 s) and runs a larger count as a job. Takes `lives:raw`.\n- `email` Email: The best business email we find for the account, from its bio, links and sibling accounts. An answer with no email is not billed. $0.0200.\n- `playlists` Playlists: The channel's playlists. $0.27 per 10,000 distinct playlists. With no count it reads 269 playlists (about 58 s); a call answers up to 1,350 (about 289 s) and runs a larger count as a job. Takes `playlists:raw`.",
+						"schema": {
+							"type": "string",
+							"default": "account,posts"
+						},
+						"examples": {
+							"default": {
+								"value": "account,posts:36,shorts:36,lives:36,email,playlists:36",
+								"x-disabled": true
+							}
+						}
+					},
+					{
+						"name": "max_age",
+						"in": "query",
+						"required": false,
+						"description": "How old a saved read may be. `0` always reads live, `24h` (default, also `86400`) answers a read saved in the last 24 hours and reads live past that, `any` answers saved reads only. It applies to every part except a raw part, which reads live, and the AI profile, which keeps its own saved profile; the email part keeps a find for 21 days under `24h`. `<part>@<max_age>` in `include` sets one part apart.",
+						"schema": {
+							"type": "string",
+							"enum": ["0", "24h", "any"],
+							"default": "24h"
+						},
+						"examples": {
+							"default": {
+								"value": "24h",
+								"x-disabled": true
+							}
+						}
+					},
+					{
+						"name": "cursor",
+						"in": "query",
+						"required": false,
+						"description": "The `next_cursor` of an earlier answer, with `include` naming that one list.",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"name": "callback_url",
+						"in": "query",
+						"required": false,
+						"description": "An HTTPS URL that gets one POST when a crawl job this call started ends, with the job and its cost. It applies to each list whose rest runs as a job; a call that starts none ignores it. Send the POST’s Authorization in the `Callback-Authorization` header.",
+						"schema": {
+							"type": "string",
+							"format": "uri"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Each included part under its key in `data`, and the total cost in `meta`. A list whose count is past what one call answers holds the items that fit, and `jobs` names the crawl job that reads the rest.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": ["data", "meta"],
+									"properties": {
+										"data": {
+											"type": "object",
+											"properties": {
+												"account": {
+													"anyOf": [
+														{
+															"$ref": "#/components/schemas/Profile"
+														},
+														{
+															"type": "object",
+															"additionalProperties": true
+														}
+													],
+													"description": "Channel details",
+													"nullable": true
+												},
+												"posts": {
+													"type": "object",
+													"required": ["items", "next_cursor", "has_more"],
+													"properties": {
+														"items": {
+															"type": "array",
+															"items": {
+																"$ref": "#/components/schemas/Post"
+															}
+														},
+														"next_cursor": {
+															"type": "string",
+															"nullable": true,
+															"description": "Send it as `cursor`, with `include` naming this list, to read on."
+														},
+														"has_more": {
+															"type": "boolean"
+														},
+														"resumes_at": {
+															"type": "string",
+															"format": "date-time",
+															"nullable": true,
+															"description": "Set when the list stopped because every source that reads it has used its pages for the day: when it can read on from `next_cursor`."
+														}
+													},
+													"nullable": true,
+													"description": "Videos"
+												},
+												"shorts": {
+													"type": "object",
+													"required": ["items", "next_cursor", "has_more"],
+													"properties": {
+														"items": {
+															"type": "array",
+															"items": {
+																"$ref": "#/components/schemas/Post"
+															}
+														},
+														"next_cursor": {
+															"type": "string",
+															"nullable": true,
+															"description": "Send it as `cursor`, with `include` naming this list, to read on."
+														},
+														"has_more": {
+															"type": "boolean"
+														},
+														"resumes_at": {
+															"type": "string",
+															"format": "date-time",
+															"nullable": true,
+															"description": "Set when the list stopped because every source that reads it has used its pages for the day: when it can read on from `next_cursor`."
+														}
+													},
+													"nullable": true,
+													"description": "Shorts"
+												},
+												"lives": {
+													"type": "object",
+													"required": ["items", "next_cursor", "has_more"],
+													"properties": {
+														"items": {
+															"type": "array",
+															"items": {
+																"$ref": "#/components/schemas/Post"
+															}
+														},
+														"next_cursor": {
+															"type": "string",
+															"nullable": true,
+															"description": "Send it as `cursor`, with `include` naming this list, to read on."
+														},
+														"has_more": {
+															"type": "boolean"
+														},
+														"resumes_at": {
+															"type": "string",
+															"format": "date-time",
+															"nullable": true,
+															"description": "Set when the list stopped because every source that reads it has used its pages for the day: when it can read on from `next_cursor`."
+														}
+													},
+													"nullable": true,
+													"description": "Live streams"
+												},
+												"email": {
+													"$ref": "#/components/schemas/ContactFindResult",
+													"nullable": true,
+													"description": "Email"
+												},
+												"playlists": {
+													"type": "object",
+													"required": ["items", "next_cursor", "has_more"],
+													"properties": {
+														"items": {
+															"type": "array",
+															"items": {
+																"$ref": "#/components/schemas/YouTubePlaylist"
+															}
+														},
+														"next_cursor": {
+															"type": "string",
+															"nullable": true,
+															"description": "Send it as `cursor`, with `include` naming this list, to read on."
+														},
+														"has_more": {
+															"type": "boolean"
+														},
+														"resumes_at": {
+															"type": "string",
+															"format": "date-time",
+															"nullable": true,
+															"description": "Set when the list stopped because every source that reads it has used its pages for the day: when it can read on from `next_cursor`."
+														}
+													},
+													"nullable": true,
+													"description": "Playlists"
+												}
+											}
+										},
+										"meta": {
+											"$ref": "#/components/schemas/V2Meta"
+										},
+										"errors": {
+											"type": "array",
+											"description": "Present when a part failed. Each failed part is not billed.",
+											"items": {
+												"$ref": "#/components/schemas/V2PartError"
+											}
+										},
+										"jobs": {
+											"type": "array",
+											"description": "Present when a list’s count is past what one call answers. The list in `data` holds the items this call answered, and each job here reads the rest of its `part`.",
+											"items": {
+												"allOf": [
+													{
+														"$ref": "#/components/schemas/V2Job"
+													},
+													{
+														"type": "object",
+														"required": ["part"],
+														"properties": {
+															"part": {
+																"type": "string",
+																"example": "posts"
+															}
+														}
+													}
+												]
+											}
+										}
+									}
+								}
+							}
+						}
+					},
+					"400": {
+						"$ref": "#/components/responses/InvalidRequest"
+					},
+					"401": {
+						"$ref": "#/components/responses/Unauthorized"
+					},
+					"402": {
+						"$ref": "#/components/responses/InsufficientBalance"
+					},
+					"404": {
+						"description": "`cached=cache_only` found nothing saved for these arguments (`not_cached`; call again with `cached=auto` to fetch it), or the YouTube account or item does not exist (`not_found`). You are not charged.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelope"
+								}
+							}
+						}
+					},
+					"429": {
+						"$ref": "#/components/responses/RateLimitExceeded"
+					},
+					"502": {
+						"$ref": "#/components/responses/UpstreamError"
+					},
+					"503": {
+						"$ref": "#/components/responses/BillingUnavailable"
+					},
+					"504": {
+						"$ref": "#/components/responses/UpstreamTimeout"
+					}
+				}
+			}
+		},
+		"/v2/youtube/post": {
+			"get": {
+				"tags": ["YouTube API"],
+				"operationId": "v2YouTubeVideo",
+				"summary": "Video",
+				"x-dashboard-cost": "$0.00861",
+				"x-definition": "src/lib/v2/catalog.ts",
+				"x-example-query": {
+					"url": "6C-xmYnZ_Rc",
+					"include": "post,comments:36,transcript,sponsors"
+				},
+				"x-link-patterns": {
+					"input": "url",
+					"patterns": ["^(https?://)?(((www|m|music)\\.)?youtube\\.com/(watch\\?|shorts/|live/|embed/)|youtu\\.be/)"],
+					"priority": 1000000
+				},
+				"description": "One YouTube video: pick its details, comments, transcript and sponsors.\n\nA list part takes a count, such as `comments:200`.",
+				"security": [
+					{
+						"bearerAuth": []
+					}
+				],
+				"parameters": [
+					{
+						"name": "url",
+						"in": "query",
+						"required": true,
+						"description": "Video URL (watch, Shorts, live or youtu.be) or its 11-character id.",
+						"schema": {
+							"type": "string"
+						},
+						"example": "6C-xmYnZ_Rc"
+					},
+					{
+						"name": "include",
+						"in": "query",
+						"required": false,
+						"description": "The parts to read, as a comma list, each written `<part>[:<setting>][:raw][@<max_age>]`. Default `post,comments`.\n- `post` Video details: Date, counts, description and duration. $0.0013. Takes `post:raw`. Default.\n- `comments` Comments: Its top comments. $0.46 per 10,000 distinct comments. With no count it reads 160 comments (about 60 s); a call answers up to 760 (about 284 s) and runs a larger count as a job. Takes `comments:raw`. Default.\n- `transcript` Transcript: The video's caption track as text, when YouTube has one. $0.0009. Takes `transcript:raw`.\n- `sponsors` Sponsors: The brands the video promotes, read from its description and captions. $0.0010. Takes `sponsors:raw`.",
+						"schema": {
+							"type": "string",
+							"default": "post,comments"
+						},
+						"examples": {
+							"default": {
+								"value": "post,comments:36,transcript,sponsors",
+								"x-disabled": true
+							}
+						}
+					},
+					{
+						"name": "max_age",
+						"in": "query",
+						"required": false,
+						"description": "How old a saved read may be. `0` always reads live, `24h` (default, also `86400`) answers a read saved in the last 24 hours and reads live past that, `any` answers saved reads only. It applies to every part except a raw part, which reads live, and the AI profile, which keeps its own saved profile; the email part keeps a find for 21 days under `24h`. `<part>@<max_age>` in `include` sets one part apart.",
+						"schema": {
+							"type": "string",
+							"enum": ["0", "24h", "any"],
+							"default": "24h"
+						},
+						"examples": {
+							"default": {
+								"value": "24h",
+								"x-disabled": true
+							}
+						}
+					},
+					{
+						"name": "cursor",
+						"in": "query",
+						"required": false,
+						"description": "The `next_cursor` of an earlier answer, with `include` naming that one list.",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"name": "callback_url",
+						"in": "query",
+						"required": false,
+						"description": "An HTTPS URL that gets one POST when a crawl job this call started ends, with the job and its cost. It applies to each list whose rest runs as a job; a call that starts none ignores it. Send the POST’s Authorization in the `Callback-Authorization` header.",
+						"schema": {
+							"type": "string",
+							"format": "uri"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Each included part under its key in `data`, and the total cost in `meta`. A list whose count is past what one call answers holds the items that fit, and `jobs` names the crawl job that reads the rest.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": ["data", "meta"],
+									"properties": {
+										"data": {
+											"type": "object",
+											"properties": {
+												"post": {
+													"anyOf": [
+														{
+															"$ref": "#/components/schemas/Post"
+														},
+														{
+															"type": "object",
+															"additionalProperties": true
+														}
+													],
+													"description": "Video details",
+													"nullable": true
+												},
+												"comments": {
+													"type": "object",
+													"required": ["items", "next_cursor", "has_more"],
+													"properties": {
+														"items": {
+															"type": "array",
+															"items": {
+																"$ref": "#/components/schemas/Comment"
+															}
+														},
+														"next_cursor": {
+															"type": "string",
+															"nullable": true,
+															"description": "Send it as `cursor`, with `include` naming this list, to read on."
+														},
+														"has_more": {
+															"type": "boolean"
+														},
+														"resumes_at": {
+															"type": "string",
+															"format": "date-time",
+															"nullable": true,
+															"description": "Set when the list stopped because every source that reads it has used its pages for the day: when it can read on from `next_cursor`."
+														}
+													},
+													"nullable": true,
+													"description": "Comments"
+												},
+												"transcript": {
+													"anyOf": [
+														{
+															"$ref": "#/components/schemas/YouTubeTranscript"
+														},
+														{
+															"type": "object",
+															"additionalProperties": true
+														}
+													],
+													"description": "Transcript",
+													"nullable": true
+												},
+												"sponsors": {
+													"anyOf": [
+														{
+															"$ref": "#/components/schemas/YouTubeSponsors"
+														},
+														{
+															"type": "object",
+															"additionalProperties": true
+														}
+													],
+													"description": "Sponsors",
+													"nullable": true
+												}
+											}
+										},
+										"meta": {
+											"$ref": "#/components/schemas/V2Meta"
+										},
+										"errors": {
+											"type": "array",
+											"description": "Present when a part failed. Each failed part is not billed.",
+											"items": {
+												"$ref": "#/components/schemas/V2PartError"
+											}
+										},
+										"jobs": {
+											"type": "array",
+											"description": "Present when a list’s count is past what one call answers. The list in `data` holds the items this call answered, and each job here reads the rest of its `part`.",
+											"items": {
+												"allOf": [
+													{
+														"$ref": "#/components/schemas/V2Job"
+													},
+													{
+														"type": "object",
+														"required": ["part"],
+														"properties": {
+															"part": {
+																"type": "string",
+																"example": "posts"
+															}
+														}
+													}
+												]
+											}
+										}
+									}
+								}
+							}
+						}
+					},
+					"400": {
+						"$ref": "#/components/responses/InvalidRequest"
+					},
+					"401": {
+						"$ref": "#/components/responses/Unauthorized"
+					},
+					"402": {
+						"$ref": "#/components/responses/InsufficientBalance"
+					},
+					"404": {
+						"description": "`cached=cache_only` found nothing saved for these arguments (`not_cached`; call again with `cached=auto` to fetch it), or the YouTube account or item does not exist (`not_found`). You are not charged.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelope"
+								}
+							}
+						}
+					},
+					"429": {
+						"$ref": "#/components/responses/RateLimitExceeded"
+					},
+					"502": {
+						"$ref": "#/components/responses/UpstreamError"
+					},
+					"503": {
+						"$ref": "#/components/responses/BillingUnavailable"
+					},
+					"504": {
+						"$ref": "#/components/responses/UpstreamTimeout"
+					}
+				}
+			}
+		},
+		"/v2/meta_ads/advertiser": {
+			"get": {
+				"tags": ["Meta Ads API"],
+				"operationId": "v2MetaAdsAdvertiser",
+				"summary": "Advertiser",
+				"x-dashboard-cost": "$0.011825",
+				"x-definition": "src/lib/v2/catalog.ts",
+				"x-example-query": {
+					"name_or_page": "MrBeast",
+					"include": "advertiser,ads:36"
+				},
+				"description": "One advertiser in the Meta Ad Library: pick its details and its ads.\n\nA name finds its Page first and a numeric Page id skips that lookup, which bills only when `include` names `advertiser`.",
+				"security": [
+					{
+						"bearerAuth": []
+					}
+				],
+				"parameters": [
+					{
+						"name": "name_or_page",
+						"in": "query",
+						"required": true,
+						"description": "The advertiser's name, such as `Nike`, or its numeric Facebook Page id.",
+						"schema": {
+							"type": "string"
+						},
+						"example": "MrBeast"
+					},
+					{
+						"name": "include",
+						"in": "query",
+						"required": false,
+						"description": "The parts to read, as a comma list, each written `<part>[:<setting>][:raw][@<max_age>]`. Default `advertiser,ads`.\n- `advertiser` Advertiser details: The Page the Ad Library matches best: name, category, Page likes and Page id. $0.0009. Default.\n- `ads` Their ads: The advertiser's ads, in the Ad Library's order. $0.16 per 1,000 distinct ads. With no count it reads 70 ads (about 53 s); a call answers up to 380 (about 286 s) and runs a larger count as a job. Takes `ads:raw`. Default.",
+						"schema": {
+							"type": "string",
+							"default": "advertiser,ads"
+						},
+						"examples": {
+							"default": {
+								"value": "advertiser,ads:36",
+								"x-disabled": true
+							}
+						}
+					},
+					{
+						"name": "max_age",
+						"in": "query",
+						"required": false,
+						"description": "How old a saved read may be. `0` always reads live, `24h` (default, also `86400`) answers a read saved in the last 24 hours and reads live past that, `any` answers saved reads only. It applies to every part except a raw part, which reads live, and the AI profile, which keeps its own saved profile; the email part keeps a find for 21 days under `24h`. `<part>@<max_age>` in `include` sets one part apart.",
+						"schema": {
+							"type": "string",
+							"enum": ["0", "24h", "any"],
+							"default": "24h"
+						},
+						"examples": {
+							"default": {
+								"value": "24h",
+								"x-disabled": true
+							}
+						}
+					},
+					{
+						"name": "cursor",
+						"in": "query",
+						"required": false,
+						"description": "The `next_cursor` of an earlier answer, with `include` naming that one list.",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"name": "callback_url",
+						"in": "query",
+						"required": false,
+						"description": "An HTTPS URL that gets one POST when a crawl job this call started ends, with the job and its cost. It applies to each list whose rest runs as a job; a call that starts none ignores it. Send the POST’s Authorization in the `Callback-Authorization` header.",
+						"schema": {
+							"type": "string",
+							"format": "uri"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Each included part under its key in `data`, and the total cost in `meta`. A list whose count is past what one call answers holds the items that fit, and `jobs` names the crawl job that reads the rest.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": ["data", "meta"],
+									"properties": {
+										"data": {
+											"type": "object",
+											"properties": {
+												"advertiser": {
+													"$ref": "#/components/schemas/Account",
+													"nullable": true,
+													"description": "Advertiser details"
+												},
+												"ads": {
+													"type": "object",
+													"required": ["items", "next_cursor", "has_more"],
+													"properties": {
+														"items": {
+															"type": "array",
+															"items": {
+																"$ref": "#/components/schemas/Post"
+															}
+														},
+														"next_cursor": {
+															"type": "string",
+															"nullable": true,
+															"description": "Send it as `cursor`, with `include` naming this list, to read on."
+														},
+														"has_more": {
+															"type": "boolean"
+														},
+														"resumes_at": {
+															"type": "string",
+															"format": "date-time",
+															"nullable": true,
+															"description": "Set when the list stopped because every source that reads it has used its pages for the day: when it can read on from `next_cursor`."
+														}
+													},
+													"nullable": true,
+													"description": "Their ads"
+												}
+											}
+										},
+										"meta": {
+											"$ref": "#/components/schemas/V2Meta"
+										},
+										"errors": {
+											"type": "array",
+											"description": "Present when a part failed. Each failed part is not billed.",
+											"items": {
+												"$ref": "#/components/schemas/V2PartError"
+											}
+										},
+										"jobs": {
+											"type": "array",
+											"description": "Present when a list’s count is past what one call answers. The list in `data` holds the items this call answered, and each job here reads the rest of its `part`.",
+											"items": {
+												"allOf": [
+													{
+														"$ref": "#/components/schemas/V2Job"
+													},
+													{
+														"type": "object",
+														"required": ["part"],
+														"properties": {
+															"part": {
+																"type": "string",
+																"example": "posts"
+															}
+														}
+													}
+												]
+											}
+										}
+									}
+								}
+							}
+						}
+					},
+					"400": {
+						"$ref": "#/components/responses/InvalidRequest"
+					},
+					"401": {
+						"$ref": "#/components/responses/Unauthorized"
+					},
+					"402": {
+						"$ref": "#/components/responses/InsufficientBalance"
+					},
+					"404": {
+						"description": "`cached=cache_only` found nothing saved for these arguments (`not_cached`; call again with `cached=auto` to fetch it), or the Meta Ads account or item does not exist (`not_found`). You are not charged.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelope"
+								}
+							}
+						}
+					},
+					"429": {
+						"$ref": "#/components/responses/RateLimitExceeded"
+					},
+					"502": {
+						"$ref": "#/components/responses/UpstreamError"
+					},
+					"503": {
+						"$ref": "#/components/responses/BillingUnavailable"
+					},
+					"504": {
+						"$ref": "#/components/responses/UpstreamTimeout"
+					}
+				}
+			}
+		},
+		"/v2/meta_ads/ad": {
+			"get": {
+				"tags": ["Meta Ads API"],
+				"operationId": "v2MetaAdsAd",
+				"summary": "Ad",
+				"x-dashboard-cost": "$0.0022",
+				"x-definition": "src/lib/v2/catalog.ts",
+				"x-example-query": {
+					"id": "1036135312375909",
+					"include": "ad"
+				},
+				"description": "One ad: copy, creatives, run dates, call to action, platforms and countries.",
+				"security": [
+					{
+						"bearerAuth": []
+					}
+				],
+				"parameters": [
+					{
+						"name": "id",
+						"in": "query",
+						"required": true,
+						"description": "The numeric Ad Library ad id.",
+						"schema": {
+							"type": "string"
+						},
+						"example": "1036135312375909"
+					},
+					{
+						"name": "include",
+						"in": "query",
+						"required": false,
+						"description": "The parts to read, as a comma list, each written `<part>[:<setting>][:raw][@<max_age>]`. Default `ad`.\n- `ad` Ad details: Copy, creatives, run dates, call to action, platforms and countries. $0.0022. Takes `ad:raw`. Default.",
+						"schema": {
+							"type": "string",
+							"default": "ad"
+						},
+						"examples": {
+							"default": {
+								"value": "ad",
+								"x-disabled": true
+							}
+						}
+					},
+					{
+						"name": "max_age",
+						"in": "query",
+						"required": false,
+						"description": "How old a saved read may be. `0` always reads live, `24h` (default, also `86400`) answers a read saved in the last 24 hours and reads live past that, `any` answers saved reads only. It applies to every part except a raw part, which reads live, and the AI profile, which keeps its own saved profile; the email part keeps a find for 21 days under `24h`. `<part>@<max_age>` in `include` sets one part apart.",
+						"schema": {
+							"type": "string",
+							"enum": ["0", "24h", "any"],
+							"default": "24h"
+						},
+						"examples": {
+							"default": {
+								"value": "24h",
+								"x-disabled": true
+							}
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Each included part under its key in `data`, and the total cost in `meta`.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": ["data", "meta"],
+									"properties": {
+										"data": {
+											"type": "object",
+											"properties": {
+												"ad": {
+													"$ref": "#/components/schemas/Post",
+													"nullable": true,
+													"description": "Ad details"
+												}
+											}
+										},
+										"meta": {
+											"$ref": "#/components/schemas/V2Meta"
+										},
+										"errors": {
+											"type": "array",
+											"description": "Present when a part failed. Each failed part is not billed.",
+											"items": {
+												"$ref": "#/components/schemas/V2PartError"
+											}
+										}
+									}
+								}
+							}
+						}
+					},
+					"400": {
+						"$ref": "#/components/responses/InvalidRequest"
+					},
+					"401": {
+						"$ref": "#/components/responses/Unauthorized"
+					},
+					"402": {
+						"$ref": "#/components/responses/InsufficientBalance"
+					},
+					"404": {
+						"description": "`cached=cache_only` found nothing saved for these arguments (`not_cached`; call again with `cached=auto` to fetch it), or the Meta Ads account or item does not exist (`not_found`). You are not charged.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelope"
+								}
+							}
+						}
+					},
+					"429": {
+						"$ref": "#/components/responses/RateLimitExceeded"
+					},
+					"502": {
+						"$ref": "#/components/responses/UpstreamError"
+					},
+					"503": {
+						"$ref": "#/components/responses/BillingUnavailable"
+					},
+					"504": {
+						"$ref": "#/components/responses/UpstreamTimeout"
+					}
+				}
+			}
+		},
+		"/v2/linkedin/person": {
+			"get": {
+				"tags": ["LinkedIn API"],
+				"operationId": "v2LinkedInPerson",
+				"summary": "Person",
+				"x-dashboard-cost": "$0.0005",
+				"x-definition": "src/lib/v2/catalog.ts",
+				"x-example-query": {
+					"handle": "williamhgates",
+					"include": "profile"
+				},
+				"x-link-patterns": {
+					"input": "handle",
+					"patterns": ["^(https?://)?((www|m|web|mobile)\\.)?linkedin\\.com/in/[^/?#]+"],
+					"priority": 1000000
+				},
+				"description": "One LinkedIn member's public profile.",
+				"security": [
+					{
+						"bearerAuth": []
+					}
+				],
+				"parameters": [
+					{
+						"name": "handle",
+						"in": "query",
+						"required": true,
+						"description": "Member slug or `https://www.linkedin.com/in/<slug>` URL.",
+						"schema": {
+							"type": "string"
+						},
+						"example": "williamhgates"
+					},
+					{
+						"name": "include",
+						"in": "query",
+						"required": false,
+						"description": "The parts to read, as a comma list, each written `<part>[:<setting>][:raw][@<max_age>]`. Default `profile`.\n- `profile` Profile: Name, headline, location, about, followers, connections and current company. $0.0005. Default.",
+						"schema": {
+							"type": "string",
+							"default": "profile"
+						},
+						"examples": {
+							"default": {
+								"value": "profile",
+								"x-disabled": true
+							}
+						}
+					},
+					{
+						"name": "max_age",
+						"in": "query",
+						"required": false,
+						"description": "How old a saved read may be. `0` always reads live, `24h` (default, also `86400`) answers a read saved in the last 24 hours and reads live past that, `any` answers saved reads only. It applies to every part except a raw part, which reads live, and the AI profile, which keeps its own saved profile; the email part keeps a find for 21 days under `24h`. `<part>@<max_age>` in `include` sets one part apart.",
+						"schema": {
+							"type": "string",
+							"enum": ["0", "24h", "any"],
+							"default": "24h"
+						},
+						"examples": {
+							"default": {
+								"value": "24h",
+								"x-disabled": true
+							}
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Each included part under its key in `data`, and the total cost in `meta`.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": ["data", "meta"],
+									"properties": {
+										"data": {
+											"type": "object",
+											"properties": {
+												"profile": {
+													"$ref": "#/components/schemas/Profile",
+													"nullable": true,
+													"description": "Profile"
+												}
+											}
+										},
+										"meta": {
+											"$ref": "#/components/schemas/V2Meta"
+										},
+										"errors": {
+											"type": "array",
+											"description": "Present when a part failed. Each failed part is not billed.",
+											"items": {
+												"$ref": "#/components/schemas/V2PartError"
+											}
+										}
+									}
+								}
+							}
+						}
+					},
+					"400": {
+						"$ref": "#/components/responses/InvalidRequest"
+					},
+					"401": {
+						"$ref": "#/components/responses/Unauthorized"
+					},
+					"402": {
+						"$ref": "#/components/responses/InsufficientBalance"
+					},
+					"404": {
+						"description": "`cached=cache_only` found nothing saved for these arguments (`not_cached`; call again with `cached=auto` to fetch it), or the LinkedIn account or item does not exist (`not_found`). You are not charged.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelope"
+								}
+							}
+						}
+					},
+					"429": {
+						"$ref": "#/components/responses/RateLimitExceeded"
+					},
+					"502": {
+						"$ref": "#/components/responses/UpstreamError"
+					},
+					"503": {
+						"$ref": "#/components/responses/BillingUnavailable"
+					},
+					"504": {
+						"$ref": "#/components/responses/UpstreamTimeout"
+					}
+				}
+			}
+		},
+		"/v2/linkedin/company": {
+			"get": {
+				"tags": ["LinkedIn API"],
+				"operationId": "v2LinkedInCompany",
+				"summary": "Company",
+				"x-dashboard-cost": "$0.0006",
+				"x-definition": "src/lib/v2/catalog.ts",
+				"x-example-query": {
+					"handle": "microsoft",
+					"include": "account,posts,jobs:36,job_count,ads:36"
+				},
+				"x-link-patterns": {
+					"input": "handle",
+					"patterns": ["^(https?://)?((www|m|web|mobile)\\.)?linkedin\\.com/(company|school|showcase)/[^/?#]+"],
+					"priority": 1000000
+				},
+				"description": "One LinkedIn company: pick its details, posts, jobs and ads.\n\nA list part takes a count, such as `jobs:200`.",
+				"security": [
+					{
+						"bearerAuth": []
+					}
+				],
+				"parameters": [
+					{
+						"name": "handle",
+						"in": "query",
+						"required": true,
+						"description": "Company slug or `https://www.linkedin.com/company/<slug>` URL.",
+						"schema": {
+							"type": "string"
+						},
+						"example": "microsoft"
+					},
+					{
+						"name": "include",
+						"in": "query",
+						"required": false,
+						"description": "The parts to read, as a comma list, each written `<part>[:<setting>][:raw][@<max_age>]`. Default `account,posts`.\n- `account` Company details: Name, about, industry, headquarters, website, followers, size, type and specialties. $0.0003. Default.\n- `posts` Posts and stats: Every post the public page shows, newest first, with posting cadence, engagement and format figures. $0.0003. Default.\n- `jobs` Open jobs: The jobs the company has open, newest search first. $0.17 per 10,000 distinct jobs. With no count it reads 80 jobs (about 59 s); a call answers up to 390 (about 287 s) and runs a larger count as a job.\n- `job_count` Open job count: How many jobs the company has open worldwide; `count_exact` is false for a rounded figure. $0.0003.\n- `ads` Ads: The company's ads in the LinkedIn Ad Library. $0.11 per 1,000 distinct ads. With no count it reads 48 ads (about 59 s); a call answers up to 216 (about 263 s) and runs a larger count as a job.",
+						"schema": {
+							"type": "string",
+							"default": "account,posts"
+						},
+						"examples": {
+							"default": {
+								"value": "account,posts,jobs:36,job_count,ads:36",
+								"x-disabled": true
+							}
+						}
+					},
+					{
+						"name": "max_age",
+						"in": "query",
+						"required": false,
+						"description": "How old a saved read may be. `0` always reads live, `24h` (default, also `86400`) answers a read saved in the last 24 hours and reads live past that, `any` answers saved reads only. It applies to every part except a raw part, which reads live, and the AI profile, which keeps its own saved profile; the email part keeps a find for 21 days under `24h`. `<part>@<max_age>` in `include` sets one part apart.",
+						"schema": {
+							"type": "string",
+							"enum": ["0", "24h", "any"],
+							"default": "24h"
+						},
+						"examples": {
+							"default": {
+								"value": "24h",
+								"x-disabled": true
+							}
+						}
+					},
+					{
+						"name": "cursor",
+						"in": "query",
+						"required": false,
+						"description": "The `next_cursor` of an earlier answer, with `include` naming that one list.",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"name": "callback_url",
+						"in": "query",
+						"required": false,
+						"description": "An HTTPS URL that gets one POST when a crawl job this call started ends, with the job and its cost. It applies to each list whose rest runs as a job; a call that starts none ignores it. Send the POST’s Authorization in the `Callback-Authorization` header.",
+						"schema": {
+							"type": "string",
+							"format": "uri"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Each included part under its key in `data`, and the total cost in `meta`. A list whose count is past what one call answers holds the items that fit, and `jobs` names the crawl job that reads the rest.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": ["data", "meta"],
+									"properties": {
+										"data": {
+											"type": "object",
+											"properties": {
+												"account": {
+													"$ref": "#/components/schemas/Profile",
+													"nullable": true,
+													"description": "Company details"
+												},
+												"posts": {
+													"$ref": "#/components/schemas/LinkedInCompanyFull",
+													"nullable": true,
+													"description": "Posts and stats"
+												},
+												"jobs": {
+													"type": "object",
+													"required": ["items", "next_cursor", "has_more"],
+													"properties": {
+														"items": {
+															"type": "array",
+															"items": {
+																"$ref": "#/components/schemas/LinkedInJob"
+															}
+														},
+														"next_cursor": {
+															"type": "string",
+															"nullable": true,
+															"description": "Send it as `cursor`, with `include` naming this list, to read on."
+														},
+														"has_more": {
+															"type": "boolean"
+														},
+														"resumes_at": {
+															"type": "string",
+															"format": "date-time",
+															"nullable": true,
+															"description": "Set when the list stopped because every source that reads it has used its pages for the day: when it can read on from `next_cursor`."
+														}
+													},
+													"nullable": true,
+													"description": "Open jobs"
+												},
+												"job_count": {
+													"$ref": "#/components/schemas/LinkedInJobCount",
+													"nullable": true,
+													"description": "Open job count"
+												},
+												"ads": {
+													"type": "object",
+													"required": ["items", "next_cursor", "has_more"],
+													"properties": {
+														"items": {
+															"type": "array",
+															"items": {
+																"$ref": "#/components/schemas/LinkedInAd"
+															}
+														},
+														"next_cursor": {
+															"type": "string",
+															"nullable": true,
+															"description": "Send it as `cursor`, with `include` naming this list, to read on."
+														},
+														"has_more": {
+															"type": "boolean"
+														},
+														"resumes_at": {
+															"type": "string",
+															"format": "date-time",
+															"nullable": true,
+															"description": "Set when the list stopped because every source that reads it has used its pages for the day: when it can read on from `next_cursor`."
+														}
+													},
+													"nullable": true,
+													"description": "Ads"
+												}
+											}
+										},
+										"meta": {
+											"$ref": "#/components/schemas/V2Meta"
+										},
+										"errors": {
+											"type": "array",
+											"description": "Present when a part failed. Each failed part is not billed.",
+											"items": {
+												"$ref": "#/components/schemas/V2PartError"
+											}
+										},
+										"jobs": {
+											"type": "array",
+											"description": "Present when a list’s count is past what one call answers. The list in `data` holds the items this call answered, and each job here reads the rest of its `part`.",
+											"items": {
+												"allOf": [
+													{
+														"$ref": "#/components/schemas/V2Job"
+													},
+													{
+														"type": "object",
+														"required": ["part"],
+														"properties": {
+															"part": {
+																"type": "string",
+																"example": "posts"
+															}
+														}
+													}
+												]
+											}
+										}
+									}
+								}
+							}
+						}
+					},
+					"400": {
+						"$ref": "#/components/responses/InvalidRequest"
+					},
+					"401": {
+						"$ref": "#/components/responses/Unauthorized"
+					},
+					"402": {
+						"$ref": "#/components/responses/InsufficientBalance"
+					},
+					"404": {
+						"description": "`cached=cache_only` found nothing saved for these arguments (`not_cached`; call again with `cached=auto` to fetch it), or the LinkedIn account or item does not exist (`not_found`). You are not charged.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelope"
+								}
+							}
+						}
+					},
+					"429": {
+						"$ref": "#/components/responses/RateLimitExceeded"
+					},
+					"502": {
+						"$ref": "#/components/responses/UpstreamError"
+					},
+					"503": {
+						"$ref": "#/components/responses/BillingUnavailable"
+					},
+					"504": {
+						"$ref": "#/components/responses/UpstreamTimeout"
+					}
+				}
+			}
+		},
+		"/v2/linkedin/post": {
+			"get": {
+				"tags": ["LinkedIn API"],
+				"operationId": "v2LinkedInPost",
+				"summary": "Post",
+				"x-dashboard-cost": "$0.0006",
+				"x-definition": "src/lib/v2/catalog.ts",
+				"x-example-query": {
+					"url": "https://www.linkedin.com/posts/openai_openai-bio-bug-bounty-activity-7481413628601229312-Lbc7",
+					"include": "post"
+				},
+				"x-link-patterns": {
+					"input": "url",
+					"patterns": ["^(https?://)?((www|m|web|mobile)\\.)?linkedin\\.com/(posts/|feed/update/urn:li:)"],
+					"priority": 1000000
+				},
+				"description": "One LinkedIn post with its author, counts and first comments.",
+				"security": [
+					{
+						"bearerAuth": []
+					}
+				],
+				"parameters": [
+					{
+						"name": "url",
+						"in": "query",
+						"required": true,
+						"description": "Post URL under linkedin.com/posts or /feed/update, or its activity id.",
+						"schema": {
+							"type": "string"
+						},
+						"example": "https://www.linkedin.com/posts/openai_openai-bio-bug-bounty-activity-7481413628601229312-Lbc7"
+					},
+					{
+						"name": "include",
+						"in": "query",
+						"required": false,
+						"description": "The parts to read, as a comma list, each written `<part>[:<setting>][:raw][@<max_age>]`. Default `post`.\n- `post` Post details: Text, date, author, reactions, comment count and the first comments. $0.0006. Default.",
+						"schema": {
+							"type": "string",
+							"default": "post"
+						},
+						"examples": {
+							"default": {
+								"value": "post",
+								"x-disabled": true
+							}
+						}
+					},
+					{
+						"name": "max_age",
+						"in": "query",
+						"required": false,
+						"description": "How old a saved read may be. `0` always reads live, `24h` (default, also `86400`) answers a read saved in the last 24 hours and reads live past that, `any` answers saved reads only. It applies to every part except a raw part, which reads live, and the AI profile, which keeps its own saved profile; the email part keeps a find for 21 days under `24h`. `<part>@<max_age>` in `include` sets one part apart.",
+						"schema": {
+							"type": "string",
+							"enum": ["0", "24h", "any"],
+							"default": "24h"
+						},
+						"examples": {
+							"default": {
+								"value": "24h",
+								"x-disabled": true
+							}
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Each included part under its key in `data`, and the total cost in `meta`.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": ["data", "meta"],
+									"properties": {
+										"data": {
+											"type": "object",
+											"properties": {
+												"post": {
+													"$ref": "#/components/schemas/Post",
+													"nullable": true,
+													"description": "Post details"
+												}
+											}
+										},
+										"meta": {
+											"$ref": "#/components/schemas/V2Meta"
+										},
+										"errors": {
+											"type": "array",
+											"description": "Present when a part failed. Each failed part is not billed.",
+											"items": {
+												"$ref": "#/components/schemas/V2PartError"
+											}
+										}
+									}
+								}
+							}
+						}
+					},
+					"400": {
+						"$ref": "#/components/responses/InvalidRequest"
+					},
+					"401": {
+						"$ref": "#/components/responses/Unauthorized"
+					},
+					"402": {
+						"$ref": "#/components/responses/InsufficientBalance"
+					},
+					"404": {
+						"description": "`cached=cache_only` found nothing saved for these arguments (`not_cached`; call again with `cached=auto` to fetch it), or the LinkedIn account or item does not exist (`not_found`). You are not charged.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelope"
+								}
+							}
+						}
+					},
+					"429": {
+						"$ref": "#/components/responses/RateLimitExceeded"
+					},
+					"502": {
+						"$ref": "#/components/responses/UpstreamError"
+					},
+					"503": {
+						"$ref": "#/components/responses/BillingUnavailable"
+					},
+					"504": {
+						"$ref": "#/components/responses/UpstreamTimeout"
+					}
+				}
+			}
+		},
+		"/v2/linkedin/job": {
+			"get": {
+				"tags": ["LinkedIn API"],
+				"operationId": "v2LinkedInJob",
+				"summary": "Job",
+				"x-dashboard-cost": "$0.0003",
+				"x-definition": "src/lib/v2/catalog.ts",
+				"x-example-query": {
+					"id": "4426792692",
+					"include": "job"
+				},
+				"x-link-patterns": {
+					"input": "id",
+					"patterns": ["^(https?://)?((www|m|web|mobile)\\.)?linkedin\\.com/jobs/view/"],
+					"priority": 1000000
+				},
+				"description": "One LinkedIn job posting.",
+				"security": [
+					{
+						"bearerAuth": []
+					}
+				],
+				"parameters": [
+					{
+						"name": "id",
+						"in": "query",
+						"required": true,
+						"description": "Numeric job id or `https://www.linkedin.com/jobs/view/<id>` URL.",
+						"schema": {
+							"type": "string"
+						},
+						"example": "4426792692"
+					},
+					{
+						"name": "include",
+						"in": "query",
+						"required": false,
+						"description": "The parts to read, as a comma list, each written `<part>[:<setting>][:raw][@<max_age>]`. Default `job`.\n- `job` Job details: Title, description, criteria, applicants and company. A closed job answers with `extra.closed` true. $0.0003. Default.",
+						"schema": {
+							"type": "string",
+							"default": "job"
+						},
+						"examples": {
+							"default": {
+								"value": "job",
+								"x-disabled": true
+							}
+						}
+					},
+					{
+						"name": "max_age",
+						"in": "query",
+						"required": false,
+						"description": "How old a saved read may be. `0` always reads live, `24h` (default, also `86400`) answers a read saved in the last 24 hours and reads live past that, `any` answers saved reads only. It applies to every part except a raw part, which reads live, and the AI profile, which keeps its own saved profile; the email part keeps a find for 21 days under `24h`. `<part>@<max_age>` in `include` sets one part apart.",
+						"schema": {
+							"type": "string",
+							"enum": ["0", "24h", "any"],
+							"default": "24h"
+						},
+						"examples": {
+							"default": {
+								"value": "24h",
+								"x-disabled": true
+							}
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Each included part under its key in `data`, and the total cost in `meta`.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": ["data", "meta"],
+									"properties": {
+										"data": {
+											"type": "object",
+											"properties": {
+												"job": {
+													"$ref": "#/components/schemas/LinkedInJob",
+													"nullable": true,
+													"description": "Job details"
+												}
+											}
+										},
+										"meta": {
+											"$ref": "#/components/schemas/V2Meta"
+										},
+										"errors": {
+											"type": "array",
+											"description": "Present when a part failed. Each failed part is not billed.",
+											"items": {
+												"$ref": "#/components/schemas/V2PartError"
+											}
+										}
+									}
+								}
+							}
+						}
+					},
+					"400": {
+						"$ref": "#/components/responses/InvalidRequest"
+					},
+					"401": {
+						"$ref": "#/components/responses/Unauthorized"
+					},
+					"402": {
+						"$ref": "#/components/responses/InsufficientBalance"
+					},
+					"404": {
+						"description": "`cached=cache_only` found nothing saved for these arguments (`not_cached`; call again with `cached=auto` to fetch it), or the LinkedIn account or item does not exist (`not_found`). You are not charged.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorEnvelope"
+								}
+							}
+						}
+					},
+					"429": {
+						"$ref": "#/components/responses/RateLimitExceeded"
+					},
+					"502": {
+						"$ref": "#/components/responses/UpstreamError"
+					},
+					"503": {
+						"$ref": "#/components/responses/BillingUnavailable"
+					},
+					"504": {
+						"$ref": "#/components/responses/UpstreamTimeout"
+					}
+				}
+			}
+		},
+		"/v1/jobs/{job_id}": {
+			"get": {
+				"tags": ["Crawl jobs"],
+				"operationId": "crawlJobStatus",
+				"summary": "Crawl job status",
+				"security": [
+					{
+						"bearerAuth": []
+					}
+				],
+				"description": "The state of one of your jobs: queued, running, payment_required, ready or failed. This read answers 200 in every state but payment_required, so read data.status to know the job is done.",
+				"parameters": [
+					{
+						"name": "job_id",
+						"in": "path",
+						"required": true,
+						"description": "The `batch_id` of a job a call of yours started.",
+						"schema": {
+							"type": "string"
+						},
+						"example": "job_9a166c3ca35778f307e9c0468c5664d3"
+					}
+				],
+				"x-definition": "src/lib/openapi-crawl-jobs.ts",
+				"x-example-query": {
+					"job_id": "job_9a166c3ca35778f307e9c0468c5664d3"
+				},
+				"responses": {
+					"200": {
+						"description": "Current job state. cost is the total job charge, while meta.cost is zero for this poll.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": ["data", "meta"],
+									"properties": {
+										"data": {
+											"type": "object",
+											"required": [
+												"batch_id",
+												"status",
+												"status_url",
+												"results_url",
+												"cost",
+												"item_count",
+												"asked",
+												"error",
+												"retry_at",
+												"total",
+												"done_count",
+												"failed_count",
+												"progress",
+												"created_at",
+												"started_at",
+												"finished_at"
+											],
+											"properties": {
+												"batch_id": {
+													"type": "string"
+												},
+												"status": {
+													"type": "string",
+													"enum": ["queued", "running", "payment_required", "ready", "failed"]
+												},
+												"status_url": {
+													"type": "string"
+												},
+												"results_url": {
+													"type": "string"
+												},
+												"cost": {
+													"type": "string"
+												},
+												"item_count": {
+													"type": "integer",
+													"nullable": true
+												},
+												"asked": {
+													"type": "integer",
+													"nullable": true,
+													"description": "The items the job asked for, as `asked` on a v2 list part, so an `item_count` below it means the list came back short. Null until the job first reads, and when it named no count, such as a read back to a date."
+												},
+												"error": {
+													"type": "string",
+													"nullable": true,
+													"description": "Null unless failed. A failed target carries its own code; incomplete_result appears only when it has none and pages of the result are missing. profile_not_found, post_not_found, upstream_not_found or not_found: the target does not exist or is not visible; a web page that answered 404 or 410 reads not_found, as a sync call answers it. account_unavailable: the account exists, but the platform does not show it to the public (private, restricted, or hidden by Instagram), the same code a sync call answers; results answer 403. Retrying will not change the result until the account changes. not_cached: cached=cache_only found no saved read. incomplete_result: pages of the result are missing; results answer 502. target_tls_failed, target_refused, target_unreachable or target_unavailable: the target site of a web job failed the read, the same code a sync call answers; results answer 424. scrape_blocked: the platform blocked the read, the same code a sync call answers; retry later with a new job. capacity_exhausted: no logged-in reader was free, and source_paused: the source is paused, the same codes a sync call answers; results answer 503; retry later with a new job. temporarily_unavailable: the target could not be read for now (a spent wait or a failed proxy transport); results answer 503; retry later with a new job. result_item_too_large: one result unit exceeds the delivery budget. result_snapshot_missing or result_snapshot_corrupt: the crawler could not serve the retained result of a paid job, and its charge is refunded; if the crawler serves it again, a later results read returns it and charges the job again. crawler_submit_400, crawler_submit_404 or crawler_submit_422: the crawl service refused the job request. crawler_job_failed: any other failure; the same job is not expected to succeed if resubmitted. cancelled: the job was cancelled with POST /v1/jobs/{job_id}/cancel. A job cancelled or failed while it ran bills the distinct items results_url answered while it ran. Its results_url then returns every item the crawler stored before it stopped, and the first such read bills the items past those. When the balance cannot pay for them, that read answers 402 until you top up. result_snapshot_missing and result_snapshot_corrupt follow a charge, and that charge is refunded."
+												},
+												"retry_at": {
+													"type": "string",
+													"format": "date-time",
+													"nullable": true,
+													"description": "Null unless the job failed temporarily_unavailable because a crawl route was closed for every caller. Then it is when the route opens again, and the response carries the same time as a Retry-After header in seconds. Submit a new job after it."
+												},
+												"total": {
+													"type": "integer",
+													"description": "Targets in the job. A POST /v1/crawl/web-scraping-api?mode=job call with a targets list has up to 200; every other job has one."
+												},
+												"done_count": {
+													"type": "integer",
+													"description": "Targets served and billed. 0 until the job is ready."
+												},
+												"failed_count": {
+													"type": "integer",
+													"description": "Targets that failed. A failed target answers the items it read before it failed beside its error_code, and the job bills them as it bills a done target's items. A failed target that read no item costs nothing. A job submitted as a targets list, or holding two or more targets, is ready at no cost when all its targets failed with no item, and its results list each failure; a single-body job whose target failed with no item is failed with its code."
+												},
+												"progress": {
+													"type": "object",
+													"nullable": true,
+													"required": ["pages", "items", "waiting_since", "resumes_at"],
+													"description": "What an open job of one target has read so far, or null before its first read and once it ends. A followers or following read takes up to 19 pages per day from one source, and a longer walk moves on to the next source instead of stopping. When every source has used its pages, the job waits with what it read, waiting_since says since when, and resumes_at says when it reads again. Its results_url answers those pages while it waits, unless get_raw was true at submission, whose native pages it answers only once the job ends. The job goes on from where it stopped, and it bills each distinct item once, when it ends. A job that waits 24 h in all ends ready with the pages it read, its target stopped `wait_budget` with a `next_cursor`, or fails temporarily_unavailable when it read none. A job cancelled or failed while it ran bills the distinct items results_url answered while it ran. Its results_url then returns every item the crawler stored before it stopped, and the first such read bills the items past those. When the balance cannot pay for them, that read answers 402 until you top up.",
+													"properties": {
+														"pages": {
+															"type": "integer"
+														},
+														"items": {
+															"type": "integer",
+															"description": "Distinct items read so far."
+														},
+														"waiting_since": {
+															"type": "string",
+															"format": "date-time",
+															"nullable": true
+														},
+														"resumes_at": {
+															"type": "string",
+															"format": "date-time",
+															"nullable": true
+														}
+													}
+												},
+												"created_at": {
+													"type": "string",
+													"format": "date-time",
+													"description": "When the job was submitted."
+												},
+												"started_at": {
+													"type": "string",
+													"format": "date-time",
+													"nullable": true,
+													"description": "When the job started. Null until it starts."
+												},
+												"finished_at": {
+													"type": "string",
+													"format": "date-time",
+													"nullable": true,
+													"description": "When the job finished or failed. Null while it is queued or running."
+												}
+											}
+										},
+										"meta": {
+											"type": "object",
+											"required": ["cost", "request_id"],
+											"properties": {
+												"cost": {
+													"type": "string",
+													"example": "$0.0000"
+												},
+												"request_id": {
+													"type": "string"
+												}
+											}
+										}
+									}
+								}
+							}
+						},
+						"headers": {
+							"Retry-After": {
+								"description": "On a queued or running job: the seconds until the job can next become ready, a few seconds for a young web or search job and up to about a minute for others. Wait that long before the next poll; an earlier poll answers the same. On a job failed temporarily_unavailable: the seconds until the closed crawl route opens again, the same time as retry_at.",
+								"schema": {
+									"type": "integer",
+									"minimum": 0
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Invalid cursor or query parameters."
+					},
+					"401": {
+						"description": "Invalid or revoked API key."
+					},
+					"402": {
+						"description": "The full job charge, or for a running job the items it has read so far, exceeds the balance. Top up at https://api.virev.ai/settings/billing, then poll again. A job that waits for payment returns no result data."
+					},
+					"404": {
+						"description": "Code job_not_found: the job does not exist, has expired or belongs to another account. A site that does not exist reads not_found instead."
+					},
+					"503": {
+						"description": "Job service unavailable. Retry without a second charge."
+					}
+				}
+			}
+		},
+		"/v1/jobs/{job_id}/results": {
+			"get": {
+				"tags": ["Crawl jobs"],
+				"operationId": "crawlJobResults",
+				"summary": "Crawl job results",
+				"security": [
+					{
+						"bearerAuth": []
+					}
+				],
+				"description": "The results of a ready job, up to 3 MiB per answer.",
+				"parameters": [
+					{
+						"name": "job_id",
+						"in": "path",
+						"required": true,
+						"description": "The `batch_id` of a job a call of yours started.",
+						"schema": {
+							"type": "string"
+						},
+						"example": "job_9a166c3ca35778f307e9c0468c5664d3"
+					},
+					{
+						"name": "cursor",
+						"in": "query",
+						"required": false,
+						"description": "The `next_cursor` of the previous results answer, for the next part of the results.",
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"x-definition": "src/lib/openapi-crawl-jobs.ts",
+				"x-example-query": {
+					"job_id": "job_9a166c3ca35778f307e9c0468c5664d3"
+				},
+				"responses": {
+					"200": {
+						"description": "One bounded result delivery page.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": ["data", "meta"],
+									"properties": {
+										"data": {
+											"type": "object",
+											"required": ["batch_id", "results", "next_cursor", "complete"],
+											"properties": {
+												"batch_id": {
+													"type": "string"
+												},
+												"next_cursor": {
+													"type": "string",
+													"nullable": true
+												},
+												"complete": {
+													"type": "boolean"
+												},
+												"results": {
+													"type": "array",
+													"items": {
+														"type": "object",
+														"required": ["index", "operation", "args", "status"],
+														"properties": {
+															"index": {
+																"type": "integer"
+															},
+															"operation": {
+																"type": "string"
+															},
+															"args": {
+																"type": "object",
+																"additionalProperties": true
+															},
+															"status": {
+																"type": "string",
+																"enum": ["done", "failed"],
+																"description": "failed: this target failed and error_code names why. A failed target answers the items it read before it failed beside its error_code, and the job bills them as it bills a done target's items. A failed target that read no item costs nothing."
+															},
+															"error_code": {
+																"type": "string",
+																"description": "Set only on a failed target: the code a sync call for it answers, such as target_refused."
+															},
+															"error": {
+																"type": "string",
+																"description": "Set only on a failed target: what failed, in words."
+															},
+															"stop_reason": {
+																"type": "string",
+																"nullable": true,
+																"description": "Why this target’s read stopped, as a one-page answer names it. `wait_budget`: the target waited 24 h in all for a free reader or a pause, so it ended with the pages it read, and `next_cursor` reads on."
+															},
+															"next_cursor": {
+																"type": "string",
+																"nullable": true,
+																"description": "Where this target's read stopped, such as a list blocked after the pages it read. Send it as `cursor` on a new call for the same target to read on from there. Null once the list ended."
+															},
+															"items": {
+																"type": "array",
+																"description": "Normalized unique items, present unless get_raw was true at submission.",
+																"items": {
+																	"type": "object",
+																	"additionalProperties": true
+																}
+															},
+															"pages": {
+																"type": "array",
+																"description": "Native pages, present when get_raw was true at submission.",
+																"items": {}
+															}
+														}
+													}
+												}
+											}
+										},
+										"meta": {
+											"type": "object",
+											"required": ["cost", "request_id"],
+											"properties": {
+												"cost": {
+													"type": "string",
+													"example": "$0.0000"
+												},
+												"request_id": {
+													"type": "string"
+												}
+											}
+										}
+									}
+								}
+							}
+						}
+					},
+					"202": {
+						"description": "The job is not ready, and the body is the job as status_url answers it. A running job that has read pages also carries results, the pages read so far, with complete false and next_cursor. Read again from next_cursor for the pages after them, before or after the job is ready. The job bills each distinct item once, when it ends. A job cancelled or failed while it ran bills the distinct items results_url answered while it ran. Its results_url then returns every item the crawler stored before it stopped, and the first such read bills the items past those. When the balance cannot pay for them, that read answers 402 until you top up. Such a job answers 202, with no results, until the crawler has stopped it. A read answers 402 when the balance cannot pay for the items read so far. This is a synthetic contract example, not a live capture.",
+						"x-example-provenance": "synthetic-contract",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": ["data", "meta"],
+									"properties": {
+										"data": {
+											"type": "object",
+											"required": [
+												"batch_id",
+												"status",
+												"status_url",
+												"results_url",
+												"cost",
+												"item_count",
+												"asked",
+												"error",
+												"retry_at",
+												"total",
+												"done_count",
+												"failed_count",
+												"progress",
+												"created_at",
+												"started_at",
+												"finished_at"
+											],
+											"properties": {
+												"batch_id": {
+													"type": "string"
+												},
+												"status": {
+													"type": "string",
+													"enum": ["queued", "running", "payment_required", "ready", "failed"]
+												},
+												"status_url": {
+													"type": "string"
+												},
+												"results_url": {
+													"type": "string"
+												},
+												"cost": {
+													"type": "string"
+												},
+												"item_count": {
+													"type": "integer",
+													"nullable": true
+												},
+												"asked": {
+													"type": "integer",
+													"nullable": true,
+													"description": "The items the job asked for, as `asked` on a v2 list part, so an `item_count` below it means the list came back short. Null until the job first reads, and when it named no count, such as a read back to a date."
+												},
+												"error": {
+													"type": "string",
+													"nullable": true,
+													"description": "Null unless failed. A failed target carries its own code; incomplete_result appears only when it has none and pages of the result are missing. profile_not_found, post_not_found, upstream_not_found or not_found: the target does not exist or is not visible; a web page that answered 404 or 410 reads not_found, as a sync call answers it. account_unavailable: the account exists, but the platform does not show it to the public (private, restricted, or hidden by Instagram), the same code a sync call answers; results answer 403. Retrying will not change the result until the account changes. not_cached: cached=cache_only found no saved read. incomplete_result: pages of the result are missing; results answer 502. target_tls_failed, target_refused, target_unreachable or target_unavailable: the target site of a web job failed the read, the same code a sync call answers; results answer 424. scrape_blocked: the platform blocked the read, the same code a sync call answers; retry later with a new job. capacity_exhausted: no logged-in reader was free, and source_paused: the source is paused, the same codes a sync call answers; results answer 503; retry later with a new job. temporarily_unavailable: the target could not be read for now (a spent wait or a failed proxy transport); results answer 503; retry later with a new job. result_item_too_large: one result unit exceeds the delivery budget. result_snapshot_missing or result_snapshot_corrupt: the crawler could not serve the retained result of a paid job, and its charge is refunded; if the crawler serves it again, a later results read returns it and charges the job again. crawler_submit_400, crawler_submit_404 or crawler_submit_422: the crawl service refused the job request. crawler_job_failed: any other failure; the same job is not expected to succeed if resubmitted. cancelled: the job was cancelled with POST /v1/jobs/{job_id}/cancel. A job cancelled or failed while it ran bills the distinct items results_url answered while it ran. Its results_url then returns every item the crawler stored before it stopped, and the first such read bills the items past those. When the balance cannot pay for them, that read answers 402 until you top up. result_snapshot_missing and result_snapshot_corrupt follow a charge, and that charge is refunded."
+												},
+												"retry_at": {
+													"type": "string",
+													"format": "date-time",
+													"nullable": true,
+													"description": "Null unless the job failed temporarily_unavailable because a crawl route was closed for every caller. Then it is when the route opens again, and the response carries the same time as a Retry-After header in seconds. Submit a new job after it."
+												},
+												"total": {
+													"type": "integer",
+													"description": "Targets in the job. A POST /v1/crawl/web-scraping-api?mode=job call with a targets list has up to 200; every other job has one."
+												},
+												"done_count": {
+													"type": "integer",
+													"description": "Targets served and billed. 0 until the job is ready."
+												},
+												"failed_count": {
+													"type": "integer",
+													"description": "Targets that failed. A failed target answers the items it read before it failed beside its error_code, and the job bills them as it bills a done target's items. A failed target that read no item costs nothing. A job submitted as a targets list, or holding two or more targets, is ready at no cost when all its targets failed with no item, and its results list each failure; a single-body job whose target failed with no item is failed with its code."
+												},
+												"progress": {
+													"type": "object",
+													"nullable": true,
+													"required": ["pages", "items", "waiting_since", "resumes_at"],
+													"description": "What an open job of one target has read so far, or null before its first read and once it ends. A followers or following read takes up to 19 pages per day from one source, and a longer walk moves on to the next source instead of stopping. When every source has used its pages, the job waits with what it read, waiting_since says since when, and resumes_at says when it reads again. Its results_url answers those pages while it waits, unless get_raw was true at submission, whose native pages it answers only once the job ends. The job goes on from where it stopped, and it bills each distinct item once, when it ends. A job that waits 24 h in all ends ready with the pages it read, its target stopped `wait_budget` with a `next_cursor`, or fails temporarily_unavailable when it read none. A job cancelled or failed while it ran bills the distinct items results_url answered while it ran. Its results_url then returns every item the crawler stored before it stopped, and the first such read bills the items past those. When the balance cannot pay for them, that read answers 402 until you top up.",
+													"properties": {
+														"pages": {
+															"type": "integer"
+														},
+														"items": {
+															"type": "integer",
+															"description": "Distinct items read so far."
+														},
+														"waiting_since": {
+															"type": "string",
+															"format": "date-time",
+															"nullable": true
+														},
+														"resumes_at": {
+															"type": "string",
+															"format": "date-time",
+															"nullable": true
+														}
+													}
+												},
+												"created_at": {
+													"type": "string",
+													"format": "date-time",
+													"description": "When the job was submitted."
+												},
+												"started_at": {
+													"type": "string",
+													"format": "date-time",
+													"nullable": true,
+													"description": "When the job started. Null until it starts."
+												},
+												"finished_at": {
+													"type": "string",
+													"format": "date-time",
+													"nullable": true,
+													"description": "When the job finished or failed. Null while it is queued or running."
+												},
+												"results": {
+													"type": "array",
+													"items": {
+														"type": "object"
+													}
+												},
+												"next_cursor": {
+													"type": "string",
+													"nullable": true
+												},
+												"complete": {
+													"type": "boolean"
+												}
+											}
+										},
+										"meta": {
+											"type": "object",
+											"required": ["cost", "request_id"],
+											"properties": {
+												"cost": {
+													"type": "string",
+													"example": "$0.0000"
+												},
+												"request_id": {
+													"type": "string"
+												}
+											}
+										}
+									}
+								}
+							}
+						},
+						"headers": {
+							"Retry-After": {
+								"description": "On a queued or running job: the seconds until the job can next become ready, a few seconds for a young web or search job and up to about a minute for others. Wait that long before the next poll; an earlier poll answers the same. On a job failed temporarily_unavailable: the seconds until the closed crawl route opens again, the same time as retry_at.",
+								"schema": {
+									"type": "integer",
+									"minimum": 0
+								}
+							}
+						}
+					},
+					"400": {
+						"description": "Invalid cursor or query parameters. invalid_request: the crawler refused the job's body before any read, so the job read and billed nothing."
+					},
+					"401": {
+						"description": "Invalid or revoked API key."
+					},
+					"402": {
+						"description": "The full job charge, or for a running job the items it has read so far, exceeds the balance. Top up at https://api.virev.ai/settings/billing, then poll again. A job that waits for payment returns no result data."
+					},
+					"404": {
+						"description": "Code job_not_found: the job does not exist, has expired or belongs to another account. A target that does not exist reads not_found, profile_not_found, post_not_found or upstream_not_found instead, and a cached=cache_only job that found no saved read reads not_cached."
+					},
+					"409": {
+						"description": "result_snapshot_missing or result_snapshot_corrupt: the paid result was lost, so the charge is refunded once, and a later read that finds the result again charges it again. result_preparation_required: retry later; this temporary condition does not reverse charges. job_cancelled: the job was cancelled with POST /v1/jobs/{job_id}/cancel before it read an item the balance could pay for, so it has no results, and it costs only the items an earlier results read answered."
+					},
+					"413": {
+						"description": "A result unit does not fit one answer in the selected mode. The job failed before billing."
+					},
+					"424": {
+						"description": "A single-body web job whose target site failed the read: the code its sync call answers, one of target_tls_failed, target_refused, target_unreachable, target_unavailable. A job cancelled or failed while it ran bills the distinct items results_url answered while it ran. Its results_url then returns every item the crawler stored before it stopped, and the first such read bills the items past those. When the balance cannot pay for them, that read answers 402 until you top up. The error message ends with what the job billed."
+					},
+					"502": {
+						"description": "scrape_blocked: the platform blocked the read, answered as a sync call answers it. incomplete_result: pages of the result are missing. upstream_error: the job failed. A job cancelled or failed while it ran bills the distinct items results_url answered while it ran. Its results_url then returns every item the crawler stored before it stopped, and the first such read bills the items past those. When the balance cannot pay for them, that read answers 402 until you top up. The error message ends with what the job billed."
+					},
+					"503": {
+						"description": "temporarily_unavailable: the job failed because a crawl route was closed for every caller. Retry-After gives the seconds until it opens again; submit a new job then. capacity_exhausted or source_paused: no logged-in reader was free or the source is paused, as a sync call answers; submit a new job later. A job cancelled or failed while it ran bills the distinct items results_url answered while it ran. Its results_url then returns every item the crawler stored before it stopped, and the first such read bills the items past those. When the balance cannot pay for them, that read answers 402 until you top up. The error message ends with what the job billed. Without Retry-After, 503 means the job service was unavailable; retry without a second charge.",
+						"headers": {
+							"Retry-After": {
+								"description": "On a queued or running job: the seconds until the job can next become ready, a few seconds for a young web or search job and up to about a minute for others. Wait that long before the next poll; an earlier poll answers the same. On a job failed temporarily_unavailable: the seconds until the closed crawl route opens again, the same time as retry_at.",
+								"schema": {
+									"type": "integer",
+									"minimum": 0
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"/v1/jobs/{job_id}/cancel": {
+			"post": {
+				"tags": ["Crawl jobs"],
+				"operationId": "crawlJobCancel",
+				"summary": "Cancel a crawl job",
+				"x-dashboard-cost": "free",
+				"security": [
+					{
+						"bearerAuth": []
+					}
+				],
+				"description": "Stops a queued, running or payment-required job and returns it as failed with error `cancelled`. A job cancelled or failed while it ran bills the distinct items results_url answered while it ran. Its results_url then returns every item the crawler stored before it stopped, and the first such read bills the items past those. When the balance cannot pay for them, that read answers 402 until you top up.",
+				"parameters": [
+					{
+						"name": "job_id",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"type": "string"
+						},
+						"example": "job_8a4d567dc8fe4fb08b6bda6f6bb4f20b"
+					}
+				],
+				"x-definition": "src/lib/openapi-extras.ts",
+				"x-example-query": {
+					"job_id": "job_8a4d567dc8fe4fb08b6bda6f6bb4f20b"
+				},
+				"responses": {
+					"200": {
+						"description": "The cancelled job.",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": ["data", "meta"],
+									"properties": {
+										"data": {
+											"type": "object",
+											"description": "The job object that GET /v1/jobs/{job_id} returns, after the cancel.",
+											"additionalProperties": true,
+											"required": ["batch_id", "status", "status_url", "results_url", "cost", "item_count", "error"],
+											"properties": {
+												"batch_id": {
+													"type": "string"
+												},
+												"status": {
+													"type": "string",
+													"enum": ["failed"]
+												},
+												"status_url": {
+													"type": "string"
+												},
+												"results_url": {
+													"type": "string"
+												},
+												"cost": {
+													"type": "string"
+												},
+												"item_count": {
+													"type": "integer",
+													"nullable": true
+												},
+												"error": {
+													"type": "string",
+													"enum": ["cancelled"]
+												}
+											}
+										},
+										"meta": {
+											"type": "object",
+											"required": ["cost", "request_id"],
+											"properties": {
+												"cost": {
+													"type": "string",
+													"example": "$0.0000"
+												},
+												"request_id": {
+													"type": "string"
+												}
+											}
+										}
+									}
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Invalid or revoked API key."
+					},
+					"404": {
+						"description": "`job_not_found`: the job does not exist, has expired or belongs to another account."
+					},
+					"409": {
+						"description": "`job_finished`: the job was already ready or failed."
+					},
+					"503": {
+						"description": "Job service unavailable. Retry the cancel; it is safe to repeat."
+					}
+				}
+			}
+		}
+	},
+	"components": {
+		"securitySchemes": {
+			"bearerAuth": {
+				"type": "http",
+				"scheme": "bearer",
+				"bearerFormat": "API key",
+				"description": "Paste your `kb_live_…` key."
+			}
+		},
+		"schemas": {
+			"ApiError": {
+				"type": "object",
+				"required": ["code", "message", "request_id"],
+				"properties": {
+					"code": {
+						"type": "string",
+						"example": "invalid_api_key"
+					},
+					"message": {
+						"type": "string",
+						"example": "Missing or malformed API key."
+					},
+					"request_id": {
+						"type": "string",
+						"example": "req_44f06ebf59a653090cca7817b6664ff2"
+					}
+				}
+			},
+			"ErrorEnvelope": {
+				"type": "object",
+				"required": ["error"],
+				"properties": {
+					"error": {
+						"$ref": "#/components/schemas/ApiError"
+					}
+				}
+			},
+			"Account": {
+				"additionalProperties": false,
+				"properties": {
+					"id": {
+						"type": "string",
+						"nullable": true
+					},
+					"username": {
+						"type": "string",
+						"nullable": true
+					},
+					"full_name": {
+						"type": "string",
+						"nullable": true
+					},
+					"is_verified": {
+						"type": "boolean",
+						"nullable": true
+					},
+					"is_private": {
+						"type": "boolean",
+						"nullable": true
+					},
+					"avatar_url": {
+						"type": "string",
+						"nullable": true
+					},
+					"latest_story_at": {
+						"type": "string",
+						"nullable": true
+					},
+					"extra": {
+						"additionalProperties": true,
+						"default": {},
+						"type": "object"
+					}
+				},
+				"required": ["id", "username", "full_name", "is_verified", "is_private", "avatar_url", "latest_story_at"],
+				"type": "object"
+			},
+			"Link": {
+				"additionalProperties": false,
+				"properties": {
+					"url": {
+						"type": "string",
+						"nullable": true
+					},
+					"title": {
+						"type": "string",
+						"nullable": true
+					}
+				},
+				"required": ["url", "title"],
+				"type": "object"
+			},
+			"Profile": {
+				"additionalProperties": false,
+				"properties": {
+					"id": {
+						"type": "string",
+						"nullable": true
+					},
+					"username": {
+						"type": "string",
+						"nullable": true
+					},
+					"full_name": {
+						"type": "string",
+						"nullable": true
+					},
+					"biography": {
+						"type": "string",
+						"nullable": true
+					},
+					"followers": {
+						"type": "integer",
+						"nullable": true,
+						"description": "Null when the platform hides this count, such as a Facebook person page read logged out. Null never means zero."
+					},
+					"following": {
+						"type": "integer",
+						"nullable": true,
+						"description": "Null when the platform hides this count, such as a Facebook person page read logged out. Null never means zero."
+					},
+					"posts": {
+						"type": "integer",
+						"nullable": true,
+						"description": "Null when the platform hides this count, such as a Facebook person page read logged out. Null never means zero."
+					},
+					"is_verified": {
+						"type": "boolean",
+						"nullable": true
+					},
+					"is_private": {
+						"type": "boolean",
+						"nullable": true
+					},
+					"avatar_url": {
+						"type": "string",
+						"nullable": true
+					},
+					"external_url": {
+						"type": "string",
+						"nullable": true
+					},
+					"links": {
+						"items": {
+							"$ref": "#/components/schemas/Link"
+						},
+						"type": "array"
+					},
+					"category": {
+						"type": "string",
+						"nullable": true
+					},
+					"business_category": {
+						"type": "string",
+						"nullable": true
+					},
+					"is_business": {
+						"type": "boolean",
+						"nullable": true
+					},
+					"is_professional": {
+						"type": "boolean",
+						"nullable": true
+					},
+					"business_email": {
+						"type": "string",
+						"nullable": true
+					},
+					"business_phone": {
+						"type": "string",
+						"nullable": true
+					},
+					"business_address": {
+						"type": "string",
+						"nullable": true
+					},
+					"pronouns": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array"
+					},
+					"highlight_reel_count": {
+						"type": "integer",
+						"nullable": true
+					},
+					"has_clips": {
+						"type": "boolean",
+						"nullable": true
+					},
+					"is_recently_joined": {
+						"type": "boolean",
+						"nullable": true
+					},
+					"fbid": {
+						"type": "string",
+						"nullable": true
+					},
+					"extra": {
+						"additionalProperties": true,
+						"default": {},
+						"type": "object"
+					}
+				},
+				"required": [
+					"id",
+					"username",
+					"full_name",
+					"biography",
+					"followers",
+					"following",
+					"posts",
+					"is_verified",
+					"is_private",
+					"avatar_url",
+					"external_url",
+					"links",
+					"category",
+					"business_category",
+					"is_business",
+					"is_professional",
+					"business_email",
+					"business_phone",
+					"business_address",
+					"pronouns",
+					"highlight_reel_count",
+					"has_clips",
+					"is_recently_joined",
+					"fbid"
+				],
+				"type": "object"
+			},
+			"Media": {
+				"additionalProperties": false,
+				"description": "One media slot of a post or story: the post itself, or one carousel child.",
+				"properties": {
+					"kind": {
+						"enum": ["image", "video"],
+						"type": "string",
+						"nullable": true
+					},
+					"url": {
+						"type": "string",
+						"nullable": true
+					},
+					"width": {
+						"type": "integer",
+						"nullable": true
+					},
+					"height": {
+						"type": "integer",
+						"nullable": true
+					},
+					"duration": {
+						"type": "number",
+						"nullable": true
+					}
+				},
+				"required": ["kind", "url", "width", "height", "duration"],
+				"type": "object"
+			},
+			"Audio": {
+				"additionalProperties": false,
+				"properties": {
+					"id": {
+						"type": "string",
+						"nullable": true
+					},
+					"title": {
+						"type": "string",
+						"nullable": true
+					},
+					"artist": {
+						"type": "string",
+						"nullable": true
+					},
+					"is_original": {
+						"type": "boolean",
+						"nullable": true
+					}
+				},
+				"required": ["id", "title", "artist", "is_original"],
+				"type": "object"
+			},
+			"Post": {
+				"additionalProperties": false,
+				"properties": {
+					"id": {
+						"type": "string",
+						"nullable": true
+					},
+					"shortcode": {
+						"type": "string",
+						"nullable": true
+					},
+					"taken_at": {
+						"type": "string",
+						"nullable": true
+					},
+					"kind": {
+						"enum": ["image", "video", "carousel"],
+						"type": "string",
+						"nullable": true
+					},
+					"product_type": {
+						"type": "string",
+						"nullable": true
+					},
+					"caption": {
+						"type": "string",
+						"nullable": true
+					},
+					"hashtags": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array"
+					},
+					"mentions": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array"
+					},
+					"accessibility_caption": {
+						"type": "string",
+						"nullable": true
+					},
+					"likes": {
+						"type": "integer",
+						"nullable": true
+					},
+					"comments": {
+						"type": "integer",
+						"nullable": true
+					},
+					"views": {
+						"type": "integer",
+						"nullable": true
+					},
+					"counts_hidden": {
+						"type": "boolean",
+						"nullable": true
+					},
+					"comments_disabled": {
+						"type": "boolean",
+						"nullable": true
+					},
+					"is_pinned": {
+						"type": "boolean",
+						"nullable": true
+					},
+					"is_paid_partnership": {
+						"type": "boolean",
+						"nullable": true
+					},
+					"owner": {
+						"allOf": [
+							{
+								"$ref": "#/components/schemas/Account"
+							}
+						],
+						"nullable": true
+					},
+					"coauthors": {
+						"items": {
+							"$ref": "#/components/schemas/Account"
+						},
+						"type": "array"
+					},
+					"sponsors": {
+						"items": {
+							"$ref": "#/components/schemas/Account"
+						},
+						"type": "array"
+					},
+					"tagged": {
+						"items": {
+							"$ref": "#/components/schemas/Account"
+						},
+						"type": "array"
+					},
+					"location": {
+						"allOf": [
+							{
+								"$ref": "#/components/schemas/Location"
+							}
+						],
+						"nullable": true
+					},
+					"audio": {
+						"allOf": [
+							{
+								"$ref": "#/components/schemas/Audio"
+							}
+						],
+						"nullable": true
+					},
+					"thumbnail_url": {
+						"type": "string",
+						"nullable": true
+					},
+					"video_duration": {
+						"type": "number",
+						"nullable": true
+					},
+					"media": {
+						"items": {
+							"$ref": "#/components/schemas/Media"
+						},
+						"type": "array"
+					},
+					"media_urls": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array"
+					},
+					"extra": {
+						"additionalProperties": true,
+						"default": {},
+						"type": "object"
+					}
+				},
+				"required": [
+					"id",
+					"shortcode",
+					"taken_at",
+					"kind",
+					"product_type",
+					"caption",
+					"hashtags",
+					"mentions",
+					"accessibility_caption",
+					"likes",
+					"comments",
+					"views",
+					"counts_hidden",
+					"comments_disabled",
+					"is_pinned",
+					"is_paid_partnership",
+					"owner",
+					"coauthors",
+					"sponsors",
+					"tagged",
+					"location",
+					"audio",
+					"thumbnail_url",
+					"video_duration",
+					"media",
+					"media_urls"
+				],
+				"type": "object"
+			},
+			"Comment": {
+				"additionalProperties": false,
+				"properties": {
+					"id": {
+						"type": "string",
+						"nullable": true
+					},
+					"text": {
+						"type": "string",
+						"nullable": true
+					},
+					"created_at": {
+						"type": "string",
+						"nullable": true
+					},
+					"likes": {
+						"type": "integer",
+						"nullable": true
+					},
+					"replies": {
+						"type": "integer",
+						"nullable": true
+					},
+					"liked_by_owner": {
+						"type": "boolean",
+						"nullable": true
+					},
+					"owner": {
+						"allOf": [
+							{
+								"$ref": "#/components/schemas/Account"
+							}
+						],
+						"nullable": true
+					},
+					"extra": {
+						"additionalProperties": true,
+						"default": {},
+						"type": "object"
+					}
+				},
+				"required": ["id", "text", "created_at", "likes", "replies", "liked_by_owner", "owner"],
+				"type": "object"
+			},
+			"Story": {
+				"additionalProperties": false,
+				"properties": {
+					"id": {
+						"type": "string",
+						"nullable": true
+					},
+					"taken_at": {
+						"type": "string",
+						"nullable": true
+					},
+					"kind": {
+						"enum": ["image", "video"],
+						"type": "string",
+						"nullable": true
+					},
+					"media_url": {
+						"type": "string",
+						"nullable": true
+					},
+					"expires_at": {
+						"type": "string",
+						"nullable": true
+					},
+					"video_duration": {
+						"type": "number",
+						"nullable": true
+					},
+					"mentions": {
+						"items": {
+							"$ref": "#/components/schemas/Account"
+						},
+						"type": "array"
+					},
+					"link": {
+						"type": "string",
+						"nullable": true
+					}
+				},
+				"required": ["id", "taken_at", "kind", "media_url", "expires_at", "video_duration", "mentions", "link"],
+				"type": "object"
+			},
+			"Highlight": {
+				"additionalProperties": false,
+				"properties": {
+					"id": {
+						"type": "string",
+						"nullable": true
+					},
+					"title": {
+						"type": "string",
+						"nullable": true
+					},
+					"cover_url": {
+						"type": "string",
+						"nullable": true
+					},
+					"items": {
+						"type": "integer",
+						"nullable": true
+					},
+					"created_at": {
+						"type": "string",
+						"nullable": true
+					},
+					"owner": {
+						"allOf": [
+							{
+								"$ref": "#/components/schemas/Account"
+							}
+						],
+						"nullable": true
+					},
+					"stories": {
+						"items": {
+							"$ref": "#/components/schemas/Story"
+						},
+						"type": "array"
+					}
+				},
+				"required": ["id", "title", "cover_url", "items", "created_at", "owner", "stories"],
+				"type": "object"
+			},
+			"Location": {
+				"additionalProperties": false,
+				"properties": {
+					"id": {
+						"type": "string",
+						"nullable": true
+					},
+					"name": {
+						"type": "string",
+						"nullable": true
+					},
+					"slug": {
+						"type": "string",
+						"nullable": true
+					},
+					"lat": {
+						"type": "number",
+						"nullable": true
+					},
+					"lng": {
+						"type": "number",
+						"nullable": true
+					},
+					"address": {
+						"type": "string",
+						"nullable": true
+					},
+					"city": {
+						"type": "string",
+						"nullable": true
+					},
+					"phone": {
+						"type": "string",
+						"nullable": true
+					},
+					"website": {
+						"type": "string",
+						"nullable": true
+					},
+					"posts": {
+						"type": "integer",
+						"nullable": true
+					}
+				},
+				"required": ["id", "name", "slug", "lat", "lng", "address", "city", "phone", "website", "posts"],
+				"type": "object"
+			},
+			"About": {
+				"additionalProperties": false,
+				"properties": {
+					"date_joined": {
+						"type": "string",
+						"nullable": true
+					},
+					"country": {
+						"type": "string",
+						"nullable": true
+					},
+					"former_usernames": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array"
+					},
+					"former_username_count": {
+						"type": "integer",
+						"nullable": true
+					},
+					"runs_ads": {
+						"type": "boolean",
+						"nullable": true
+					}
+				},
+				"required": ["date_joined", "country", "former_usernames", "former_username_count", "runs_ads"],
+				"type": "object"
+			},
+			"Transcript": {
+				"type": "object",
+				"additionalProperties": false,
+				"description": "A video’s native caption track as text.",
+				"required": ["video_id", "language", "source_url", "text"],
+				"properties": {
+					"video_id": {
+						"type": "string",
+						"nullable": true
+					},
+					"language": {
+						"type": "string",
+						"nullable": true
+					},
+					"source_url": {
+						"type": "string",
+						"nullable": true,
+						"description": "The caption file TikTok served."
+					},
+					"text": {
+						"type": "string",
+						"nullable": true
+					}
+				}
+			},
+			"Playlist": {
+				"type": "object",
+				"additionalProperties": false,
+				"description": "One playlist (series) a creator curates.",
+				"required": ["id", "name", "videos", "cover_url"],
+				"properties": {
+					"id": {
+						"type": "string",
+						"nullable": true
+					},
+					"name": {
+						"type": "string",
+						"nullable": true
+					},
+					"videos": {
+						"type": "integer",
+						"nullable": true,
+						"description": "Video count; null when TikTok leaves it out."
+					},
+					"cover_url": {
+						"type": "string",
+						"nullable": true
+					}
+				}
+			},
+			"YouTubePlaylist": {
+				"type": "object",
+				"additionalProperties": false,
+				"description": "One playlist.",
+				"required": ["id", "title", "description", "videos", "thumbnail_url", "url"],
+				"properties": {
+					"id": {
+						"type": "string",
+						"nullable": true
+					},
+					"title": {
+						"type": "string",
+						"nullable": true
+					},
+					"description": {
+						"type": "string",
+						"nullable": true
+					},
+					"videos": {
+						"type": "integer",
+						"nullable": true,
+						"description": "Video count; null when YouTube leaves it out."
+					},
+					"thumbnail_url": {
+						"type": "string",
+						"nullable": true
+					},
+					"url": {
+						"type": "string",
+						"nullable": true
+					}
+				}
+			},
+			"YouTubeTranscript": {
+				"type": "object",
+				"additionalProperties": false,
+				"description": "A video’s caption track as timed segments and joined text.",
+				"required": ["video_id", "language", "language_name", "text", "segments", "segments_complete"],
+				"properties": {
+					"video_id": {
+						"type": "string",
+						"nullable": true
+					},
+					"language": {
+						"type": "string",
+						"nullable": true
+					},
+					"language_name": {
+						"type": "string",
+						"nullable": true
+					},
+					"text": {
+						"type": "string",
+						"nullable": true
+					},
+					"segments": {
+						"type": "array",
+						"items": {
+							"type": "object",
+							"properties": {
+								"start_ms": {
+									"type": "integer"
+								},
+								"duration_ms": {
+									"type": "integer",
+									"nullable": true
+								},
+								"text": {
+									"type": "string"
+								}
+							},
+							"additionalProperties": true
+						}
+					},
+					"segments_complete": {
+						"type": "boolean",
+						"nullable": true,
+						"description": "false when YouTube cut the track short."
+					}
+				}
+			},
+			"YouTubeSponsors": {
+				"type": "object",
+				"additionalProperties": false,
+				"required": ["video_id", "is_paid_partnership", "sponsors"],
+				"properties": {
+					"video_id": {
+						"type": "string",
+						"nullable": true
+					},
+					"is_paid_partnership": {
+						"type": "boolean",
+						"nullable": true,
+						"description": "The watch page’s paid promotion disclosure."
+					},
+					"sponsors": {
+						"type": "array",
+						"items": {
+							"type": "object",
+							"additionalProperties": false,
+							"required": ["name", "confidence", "evidence", "source"],
+							"properties": {
+								"name": {
+									"type": "string",
+									"nullable": true
+								},
+								"confidence": {
+									"type": "number",
+									"nullable": true
+								},
+								"evidence": {
+									"type": "string",
+									"nullable": true,
+									"description": "The phrase that names the sponsor."
+								},
+								"source": {
+									"type": "string",
+									"nullable": true,
+									"description": "`description` or `transcript`."
+								}
+							}
+						}
+					}
+				}
+			},
+			"LinkedInJob": {
+				"type": "object",
+				"additionalProperties": false,
+				"description": "One job posting, as a search card or its own page reads it.",
+				"required": [
+					"id",
+					"title",
+					"company",
+					"location",
+					"employment_type",
+					"seniority_level",
+					"workplace_type",
+					"description",
+					"skills",
+					"published_at",
+					"expires_at",
+					"applicants",
+					"url",
+					"apply_url",
+					"extra"
+				],
+				"properties": {
+					"id": {
+						"type": "string",
+						"nullable": true
+					},
+					"title": {
+						"type": "string",
+						"nullable": true
+					},
+					"company": {
+						"allOf": [
+							{
+								"$ref": "#/components/schemas/Account"
+							}
+						],
+						"nullable": true
+					},
+					"location": {
+						"type": "string",
+						"nullable": true
+					},
+					"employment_type": {
+						"type": "string",
+						"nullable": true
+					},
+					"seniority_level": {
+						"type": "string",
+						"nullable": true
+					},
+					"workplace_type": {
+						"type": "string",
+						"nullable": true
+					},
+					"description": {
+						"type": "string",
+						"nullable": true,
+						"description": "Null on a search card; the job read carries it."
+					},
+					"skills": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						}
+					},
+					"published_at": {
+						"type": "string",
+						"nullable": true
+					},
+					"expires_at": {
+						"type": "string",
+						"nullable": true
+					},
+					"applicants": {
+						"type": "integer",
+						"nullable": true
+					},
+					"url": {
+						"type": "string",
+						"nullable": true
+					},
+					"apply_url": {
+						"type": "string",
+						"nullable": true
+					},
+					"extra": {
+						"type": "object",
+						"additionalProperties": true,
+						"description": "Facts only LinkedIn carries; `{}` when none."
+					}
+				}
+			},
+			"LinkedInJobCount": {
+				"type": "object",
+				"additionalProperties": false,
+				"required": ["company_id", "count", "count_exact", "count_lower_bound"],
+				"properties": {
+					"company_id": {
+						"type": "string",
+						"nullable": true
+					},
+					"count": {
+						"type": "integer",
+						"nullable": true
+					},
+					"count_exact": {
+						"type": "boolean",
+						"nullable": true,
+						"description": "False when LinkedIn shows a rounded figure such as 10,000+."
+					},
+					"count_lower_bound": {
+						"type": "boolean",
+						"nullable": true
+					}
+				}
+			},
+			"LinkedInAd": {
+				"type": "object",
+				"additionalProperties": false,
+				"description": "One Ad Library ad.",
+				"required": [
+					"id",
+					"advertiser",
+					"advertiser_type",
+					"payer",
+					"format",
+					"ad_copy",
+					"media_urls",
+					"destination_urls",
+					"impression_start",
+					"impression_end",
+					"impressions_exact",
+					"impressions_min",
+					"impressions_max",
+					"targeting",
+					"restricted",
+					"url",
+					"extra"
+				],
+				"properties": {
+					"id": {
+						"type": "string",
+						"nullable": true
+					},
+					"advertiser": {
+						"allOf": [
+							{
+								"$ref": "#/components/schemas/Account"
+							}
+						],
+						"nullable": true
+					},
+					"advertiser_type": {
+						"type": "string",
+						"nullable": true
+					},
+					"payer": {
+						"type": "string",
+						"nullable": true
+					},
+					"format": {
+						"type": "string",
+						"nullable": true
+					},
+					"ad_copy": {
+						"type": "string",
+						"nullable": true
+					},
+					"media_urls": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						}
+					},
+					"destination_urls": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						}
+					},
+					"impression_start": {
+						"type": "string",
+						"nullable": true,
+						"description": "The first day the ad ran, `YYYY-MM-DD`."
+					},
+					"impression_end": {
+						"type": "string",
+						"nullable": true
+					},
+					"impressions_exact": {
+						"type": "integer",
+						"nullable": true
+					},
+					"impressions_min": {
+						"type": "integer",
+						"nullable": true
+					},
+					"impressions_max": {
+						"type": "integer",
+						"nullable": true
+					},
+					"targeting": {
+						"type": "object",
+						"additionalProperties": true
+					},
+					"restricted": {
+						"type": "boolean",
+						"nullable": true
+					},
+					"url": {
+						"type": "string",
+						"nullable": true
+					},
+					"extra": {
+						"type": "object",
+						"additionalProperties": true,
+						"description": "Facts only LinkedIn carries; `{}` when none."
+					}
+				}
+			},
+			"LinkedInCompanyFull": {
+				"type": "object",
+				"additionalProperties": false,
+				"required": ["profile", "posts", "computed"],
+				"properties": {
+					"profile": {
+						"$ref": "#/components/schemas/Profile"
+					},
+					"posts": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/Post"
+						}
+					},
+					"computed": {
+						"type": "object",
+						"additionalProperties": true,
+						"nullable": true,
+						"description": "Cadence, engagement and format figures."
+					}
+				}
+			},
+			"EnrichmentResponseData": {
+				"type": "object",
+				"description": "The AI read of one Instagram account. Every field except `primary_niche` is always present, and a field the model could not tell is `null`.",
+				"required": [
+					"entity_type",
+					"account_role",
+					"category_ids",
+					"sub_niches",
+					"commercial_intent",
+					"brand_safety",
+					"gender",
+					"age_range",
+					"country",
+					"primary_language",
+					"tagline",
+					"bio_summary",
+					"content_summary"
+				],
+				"properties": {
+					"entity_type": {
+						"type": "string",
+						"enum": ["individual_creator", "brand", "business", "media", "other"],
+						"example": "brand",
+						"description": "What kind of account it is."
+					},
+					"account_role": {
+						"type": "string",
+						"enum": ["creator", "brand", "artist", "business", "media", "other"],
+						"example": "brand",
+						"description": "The part the account plays in brand deals."
+					},
+					"category_ids": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						},
+						"example": ["P0203", "P020401"],
+						"description": "Up to 3 virev category ids, main first. `P` ids are company categories and `C` ids creator categories. `[]` when the account is neither."
+					},
+					"sub_niches": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						},
+						"example": ["Athletic footwear", "Sportswear", "Running shoes"],
+						"description": "What the account sells or posts about, in a few words each."
+					},
+					"commercial_intent": {
+						"type": "string",
+						"description": "`fully_commercial`, `active_monetizer` or `hobbyist`. Some older stored answers read `unknown`.",
+						"example": "fully_commercial"
+					},
+					"brand_safety": {
+						"type": "string",
+						"description": "`safe`, `mostly_safe`, `mature` or `unsafe`. Some older stored answers read `unknown`.",
+						"example": "safe"
+					},
+					"gender": {
+						"type": "string",
+						"description": "`male`, `female` or `unknown`.",
+						"example": "unknown",
+						"nullable": true
+					},
+					"age_range": {
+						"type": "string",
+						"description": "`0_17`, `18_24`, `25_34`, `35_54`, `55_plus` or `unknown`, from an age the bio or captions state.",
+						"example": "unknown",
+						"nullable": true
+					},
+					"country": {
+						"type": "string",
+						"description": "Full English country name.",
+						"example": "United States",
+						"nullable": true
+					},
+					"primary_language": {
+						"type": "string",
+						"description": "Full English name of the language most captions use.",
+						"example": "English",
+						"nullable": true
+					},
+					"tagline": {
+						"type": "string",
+						"description": "One short line on the account.",
+						"example": "Just Do It."
+					},
+					"bio_summary": {
+						"type": "string",
+						"description": "One sentence on the account. Empty or `null` when there is nothing to describe.",
+						"example": "Nike is a sportswear brand promoting athletic footwear and apparel, including running and basketball products.",
+						"nullable": true
+					},
+					"content_summary": {
+						"type": "string",
+						"description": "What the posts are about.",
+						"example": "Posts introduce Nike footwear innovations and product launches, including running shoes, basketball shoes, and collaborations."
+					},
+					"primary_niche": {
+						"type": "string",
+						"deprecated": true,
+						"enum": [
+							"art_design",
+							"automotive",
+							"beauty",
+							"books",
+							"business",
+							"comedy",
+							"dance",
+							"education",
+							"entertainment",
+							"fashion",
+							"film_tv",
+							"finance",
+							"fitness",
+							"food_drink",
+							"gaming",
+							"health_wellness",
+							"home",
+							"lifestyle",
+							"music",
+							"news_politics",
+							"outdoors",
+							"parenting_family",
+							"pets",
+							"photography",
+							"religion",
+							"shopping",
+							"social_impact",
+							"sports",
+							"technology",
+							"travel",
+							"other"
+						],
+						"example": "sports",
+						"description": "Only on answers stored before `category_ids` existed. A new run does not write it, so read `category_ids`."
+					}
+				},
+				"additionalProperties": true
+			},
+			"ContactFindResult": {
+				"type": "object",
+				"description": "One subject's contacts. `outcome` is `found` (with `best_email`), `none_found`, or `unknown_subject` (with `reason` and `run` only). A `domain` subject answers `company`: `domain`, `best_email` (the first `valid` or `risky` address in `emails`), `mail`, `pattern`, `emails` (each with a `grade`) and `candidates`.",
+				"properties": {
+					"outcome": {
+						"type": "string",
+						"description": "`found` when `best_email` is set, `none_found` when no contactable email turned up, `unknown_subject` when the subject could not be read.",
+						"enum": ["found", "none_found", "unknown_subject", "company"]
+					},
+					"reason": {
+						"type": "string",
+						"description": "Only with `unknown_subject`: `account_not_found` when the platform has no such account, `nothing_reachable` when nothing that names the subject could be read.",
+						"enum": ["account_not_found", "nothing_reachable"]
+					},
+					"best_email": {
+						"type": "string",
+						"description": "The first active address you can write to. Null means the call was free.",
+						"nullable": true
+					},
+					"subject": {
+						"type": "object",
+						"description": "Who the answer is about.",
+						"properties": {
+							"profile_id": {
+								"type": "integer",
+								"description": "Our id of the primary account, or null when we hold no row for it.",
+								"nullable": true
+							},
+							"linked_profile_ids": {
+								"type": "array",
+								"description": "Our ids of the subject's other accounts whose profiles this answer also read.",
+								"items": {
+									"type": "integer",
+									"description": "One linked profile id."
+								}
+							},
+							"kind": {
+								"type": "string",
+								"description": "Whether the subject is a creator or a brand, or `unknown`.",
+								"enum": ["creator", "brand", "unknown"]
+							},
+							"private": {
+								"type": "boolean",
+								"description": "True when the primary account is private, so only its bio and the open web were read."
+							},
+							"display_name": {
+								"type": "string",
+								"description": "The name on the profile.",
+								"nullable": true
+							},
+							"primary": {
+								"type": "object",
+								"description": "The account the answer is about.",
+								"nullable": true,
+								"properties": {
+									"platform": {
+										"type": "string",
+										"description": "Its network.",
+										"enum": [
+											"instagram",
+											"tiktok",
+											"youtube",
+											"x",
+											"facebook",
+											"threads",
+											"linkedin",
+											"pinterest",
+											"snapchat",
+											"twitch"
+										]
+									},
+									"handle": {
+										"type": "string",
+										"description": "Its handle."
+									}
+								}
+							}
+						}
+					},
+					"emails": {
+						"type": "array",
+						"description": "Every address found, best first.",
+						"items": {
+							"type": "object",
+							"description": "One address.",
+							"properties": {
+								"address": {
+									"type": "string",
+									"description": "The email address."
+								},
+								"rank": {
+									"type": "integer",
+									"description": "Its place in the list: 1 is the address to use first."
+								},
+								"type": {
+									"type": "string",
+									"description": "What the inbox is for.",
+									"enum": [
+										"business",
+										"management",
+										"press",
+										"general",
+										"support",
+										"sales",
+										"personal",
+										"other_role",
+										"noreply"
+									]
+								},
+								"contactable": {
+									"type": "boolean",
+									"description": "False for an address nobody should write to, such as a no-reply or a shop inbox."
+								},
+								"confidence": {
+									"type": "number",
+									"description": "0 to 1: how sure the finder is that the address belongs to the subject."
+								},
+								"owner": {
+									"type": "string",
+									"description": "Whose inbox it is: the subject, a representative such as a manager, a parent company or someone else.",
+									"enum": ["subject", "representative", "parent_company", "other"]
+								},
+								"status": {
+									"type": "string",
+									"description": "`stale` when the address was not seen again on its last read.",
+									"enum": ["active", "stale"]
+								},
+								"link": {
+									"type": "string",
+									"description": "The strongest tie to the subject, such as `declared_by_subject` (its own bio).",
+									"enum": [
+										"input",
+										"declared_by_subject",
+										"platform_business_field",
+										"reciprocal_link",
+										"declared_by_linked",
+										"own_domain_page",
+										"guessed_page_reciprocal",
+										"ai_judged_same_subject"
+									]
+								},
+								"evidence": {
+									"type": "array",
+									"description": "Each place the value was read, which shows the value and ties it to the subject.",
+									"items": {
+										"type": "object",
+										"description": "One place the value was read.",
+										"properties": {
+											"url": {
+												"type": "string",
+												"description": "The page the value was read on."
+											},
+											"where": {
+												"type": "string",
+												"description": "Where on that page.",
+												"enum": [
+													"ig_bio",
+													"ig_business_email",
+													"tt_bio",
+													"yt_about",
+													"yt_description",
+													"link_page",
+													"own_site_home",
+													"own_site_contact",
+													"own_site_footer",
+													"own_site_press",
+													"web_search",
+													"other"
+												]
+											},
+											"quote": {
+												"type": "string",
+												"description": "The text around the value on that page, which may hold the page's HTML or JSON."
+											},
+											"kind": {
+												"type": "string",
+												"description": "Why this place ties the value to the subject.",
+												"enum": [
+													"input",
+													"declared_by_subject",
+													"platform_business_field",
+													"reciprocal_link",
+													"declared_by_linked",
+													"own_domain_page",
+													"guessed_page_reciprocal",
+													"ai_judged_same_subject",
+													"name_match_only",
+													"guessed_page_unclaimed",
+													"third_party_page",
+													"search_snippet",
+													"pattern"
+												]
+											},
+											"hops": {
+												"type": "integer",
+												"description": "Links from the profile to that page: 0 is the profile, 1 a page it links to, 2 a page linked from there."
+											},
+											"seen_at": {
+												"type": "string",
+												"description": "When the finder last saw the value there."
+											}
+										}
+									}
+								},
+								"verification": {
+									"type": "object",
+									"description": "The mail checks on the address.",
+									"properties": {
+										"mx": {
+											"type": "string",
+											"description": "Whether the domain takes mail.",
+											"enum": ["present", "absent", "dead", "unchecked"]
+										},
+										"smtp": {
+											"type": "string",
+											"description": "The last mailbox probe, or `unchecked` when none has run.",
+											"enum": ["deliverable", "undeliverable", "risky", "unknown", "unchecked"]
+										},
+										"checked_at": {
+											"type": "string",
+											"description": "When the checks last ran.",
+											"nullable": true
+										}
+									}
+								},
+								"shared_with": {
+									"type": "integer",
+									"description": "Other profiles that list the same address. 3 or more means a shared desk, such as an agency."
+								},
+								"first_seen_at": {
+									"type": "string",
+									"description": "When the finder first saw the address."
+								},
+								"last_seen_at": {
+									"type": "string",
+									"description": "When the finder last saw the address."
+								},
+								"grade": {
+									"type": "string",
+									"enum": ["valid", "risky", "catch_all", "invalid"],
+									"description": "`valid`: the company published it, or its mailbox took it. `risky`: stored or built from the pattern, with no mailbox check. `catch_all`: the domain takes mail for any address. `invalid`: no mail route, or the mailbox refused it."
+								}
+							}
+						}
+					},
+					"handles": {
+						"type": "object",
+						"description": "The subject's accounts on each of the 10 networks, an empty list where none was found.",
+						"additionalProperties": {
+							"type": "array",
+							"description": "The accounts on that network.",
+							"items": {
+								"type": "object",
+								"description": "One account.",
+								"properties": {
+									"handle": {
+										"type": "string",
+										"description": "Its handle."
+									},
+									"url": {
+										"type": "string",
+										"description": "Its profile link."
+									},
+									"link": {
+										"type": "string",
+										"description": "The strongest tie to the subject, such as `declared_by_subject` (its own bio).",
+										"enum": [
+											"input",
+											"declared_by_subject",
+											"platform_business_field",
+											"reciprocal_link",
+											"declared_by_linked",
+											"own_domain_page",
+											"guessed_page_reciprocal",
+											"ai_judged_same_subject"
+										]
+									},
+									"confidence": {
+										"type": "number",
+										"description": "0 to 1: how sure the finder is that the account is the subject."
+									},
+									"tracked": {
+										"type": "boolean",
+										"description": "True when we hold a profile row for the account."
+									},
+									"evidence": {
+										"type": "array",
+										"description": "Each place the value was read, which shows the value and ties it to the subject.",
+										"items": {
+											"type": "object",
+											"description": "One place the value was read.",
+											"properties": {
+												"url": {
+													"type": "string",
+													"description": "The page the value was read on."
+												},
+												"where": {
+													"type": "string",
+													"description": "Where on that page.",
+													"enum": [
+														"ig_bio",
+														"ig_business_email",
+														"tt_bio",
+														"yt_about",
+														"yt_description",
+														"link_page",
+														"own_site_home",
+														"own_site_contact",
+														"own_site_footer",
+														"own_site_press",
+														"web_search",
+														"other"
+													]
+												},
+												"quote": {
+													"type": "string",
+													"description": "The text around the value on that page, which may hold the page's HTML or JSON."
+												},
+												"kind": {
+													"type": "string",
+													"description": "Why this place ties the value to the subject.",
+													"enum": [
+														"input",
+														"declared_by_subject",
+														"platform_business_field",
+														"reciprocal_link",
+														"declared_by_linked",
+														"own_domain_page",
+														"guessed_page_reciprocal",
+														"ai_judged_same_subject",
+														"name_match_only",
+														"guessed_page_unclaimed",
+														"third_party_page",
+														"search_snippet",
+														"pattern"
+													]
+												},
+												"hops": {
+													"type": "integer",
+													"description": "Links from the profile to that page: 0 is the profile, 1 a page it links to, 2 a page linked from there."
+												},
+												"seen_at": {
+													"type": "string",
+													"description": "When the finder last saw the value there."
+												}
+											}
+										}
+									}
+								}
+							}
+						}
+					},
+					"websites": {
+						"type": "array",
+						"description": "Websites the subject links.",
+						"items": {
+							"type": "object",
+							"description": "One website.",
+							"properties": {
+								"url": {
+									"type": "string",
+									"description": "The site."
+								},
+								"kind": {
+									"type": "string",
+									"description": "`own_site`, `shop` or `other`.",
+									"enum": ["own_site", "shop", "other"]
+								},
+								"link": {
+									"type": "string",
+									"description": "The strongest tie to the subject, such as `declared_by_subject` (its own bio).",
+									"enum": [
+										"input",
+										"declared_by_subject",
+										"platform_business_field",
+										"reciprocal_link",
+										"declared_by_linked",
+										"own_domain_page",
+										"guessed_page_reciprocal",
+										"ai_judged_same_subject"
+									]
+								},
+								"evidence": {
+									"type": "array",
+									"description": "Each place the value was read, which shows the value and ties it to the subject.",
+									"items": {
+										"type": "object",
+										"description": "One place the value was read.",
+										"properties": {
+											"url": {
+												"type": "string",
+												"description": "The page the value was read on."
+											},
+											"where": {
+												"type": "string",
+												"description": "Where on that page.",
+												"enum": [
+													"ig_bio",
+													"ig_business_email",
+													"tt_bio",
+													"yt_about",
+													"yt_description",
+													"link_page",
+													"own_site_home",
+													"own_site_contact",
+													"own_site_footer",
+													"own_site_press",
+													"web_search",
+													"other"
+												]
+											},
+											"quote": {
+												"type": "string",
+												"description": "The text around the value on that page, which may hold the page's HTML or JSON."
+											},
+											"kind": {
+												"type": "string",
+												"description": "Why this place ties the value to the subject.",
+												"enum": [
+													"input",
+													"declared_by_subject",
+													"platform_business_field",
+													"reciprocal_link",
+													"declared_by_linked",
+													"own_domain_page",
+													"guessed_page_reciprocal",
+													"ai_judged_same_subject",
+													"name_match_only",
+													"guessed_page_unclaimed",
+													"third_party_page",
+													"search_snippet",
+													"pattern"
+												]
+											},
+											"hops": {
+												"type": "integer",
+												"description": "Links from the profile to that page: 0 is the profile, 1 a page it links to, 2 a page linked from there."
+											},
+											"seen_at": {
+												"type": "string",
+												"description": "When the finder last saw the value there."
+											}
+										}
+									}
+								}
+							}
+						}
+					},
+					"link_pages": {
+						"type": "array",
+						"description": "Link-in-bio pages the subject declares, such as a Linktree.",
+						"items": {
+							"type": "object",
+							"description": "One link page.",
+							"properties": {
+								"url": {
+									"type": "string",
+									"description": "The page."
+								},
+								"host": {
+									"type": "string",
+									"description": "The service, such as `linktr.ee`."
+								},
+								"link": {
+									"type": "string",
+									"description": "The strongest tie to the subject, such as `declared_by_subject` (its own bio).",
+									"enum": [
+										"input",
+										"declared_by_subject",
+										"platform_business_field",
+										"reciprocal_link",
+										"declared_by_linked",
+										"own_domain_page",
+										"guessed_page_reciprocal",
+										"ai_judged_same_subject"
+									]
+								},
+								"evidence": {
+									"type": "array",
+									"description": "Each place the value was read, which shows the value and ties it to the subject.",
+									"items": {
+										"type": "object",
+										"description": "One place the value was read.",
+										"properties": {
+											"url": {
+												"type": "string",
+												"description": "The page the value was read on."
+											},
+											"where": {
+												"type": "string",
+												"description": "Where on that page.",
+												"enum": [
+													"ig_bio",
+													"ig_business_email",
+													"tt_bio",
+													"yt_about",
+													"yt_description",
+													"link_page",
+													"own_site_home",
+													"own_site_contact",
+													"own_site_footer",
+													"own_site_press",
+													"web_search",
+													"other"
+												]
+											},
+											"quote": {
+												"type": "string",
+												"description": "The text around the value on that page, which may hold the page's HTML or JSON."
+											},
+											"kind": {
+												"type": "string",
+												"description": "Why this place ties the value to the subject.",
+												"enum": [
+													"input",
+													"declared_by_subject",
+													"platform_business_field",
+													"reciprocal_link",
+													"declared_by_linked",
+													"own_domain_page",
+													"guessed_page_reciprocal",
+													"ai_judged_same_subject",
+													"name_match_only",
+													"guessed_page_unclaimed",
+													"third_party_page",
+													"search_snippet",
+													"pattern"
+												]
+											},
+											"hops": {
+												"type": "integer",
+												"description": "Links from the profile to that page: 0 is the profile, 1 a page it links to, 2 a page linked from there."
+											},
+											"seen_at": {
+												"type": "string",
+												"description": "When the finder last saw the value there."
+											}
+										}
+									}
+								}
+							}
+						}
+					},
+					"phones": {
+						"type": "array",
+						"description": "Phone numbers found the same way.",
+						"items": {
+							"type": "object",
+							"description": "One phone number.",
+							"properties": {
+								"number": {
+									"type": "string",
+									"description": "The number as the page shows it."
+								},
+								"e164": {
+									"type": "string",
+									"description": "The number in international form, such as `+12025550100`, when it parses.",
+									"nullable": true
+								},
+								"type": {
+									"type": "string",
+									"description": "What the line is for.",
+									"enum": ["business", "personal", "support", "unknown"]
+								},
+								"contactable": {
+									"type": "boolean",
+									"description": "False for a number nobody should call, such as a support line."
+								},
+								"link": {
+									"type": "string",
+									"description": "The strongest tie to the subject, such as `declared_by_subject` (its own bio).",
+									"enum": [
+										"input",
+										"declared_by_subject",
+										"platform_business_field",
+										"reciprocal_link",
+										"declared_by_linked",
+										"own_domain_page",
+										"guessed_page_reciprocal",
+										"ai_judged_same_subject"
+									]
+								},
+								"evidence": {
+									"type": "array",
+									"description": "Each place the value was read, which shows the value and ties it to the subject.",
+									"items": {
+										"type": "object",
+										"description": "One place the value was read.",
+										"properties": {
+											"url": {
+												"type": "string",
+												"description": "The page the value was read on."
+											},
+											"where": {
+												"type": "string",
+												"description": "Where on that page.",
+												"enum": [
+													"ig_bio",
+													"ig_business_email",
+													"tt_bio",
+													"yt_about",
+													"yt_description",
+													"link_page",
+													"own_site_home",
+													"own_site_contact",
+													"own_site_footer",
+													"own_site_press",
+													"web_search",
+													"other"
+												]
+											},
+											"quote": {
+												"type": "string",
+												"description": "The text around the value on that page, which may hold the page's HTML or JSON."
+											},
+											"kind": {
+												"type": "string",
+												"description": "Why this place ties the value to the subject.",
+												"enum": [
+													"input",
+													"declared_by_subject",
+													"platform_business_field",
+													"reciprocal_link",
+													"declared_by_linked",
+													"own_domain_page",
+													"guessed_page_reciprocal",
+													"ai_judged_same_subject",
+													"name_match_only",
+													"guessed_page_unclaimed",
+													"third_party_page",
+													"search_snippet",
+													"pattern"
+												]
+											},
+											"hops": {
+												"type": "integer",
+												"description": "Links from the profile to that page: 0 is the profile, 1 a page it links to, 2 a page linked from there."
+											},
+											"seen_at": {
+												"type": "string",
+												"description": "When the finder last saw the value there."
+											}
+										}
+									}
+								}
+							}
+						}
+					},
+					"run": {
+						"type": "object",
+						"description": "What the run did.",
+						"properties": {
+							"level": {
+								"type": "string",
+								"description": "The level that ran.",
+								"enum": ["fast", "thorough"]
+							},
+							"freshness": {
+								"type": "string",
+								"description": "The `freshness` the call asked for.",
+								"enum": ["stored", "auto", "refresh"]
+							},
+							"budget_ms": {
+								"type": "integer",
+								"description": "The time the run had, in milliseconds."
+							},
+							"elapsed_ms": {
+								"type": "integer",
+								"description": "The time the run took, in milliseconds."
+							},
+							"partial": {
+								"type": "boolean",
+								"description": "True when the run did not read every page it planned, and `partial_reason` says why."
+							},
+							"partial_reason": {
+								"type": "string",
+								"description": "Why the run is partial, or null when it read everything. `pages_cut_by_budget` means its time ran out before some pages were read, so an answer with no email means those pages were not read yet, not that they hold no email. Call again in about 30 seconds or use the thorough level. A `domain` find answers `no_page_read` when it read none of the company’s pages, so call again or use the thorough level.",
+								"enum": ["pages_cut_by_budget", "no_page_read", null],
+								"nullable": true
+							},
+							"pages_cut": {
+								"type": "integer",
+								"description": "The reads the time limit cut, counting the profile read and each page once."
+							},
+							"stored": {
+								"type": "object",
+								"description": "The answer the finder already held for the subject.",
+								"properties": {
+									"hit": {
+										"type": "boolean",
+										"description": "True when the answer came from the stored run and no page was fetched."
+									},
+									"read_ms": {
+										"type": "integer",
+										"description": "The time the stored read took, in milliseconds."
+									},
+									"last_run_at": {
+										"type": "string",
+										"description": "When the stored run ran.",
+										"nullable": true
+									},
+									"last_run_level": {
+										"type": "string",
+										"description": "The level of the stored run.",
+										"enum": ["fast", "thorough", null],
+										"nullable": true
+									}
+								}
+							},
+							"pages_read": {
+								"type": "integer",
+								"description": "Pages this run fetched."
+							},
+							"pages": {
+								"type": "array",
+								"description": "Each page this run fetched.",
+								"items": {
+									"type": "object",
+									"description": "One page.",
+									"properties": {
+										"url": {
+											"type": "string",
+											"description": "The page."
+										},
+										"why": {
+											"type": "string",
+											"description": "Why the run read it.",
+											"enum": [
+												"own_profile",
+												"sibling_profile",
+												"declared_link",
+												"link_page_outlink",
+												"own_site_path",
+												"guessed_hub",
+												"guessed_domain",
+												"search_result",
+												"script_bundle"
+											]
+										},
+										"outcome": {
+											"type": "string",
+											"description": "How the read went.",
+											"enum": ["ok", "not_owned", "blocked", "timeout", "error"]
+										},
+										"status": {
+											"type": "integer",
+											"description": "The HTTP status, or null when no answer came.",
+											"nullable": true
+										},
+										"ms": {
+											"type": "integer",
+											"description": "The time the read took, in milliseconds."
+										}
+									}
+								}
+							},
+							"ai_calls": {
+								"type": "array",
+								"description": "Each model call the run made.",
+								"items": {
+									"type": "object",
+									"description": "One model call.",
+									"properties": {
+										"model": {
+											"type": "string",
+											"description": "The model."
+										},
+										"purpose": {
+											"type": "string",
+											"description": "What the call decided.",
+											"enum": ["adjudicate_ownership", "classify_types"]
+										},
+										"fresh_input_tokens": {
+											"type": "integer",
+											"description": "Input tokens read fresh."
+										},
+										"cache_read_tokens": {
+											"type": "integer",
+											"description": "Input tokens read from the cache."
+										},
+										"cache_write_tokens": {
+											"type": "integer",
+											"description": "Input tokens written to the cache."
+										},
+										"output_tokens": {
+											"type": "integer",
+											"description": "Output tokens."
+										},
+										"cost_usd": {
+											"type": "number",
+											"description": "What the call cost us, in US dollars."
+										}
+									}
+								}
+							},
+							"search_calls": {
+								"type": "array",
+								"description": "Each web search the run made.",
+								"items": {
+									"type": "object",
+									"description": "One search.",
+									"properties": {
+										"engine": {
+											"type": "string",
+											"description": "The search engine.",
+											"enum": ["google", "bing"]
+										},
+										"query": {
+											"type": "string",
+											"description": "The words searched."
+										},
+										"cost_usd": {
+											"type": "number",
+											"description": "What the search cost us, in US dollars."
+										}
+									}
+								}
+							},
+							"cost_usd": {
+								"type": "number",
+								"description": "What the run cost us in pages, searches and model calls, in US dollars. You pay `meta.cost`."
+							},
+							"skipped": {
+								"type": "array",
+								"description": "Each step the run left out.",
+								"items": {
+									"type": "object",
+									"description": "One step.",
+									"properties": {
+										"step": {
+											"type": "string",
+											"description": "The step, such as `pages`."
+										},
+										"reason": {
+											"type": "string",
+											"description": "Why it was left out.",
+											"enum": ["budget", "not_needed", "blocked", "paused", "level"]
+										}
+									}
+								}
+							},
+							"engine_version": {
+								"type": "string",
+								"description": "The version of the finder that ran."
+							}
+						}
+					},
+					"domain": {
+						"type": "string",
+						"description": "Company results: the domain read."
+					},
+					"mail": {
+						"type": "object",
+						"description": "Company results: the domain’s mail servers by DNS.",
+						"properties": {
+							"dns": {
+								"type": "string",
+								"enum": ["mx_present", "implicit_mx", "null_mx", "no_domain", "no_route", "dns_error"]
+							},
+							"provider": {
+								"type": "string"
+							},
+							"mx": {
+								"type": "array",
+								"items": {
+									"type": "string"
+								}
+							},
+							"catch_all": {
+								"type": "boolean",
+								"nullable": true,
+								"description": "Null when no mailbox check ran."
+							}
+						}
+					},
+					"pattern": {
+						"type": "object",
+						"nullable": true,
+						"description": "Company results: the local part the domain’s person addresses share, such as `first.last`.",
+						"properties": {
+							"pattern": {
+								"type": "string",
+								"nullable": true
+							},
+							"support": {
+								"type": "integer"
+							},
+							"total": {
+								"type": "integer"
+							},
+							"examples": {
+								"type": "array",
+								"items": {
+									"type": "string"
+								}
+							}
+						}
+					},
+					"candidates": {
+						"type": "array",
+						"description": "Company results: addresses built from the pattern for each of `people`, best first. `person` is the index in `people`.",
+						"items": {
+							"type": "object",
+							"properties": {
+								"address": {
+									"type": "string"
+								},
+								"rank": {
+									"type": "integer"
+								},
+								"person": {
+									"type": "integer"
+								},
+								"pattern": {
+									"type": "string"
+								},
+								"grade": {
+									"type": "string",
+									"enum": ["valid", "risky", "catch_all", "invalid"],
+									"description": "`valid`: the company published it, or its mailbox took it. `risky`: stored or built from the pattern, with no mailbox check. `catch_all`: the domain takes mail for any address. `invalid`: no mail route, or the mailbox refused it."
+								},
+								"confidence": {
+									"type": "number"
+								},
+								"evidence": {
+									"type": "array",
+									"items": {
+										"type": "object",
+										"additionalProperties": true
+									}
+								},
+								"smtp": {
+									"type": "string"
+								}
+							},
+							"additionalProperties": true
+						}
+					}
+				},
+				"required": ["outcome", "run"],
+				"additionalProperties": true
+			},
+			"V2Meta": {
+				"type": "object",
+				"required": ["cost", "request_id", "parts"],
+				"properties": {
+					"cost": {
+						"type": "string",
+						"example": "$0.0502",
+						"description": "Total charged for every read of the call, exact to the micro-dollar: 4 decimals, or 5 to 6 when a per-item charge needs them."
+					},
+					"balance": {
+						"type": "string",
+						"example": "$9.95",
+						"description": "Remaining balance after the call."
+					},
+					"request_id": {
+						"type": "string",
+						"example": "req_44f06ebf59a653090cca7817b6664ff2"
+					},
+					"parts": {
+						"type": "array",
+						"description": "One entry per read, with the operation it ran, its status, cost and request id.",
+						"items": {
+							"type": "object",
+							"required": ["part", "operation", "status", "cost"],
+							"properties": {
+								"part": {
+									"type": "string",
+									"example": "account"
+								},
+								"operation": {
+									"type": "string",
+									"example": "instagram.web_profile_info"
+								},
+								"status": {
+									"type": "integer",
+									"example": 200
+								},
+								"cost": {
+									"type": "string",
+									"example": "$0.0002"
+								},
+								"request_id": {
+									"type": "string"
+								},
+								"raw": {
+									"type": "boolean",
+									"description": "Present and true on a part read with `:raw`, whose `data` is the platform’s own answer."
+								},
+								"items": {
+									"type": "integer",
+									"example": 84,
+									"description": "On a list part: the distinct items it answered, each once even when the platform repeated it."
+								},
+								"asked": {
+									"type": "integer",
+									"example": 84,
+									"description": "On a list part: the items the call asked for, its count or the default; `items` below it means the list came back short."
+								},
+								"stopped": {
+									"type": "string",
+									"enum": ["count", "end", "since", "size", "blocked", "time", "private", "not_cached"],
+									"description": "Why a part stopped. On a list part, `count` read the count, `end` the list ended, `since` reached the part’s `<part>_since` date, `size` one more read would pass the 3 MB an answer holds, `blocked` the platform refused a later page, `time` the call’s wait ran out, `private` the account hides this list, so it answers no items and costs nothing, and `not_cached` a `max_age=any` read ran out of saved pages. After any of these but `count`, `end`, `since` and `private`, send `next_cursor` as `cursor` to read on; after `not_cached`, call without `max_age=any` to read it live. A part of any kind whose data is null with `time` was not reached before the call’s wait ran out; it costs nothing, so call again for it."
+								},
+								"job": {
+									"$ref": "#/components/schemas/V2Job"
+								}
+							}
+						}
+					}
+				}
+			},
+			"V2Job": {
+				"type": "object",
+				"description": "The crawl job that reads the rest of a list part. Poll `status_url`, then read `results_url`.",
+				"required": ["id", "status", "status_url", "results_url"],
+				"properties": {
+					"id": {
+						"type": "string",
+						"example": "job_5f0c0e3c-0b7e-4c43-9a55-3f1f4c2c9b1d"
+					},
+					"status": {
+						"type": "string",
+						"example": "queued"
+					},
+					"status_url": {
+						"type": "string",
+						"example": "/v1/jobs/job_5f0c0e3c-0b7e-4c43-9a55-3f1f4c2c9b1d"
+					},
+					"results_url": {
+						"type": "string",
+						"example": "/v1/jobs/job_5f0c0e3c-0b7e-4c43-9a55-3f1f4c2c9b1d/results"
+					}
+				}
+			},
+			"V2PartError": {
+				"type": "object",
+				"required": ["part", "status", "code", "message"],
+				"properties": {
+					"part": {
+						"type": "string",
+						"example": "email"
+					},
+					"status": {
+						"type": "integer",
+						"example": 502
+					},
+					"code": {
+						"type": "string",
+						"example": "upstream_error"
+					},
+					"message": {
+						"type": "string"
+					},
+					"request_id": {
+						"type": "string"
+					},
+					"retry_after": {
+						"type": "integer",
+						"example": 60,
+						"description": "Seconds to wait before you ask for this part again, when its read named a wait."
+					}
+				}
+			}
+		},
+		"responses": {
+			"Unauthorized": {
+				"description": "The API key is missing, malformed or revoked (`invalid_api_key`), expired (`key_expired`) or deactivated (`key_deactivated`).",
+				"content": {
+					"application/json": {
+						"schema": {
+							"$ref": "#/components/schemas/ErrorEnvelope"
+						}
+					}
+				}
+			},
+			"InsufficientBalance": {
+				"description": "Balance is too low for this request.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"$ref": "#/components/schemas/ErrorEnvelope"
+						}
+					}
+				}
+			},
+			"InvalidRequest": {
+				"description": "The request parameters are invalid.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"$ref": "#/components/schemas/ErrorEnvelope"
+						}
+					}
+				}
+			},
+			"UpstreamError": {
+				"description": "Our read failed. A retry may pass.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"$ref": "#/components/schemas/ErrorEnvelope"
+						}
+					}
+				}
+			},
+			"UpstreamTimeout": {
+				"description": "Our read did not answer in time. A retry may pass.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"$ref": "#/components/schemas/ErrorEnvelope"
+						}
+					}
+				}
+			},
+			"BillingUnavailable": {
+				"description": "We could not confirm the charge, so no data came back. Retry.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"$ref": "#/components/schemas/ErrorEnvelope"
+						}
+					}
+				}
+			},
+			"RateLimitExceeded": {
+				"description": "Your organization passed its limit, 300 calls a minute unless we raised it. On a live read, `rate_limited` means the platform slowed the read. Retry after `Retry-After`.",
+				"content": {
+					"application/json": {
+						"schema": {
+							"$ref": "#/components/schemas/ErrorEnvelope"
+						}
+					}
+				}
+			}
+		}
+	}
+}

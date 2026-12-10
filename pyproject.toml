@@ -1,0 +1,50 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "virev"
+dynamic = ["version"]
+description = "Python client for the api.virev.ai Social Data API"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Virev", email = "sieun@virev.ai" }]
+keywords = ["virev", "instagram", "tiktok", "youtube", "social media", "api", "sdk"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Typing :: Typed",
+]
+dependencies = ["httpx>=0.23"]
+
+[project.urls]
+Homepage = "https://api.virev.ai"
+Documentation = "https://api.virev.ai/docs"
+Repository = "https://github.com/sieu-n/virev-python"
+Issues = "https://github.com/sieu-n/virev-python/issues"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.17"]
+
+[tool.hatch.version]
+path = "src/virev/_version.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/virev"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/virev", "scripts/generate.py", "openapi.json", "README.md", "LICENSE"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "scripts"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py39"
+extend-exclude = ["src/virev/_generated.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]
