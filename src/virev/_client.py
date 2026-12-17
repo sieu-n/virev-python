@@ -3,19 +3,25 @@ from __future__ import annotations
 import os
 import random
 import time
-from typing import Any, Dict, Iterator, Mapping, Optional
+from http import HTTPStatus
+from typing import Any, Dict, Iterator, Mapping, Optional, Type, TypeVar
 
 import httpx
 
 from ._generated import Resources
+from ._models import Answer, Model, Page
+from ._query import Subject, build_query
 from ._version import __version__
+
+A = TypeVar("A", bound=Answer)
+M = TypeVar("M", bound=Model)
 
 DEFAULT_BASE_URL = "https://api.virev.ai"
 RETRY_STATUSES = frozenset({429, 500, 502, 503, 504})
 
 
 class VirevError(Exception):
-    """A non-2xx answer from the API."""
+    """A non-2xx answer from the API, with its HTTP `status`, the API's error `code`, `message` and `request_id`."""
 
     def __init__(self, status: int, code: Optional[str], message: str, request_id: Optional[str], body: Any) -> None:
         super().__init__(f"{status} {code}: {message}" if code else f"{status}: {message}")
@@ -24,6 +30,44 @@ class VirevError(Exception):
         self.message = message
         self.request_id = request_id
         self.body = body
+
+
+class BadRequestError(VirevError):
+    """400: the call's arguments are wrong; `message` says which."""
+
+
+class AuthenticationError(VirevError):
+    """401: the API key is missing, unknown or revoked."""
+
+
+class InsufficientBalanceError(VirevError):
+    """402: the workspace's balance does not cover the call. Top up at https://api.virev.ai/dashboard."""
+
+
+class PermissionDeniedError(VirevError):
+    """403: the key may not make this call, or the account is private or hidden."""
+
+
+class NotFoundError(VirevError):
+    """404: no such account, post or job."""
+
+
+class RateLimitError(VirevError):
+    """429: too many calls a minute, after the client's own retries."""
+
+
+class ServerError(VirevError):
+    """5xx: the API or a platform failed, after the client's own retries. A failed call is never billed."""
+
+
+ERRORS: Dict[int, Type[VirevError]] = {
+    HTTPStatus.BAD_REQUEST: BadRequestError,
+    HTTPStatus.UNAUTHORIZED: AuthenticationError,
+    HTTPStatus.PAYMENT_REQUIRED: InsufficientBalanceError,
+    HTTPStatus.FORBIDDEN: PermissionDeniedError,
+    HTTPStatus.NOT_FOUND: NotFoundError,
+    HTTPStatus.TOO_MANY_REQUESTS: RateLimitError,
+}
 
 
 class Virev(Resources):
@@ -70,22 +114,49 @@ class Virev(Resources):
             return response.json()
         raise _error(response)
 
-    def _items(self, path: str, params: Dict[str, Any]) -> Iterator[Dict[str, Any]]:
-        params = dict(params)
-        part = str(params["include"]).split(":")[0]
-        while True:
-            answer = self._call("GET", path, params)
-            job = next((j for j in answer.get("jobs") or [] if j.get("part") == part), None)
-            if job:
-                raise ValueError(
-                    f"{part} became crawl job {job['id']}, because its count is past what one call answers;"
-                    " read it with jobs.results or ask for fewer."
-                )
-            read = (answer.get("data") or {}).get(part) or {}
-            yield from read.get("items") or []
-            if not read.get("has_more") or not read.get("next_cursor"):
-                return
-            params["cursor"] = read["next_cursor"]
+    def _model(self, cls: Type[M], method: str, path: str, params: Dict[str, Any]) -> M:
+        return cls(self._call(method, path, params))
+
+    def _subject(
+        self,
+        subject: Subject[A],
+        ids: Mapping[str, Optional[str]],
+        parts: Mapping[str, Any],
+        options: Mapping[str, Any],
+    ) -> A:
+        query = build_query(subject, ids, parts, options)
+        return self._answer(subject, query)
+
+    def _answer(self, subject: Subject[A], query: Dict[str, str]) -> A:
+        def fetch(part: str, cursor: str) -> Optional[Page[Any]]:
+            entries = [e for e in query.get("include", "").split(",") if e.split(":")[0].split("@")[0] == part]
+            again = {**query, "include": entries[0] if entries else part, "cursor": cursor}
+            answer = self._answer(subject, again)
+            _raise_if_job(answer, part)
+            return getattr(answer, _attr(subject, part))
+
+        cls = subject.answer_class(query.get("include", ""))
+        return cls(self._call("GET", subject.path, query), fetch)  # type: ignore[return-value]
+
+    def _subject_items(
+        self,
+        subject: Subject[Any],
+        ids: Mapping[str, Optional[str]],
+        parts: Mapping[str, Any],
+        options: Mapping[str, Any],
+    ) -> Iterator[Any]:
+        query = build_query(subject, ids, parts, options)
+        entries = [e for e in query.get("include", "").split(",") if e]
+        lists = [e for e in entries if subject.part(e.split(":")[0].split("@")[0]).paged]
+        if len(entries) != 1 or len(lists) != 1:
+            names = ", ".join(p.key for p in subject.parts if p.paged)
+            raise TypeError(f"name exactly one list part to read item by item: {names}")
+        part = lists[0].split(":")[0].split("@")[0]
+        answer = self._answer(subject, query)
+        _raise_if_job(answer, part)
+        page = getattr(answer, _attr(subject, part))
+        if page is not None:
+            yield from page.auto_paging_iter()
 
     def _send(self, method: str, url: str, query: Dict[str, str], json: Any) -> httpx.Response:
         attempt = 0
@@ -121,19 +192,37 @@ def _retry_after(header: Optional[str]) -> Optional[float]:
         return None
 
 
+def _attr(subject: Subject[Any], part: str) -> str:
+    for attr, spec in subject.answer._parts.items():
+        if spec[0] == part:
+            return attr
+    raise KeyError(part)
+
+
+def _raise_if_job(answer: Answer, part: str) -> None:
+    job = next((j for j in answer.get("jobs") or [] if j.get("part") == part), None)
+    if job:
+        raise ValueError(
+            f"{part} became crawl job {job['id']}, because its count is past what one call answers;"
+            " read it with jobs.results or ask for fewer."
+        )
+
+
 def _error(response: httpx.Response) -> VirevError:
     try:
         body: Any = response.json()
     except ValueError:
         body = response.text
+    status = response.status_code
+    cls = ERRORS.get(status) or (ServerError if status >= 500 else VirevError)
     error = body.get("error") if isinstance(body, dict) else None
     if isinstance(error, dict):
-        return VirevError(
-            response.status_code,
+        return cls(
+            status,
             error.get("code"),
             error.get("message") or response.reason_phrase,
             error.get("request_id") or response.headers.get("x-request-id"),
             body,
         )
     message = body if isinstance(body, str) and body else response.reason_phrase
-    return VirevError(response.status_code, None, message, response.headers.get("x-request-id"), body)
+    return cls(status, None, message, response.headers.get("x-request-id"), body)

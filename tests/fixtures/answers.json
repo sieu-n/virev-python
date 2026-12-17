@@ -1,0 +1,3996 @@
+{
+	"/v2/instagram/creator": {
+		"source": "apps/api-portal/src/lib/v2/catalog.previews.json v2InstagramCreator, recorded 2026-12-13T10:00:48.253Z; emails moved to example.com and link queries and *_token values and cursors cut, so the public repo scan passes",
+		"query": {
+			"handle": "romeestrijd",
+			"include": "account,posts:36,followers:36,following:36,email,ai,similar,tagged:36,highlights,about"
+		},
+		"answer": {
+			"data": {
+				"account": {
+					"id": "144912935",
+					"username": "romeestrijd",
+					"full_name": "Romee Strijd",
+					"biography": "info@example.com",
+					"followers": 7750869,
+					"following": 2410,
+					"posts": 2819,
+					"is_verified": true,
+					"is_private": false,
+					"avatar_url": "/examples/instagram/a1f7a473f4e83d93.webp",
+					"external_url": null,
+					"links": [],
+					"category": null,
+					"business_category": null,
+					"is_business": false,
+					"is_professional": true,
+					"business_email": null,
+					"business_phone": null,
+					"business_address": null,
+					"pronouns": [],
+					"highlight_reel_count": null,
+					"has_clips": true,
+					"is_recently_joined": null,
+					"fbid": "17841400508052264",
+					"extra": {}
+				},
+				"posts": {
+					"items": [
+						{
+							"id": "4039742010652954061",
+							"shortcode": "DgQC_SJMQ3N",
+							"taken_at": "2026-11-27T15:53:16+00:00",
+							"kind": "video",
+							"product_type": "clips",
+							"caption": "A @gucci kind of christmas #GucciGift 🖤",
+							"hashtags": ["GucciGift"],
+							"mentions": ["gucci"],
+							"accessibility_caption": null,
+							"likes": 33341,
+							"comments": null,
+							"views": 734123,
+							"counts_hidden": false,
+							"comments_disabled": null,
+							"is_pinned": null,
+							"is_paid_partnership": null,
+							"owner": {
+								"id": "144912935",
+								"username": "romeestrijd",
+								"full_name": null,
+								"is_verified": null,
+								"is_private": null,
+								"avatar_url": null,
+								"latest_story_at": null,
+								"extra": {}
+							},
+							"coauthors": [],
+							"sponsors": [],
+							"tagged": [],
+							"location": null,
+							"audio": null,
+							"thumbnail_url": "/examples/instagram/be75549d91c96dc2.webp",
+							"video_duration": null,
+							"media": [
+								{
+									"kind": "video",
+									"url": "/examples/instagram/be75549d91c96dc2.webp",
+									"width": null,
+									"height": null,
+									"duration": null
+								}
+							],
+							"media_urls": ["/examples/instagram/be75549d91c96dc2.webp"],
+							"extra": {},
+							"key": "id:4039742010652954061"
+						},
+						{
+							"id": "4037001181660384326",
+							"shortcode": "DgGTy-OswxG",
+							"taken_at": "2026-11-23T21:07:44+00:00",
+							"kind": "image",
+							"product_type": "feed",
+							"caption": "dangerously close to booking the chop 💇🏼‍♀️",
+							"hashtags": [],
+							"mentions": [],
+							"accessibility_caption": null,
+							"likes": null,
+							"comments": null,
+							"views": null,
+							"counts_hidden": true,
+							"comments_disabled": null,
+							"is_pinned": null,
+							"is_paid_partnership": null,
+							"owner": {
+								"id": "144912935",
+								"username": "romeestrijd",
+								"full_name": null,
+								"is_verified": null,
+								"is_private": null,
+								"avatar_url": null,
+								"latest_story_at": null,
+								"extra": {}
+							},
+							"coauthors": [],
+							"sponsors": [],
+							"tagged": [],
+							"location": null,
+							"audio": null,
+							"thumbnail_url": "/examples/instagram/75ecf6cebc29a9d0.webp",
+							"video_duration": null,
+							"media": [
+								{
+									"kind": "image",
+									"url": "/examples/instagram/75ecf6cebc29a9d0.webp",
+									"width": null,
+									"height": null,
+									"duration": null
+								}
+							],
+							"media_urls": ["/examples/instagram/75ecf6cebc29a9d0.webp"],
+							"extra": {},
+							"key": "id:4037001181660384326"
+						}
+					],
+					"next_cursor": "recorded-cursor-1",
+					"has_more": true
+				},
+				"followers": {
+					"items": [
+						{
+							"id": "59766767106",
+							"username": "ijvhhjk_bouhhgvjj",
+							"full_name": "jvggyb jugcvhhuioo",
+							"is_verified": false,
+							"is_private": true,
+							"avatar_url": "/examples/instagram/3b891d1fc94b0650.webp",
+							"latest_story_at": null,
+							"extra": {},
+							"key": "id:59766767106"
+						},
+						{
+							"id": "70100156953",
+							"username": "leen.ayod",
+							"full_name": "لولو🍒",
+							"is_verified": false,
+							"is_private": true,
+							"avatar_url": "/examples/instagram/425ca300a12fafd6.webp",
+							"latest_story_at": null,
+							"extra": {},
+							"key": "id:70100156953"
+						}
+					],
+					"next_cursor": "recorded-cursor-2",
+					"has_more": true
+				},
+				"following": {
+					"items": [
+						{
+							"id": "173560420",
+							"username": "cristiano",
+							"full_name": "Cristiano Ronaldo",
+							"is_verified": true,
+							"is_private": false,
+							"avatar_url": "/examples/instagram/da9b7ecce53e0a50.webp",
+							"latest_story_at": "2026-12-12T18:25:04+00:00",
+							"extra": {},
+							"key": "id:173560420"
+						},
+						{
+							"id": "39975841",
+							"username": "mariellesmit",
+							"full_name": "Mariëlle Smit",
+							"is_verified": false,
+							"is_private": false,
+							"avatar_url": "/examples/instagram/719aefd7faae87bd.webp",
+							"latest_story_at": "2026-12-12T14:07:38+00:00",
+							"extra": {},
+							"key": "id:39975841"
+						}
+					],
+					"next_cursor": "recorded-cursor-3",
+					"has_more": true
+				},
+				"email": {
+					"outcome": "found",
+					"subject": {
+						"profile_id": 3343,
+						"linked_profile_ids": [],
+						"kind": "unknown",
+						"private": false,
+						"display_name": "Romee Strijd",
+						"primary": {
+							"platform": "instagram",
+							"handle": "romeestrijd"
+						}
+					},
+					"best_email": "info@example.com",
+					"emails": [
+						{
+							"address": "info@example.com",
+							"rank": 1,
+							"type": "general",
+							"contactable": true,
+							"confidence": 0.94,
+							"owner": "subject",
+							"status": "active",
+							"link": "declared_by_subject",
+							"evidence": [
+								{
+									"url": "https://www.instagram.com/romeestrijd/",
+									"where": "ig_bio",
+									"quote": "info@example.com",
+									"kind": "declared_by_subject",
+									"hops": 0,
+									"seen_at": "2026-12-12T23:19:32.920115Z"
+								}
+							],
+							"verification": {
+								"mx": "present",
+								"smtp": "unchecked",
+								"checked_at": "2026-12-13T10:00:26.025578Z"
+							},
+							"shared_with": 0,
+							"first_seen_at": "2026-10-12T10:10:53.130717Z",
+							"last_seen_at": "2026-12-13T10:00:26.025578Z"
+						}
+					],
+					"handles": {
+						"instagram": [
+							{
+								"handle": "romeestrijd",
+								"url": "https://www.instagram.com/romeestrijd/",
+								"link": "declared_by_linked",
+								"confidence": 0.94,
+								"tracked": true,
+								"evidence": [
+									{
+										"url": "https://www.instagram.com/romeestrijd/",
+										"where": "other",
+										"quote": "",
+										"kind": "declared_by_linked",
+										"hops": 1,
+										"seen_at": "2026-12-13T10:00:26.025578Z"
+									}
+								]
+							}
+						],
+						"tiktok": [],
+						"youtube": [],
+						"x": [],
+						"facebook": [],
+						"threads": [],
+						"linkedin": [],
+						"pinterest": [],
+						"snapchat": [],
+						"twitch": []
+					},
+					"websites": [
+						{
+							"url": "https://romeestrijd.com",
+							"kind": "own_site",
+							"link": "declared_by_subject",
+							"evidence": [
+								{
+									"url": "https://www.instagram.com/romeestrijd/",
+									"where": "other",
+									"quote": "",
+									"kind": "declared_by_subject",
+									"hops": 0,
+									"seen_at": "2026-12-12T23:19:32.920115Z"
+								}
+							]
+						}
+					],
+					"link_pages": [],
+					"phones": [],
+					"run": {
+						"level": "fast",
+						"freshness": "auto",
+						"budget_ms": 1650,
+						"elapsed_ms": 33,
+						"partial": false,
+						"partial_reason": null,
+						"pages_cut": 0,
+						"stored": {
+							"hit": true,
+							"read_ms": 18,
+							"last_run_at": "2026-12-12T23:19:32.914646Z",
+							"last_run_level": "fast"
+						},
+						"pages_read": 0,
+						"pages": [],
+						"ai_calls": [],
+						"search_calls": [],
+						"cost_usd": 0,
+						"skipped": [],
+						"engine_version": "contact-find-v1"
+					}
+				},
+				"ai": {
+					"entity_type": "individual_creator",
+					"account_role": "creator",
+					"sub_niches": ["fashion modeling", "luxury fashion", "brand collaborations"],
+					"commercial_intent": "active_monetizer",
+					"brand_safety": "safe",
+					"gender": "female",
+					"age_range": "25_34",
+					"country": "Netherlands",
+					"primary_language": "English",
+					"tagline": "Fashion model and brand collaborator",
+					"bio_summary": "Romee Strijd is a fashion model who shares fashion, travel and lifestyle content alongside brand collaborations.",
+					"content_summary": "Fashion and luxury-brand posts, modeling-related content, travel snapshots and occasional wellness themes, with paid collaborations including DeMellier.",
+					"category_ids": ["C0204"]
+				},
+				"similar": [
+					{
+						"id": "16516077",
+						"username": "bellahadid",
+						"full_name": "Bella 🦋",
+						"is_verified": true,
+						"is_private": false,
+						"avatar_url": "/examples/instagram/9f05bc7397f45e8f.webp",
+						"latest_story_at": null,
+						"extra": {}
+					},
+					{
+						"id": "25096719",
+						"username": "rosiehw",
+						"full_name": "Rosie HW",
+						"is_verified": true,
+						"is_private": false,
+						"avatar_url": "/examples/instagram/c4c58e4f837b9ffa.webp",
+						"latest_story_at": null,
+						"extra": {}
+					}
+				],
+				"tagged": {
+					"items": [
+						{
+							"id": "4049680871400671553",
+							"shortcode": "DgzW0vhiAlB",
+							"taken_at": null,
+							"kind": "video",
+							"product_type": "clips",
+							"caption": "THE SUPERMODEL BLONDE.\n\nCreating this beautiful look for @romeestrijd 🤍\n\nColour by me\nCut by @hesterwernert\nAt @mogeenamsterdam\n\n#RomeeStrijd #SupermodelBlonde #CelebrityHair #HairTransformation #BlondeHair",
+							"hashtags": ["RomeeStrijd", "SupermodelBlonde", "CelebrityHair", "HairTransformation", "BlondeHair"],
+							"mentions": ["romeestrijd", "hesterwernert", "mogeenamsterdam"],
+							"accessibility_caption": null,
+							"likes": 312,
+							"comments": 102,
+							"views": null,
+							"counts_hidden": false,
+							"comments_disabled": null,
+							"is_pinned": true,
+							"is_paid_partnership": null,
+							"owner": {
+								"id": "1693995733",
+								"username": "bjornlatulippehair",
+								"full_name": "Bjorn Joël la Tulippe",
+								"is_verified": false,
+								"is_private": false,
+								"avatar_url": "/examples/instagram/f1399017000418e1.webp",
+								"latest_story_at": null,
+								"extra": {}
+							},
+							"coauthors": [
+								{
+									"id": "9073469610",
+									"username": "bjurnaboy",
+									"full_name": "Bjorn Joël la Tulippe",
+									"is_verified": false,
+									"is_private": null,
+									"avatar_url": "/examples/instagram/fc1e54d02144f5de.webp",
+									"latest_story_at": null,
+									"extra": {}
+								}
+							],
+							"sponsors": [],
+							"tagged": [],
+							"location": null,
+							"audio": null,
+							"thumbnail_url": "/examples/instagram/c628c5f0534a2f37.webp",
+							"video_duration": 62.437,
+							"media": [
+								{
+									"kind": "video",
+									"url": "/examples/instagram/c628c5f0534a2f37.webp",
+									"width": 720,
+									"height": 1280,
+									"duration": 62.437
+								}
+							],
+							"media_urls": ["/examples/instagram/c628c5f0534a2f37.webp"],
+							"extra": {},
+							"key": "id:4049680871400671553"
+						},
+						{
+							"id": "1983351921397914507",
+							"shortcode": "BuGSBBzgtuL",
+							"taken_at": null,
+							"kind": "image",
+							"product_type": "feed",
+							"caption": "to the wonder🍃☁️🌾💭\n•\n•\n•\nwhere do you want to be rn?\ni badly wish i was in france 🇫🇷",
+							"hashtags": [],
+							"mentions": [],
+							"accessibility_caption": "Photo by RAKEL❤️‍🔥 in Sydney, Australia with @kendalljenner, @fashionweek, @arianagrande, @kyliejenner, @gigihadid, @kimkardashian, @summermckeen, @fashionnova, @taylor_hill, @kjapa, @vsco, @lilireinhart, @josephineskriver, @romeestrijd, @imgmodels, @90s.dazed, and @themayfairgroup.",
+							"likes": 1219,
+							"comments": 232,
+							"views": null,
+							"counts_hidden": false,
+							"comments_disabled": null,
+							"is_pinned": false,
+							"is_paid_partnership": null,
+							"owner": {
+								"id": "1764015047",
+								"username": "rakeldjemil",
+								"full_name": "RAKEL❤️‍🔥",
+								"is_verified": false,
+								"is_private": false,
+								"avatar_url": "/examples/instagram/cc08670943fe0afc.webp",
+								"latest_story_at": null,
+								"extra": {}
+							},
+							"coauthors": [],
+							"sponsors": [],
+							"tagged": [],
+							"location": null,
+							"audio": null,
+							"thumbnail_url": "/examples/instagram/5cd3a6632f7fca14.webp",
+							"video_duration": null,
+							"media": [
+								{
+									"kind": "image",
+									"url": "/examples/instagram/5cd3a6632f7fca14.webp",
+									"width": 1080,
+									"height": 1080,
+									"duration": null
+								}
+							],
+							"media_urls": ["/examples/instagram/5cd3a6632f7fca14.webp"],
+							"extra": {},
+							"key": "id:1983351921397914507"
+						}
+					],
+					"next_cursor": "recorded-cursor-4",
+					"has_more": true
+				},
+				"highlights": [],
+				"about": {
+					"date_joined": "May 2012",
+					"country": "Netherlands",
+					"former_usernames": [],
+					"former_username_count": null,
+					"runs_ads": null
+				}
+			},
+			"meta": {
+				"cost": "$0.116272",
+				"balance": "$5.0000",
+				"request_id": "req_e61573c51c7d5d24e32575866b0df881",
+				"cached": false,
+				"parts": [
+					{
+						"part": "account",
+						"operation": "instagram.loggedout_profile",
+						"status": 200,
+						"cost": "$0.0005",
+						"source": "db",
+						"fetched_at": "2026-12-12T23:18:26.962331+00:00",
+						"request_id": "req_249d6bcebb81da5bc66ee9ef1ae76dc9",
+						"cached": true,
+						"items": null,
+						"stopped": null
+					},
+					{
+						"part": "posts",
+						"operation": "instagram.user_feed",
+						"status": 200,
+						"cost": "$0.0060",
+						"source": "db",
+						"fetched_at": "2026-12-12T23:18:31.517735+00:00",
+						"request_id": "req_8c7732d05b2497eea5a09ccd12cbe835",
+						"cached": true,
+						"items": 36,
+						"stopped": "count",
+						"asked": 36
+					},
+					{
+						"part": "followers",
+						"operation": "instagram.followers",
+						"status": 200,
+						"cost": "$0.0180",
+						"source": "db",
+						"fetched_at": "2026-12-13T01:15:52.736562+00:00",
+						"request_id": "req_1ca5bf0b16b37b2e1cfcd31e7cacfd4d",
+						"cached": true,
+						"items": 36,
+						"stopped": "end",
+						"asked": 36
+					},
+					{
+						"part": "following",
+						"operation": "instagram.following",
+						"status": 200,
+						"cost": "$0.0090",
+						"source": "db",
+						"fetched_at": "2026-12-13T01:15:44.153851+00:00",
+						"request_id": "req_710ed434c7c4d30abb0993be87943c86",
+						"cached": true,
+						"items": 36,
+						"stopped": "count",
+						"asked": 36
+					},
+					{
+						"part": "email",
+						"operation": "contacts.find_fast",
+						"status": 200,
+						"cost": "$0.0200",
+						"request_id": "req_ac843b49fb41fd851f2d81131fbb8439",
+						"cached": true,
+						"items": null,
+						"stopped": null
+					},
+					{
+						"part": "ai",
+						"operation": "intelligence.profile",
+						"status": 200,
+						"cost": "$0.0500",
+						"source": "db",
+						"version": "v4-visual-gpt5.6-terra",
+						"enriched_at": "2026-11-30T03:48:59.722163Z",
+						"model": null,
+						"force_refresh": false,
+						"request_id": "req_edd7cb17615b19436a8301f9dd71c04a",
+						"cached": true,
+						"items": null,
+						"stopped": null
+					},
+					{
+						"part": "similar",
+						"operation": "instagram.related_accounts",
+						"status": 200,
+						"cost": "$0.0001",
+						"source": "db",
+						"fetched_at": "2026-12-12T23:19:34.715103+00:00",
+						"request_id": "req_b56efe47455c0542e6310b0c1f9eb3a5",
+						"cached": true,
+						"items": null,
+						"stopped": null
+					},
+					{
+						"part": "tagged",
+						"operation": "instagram.usertags_feed",
+						"status": 200,
+						"cost": "$0.002572",
+						"source": "live",
+						"fetched_at": "2026-12-13T10:00:47.882417+00:00",
+						"request_id": "req_e5c34dd5337c0258c6c084a03cb49358",
+						"cached": false,
+						"items": 36,
+						"stopped": "count",
+						"asked": 36
+					},
+					{
+						"part": "highlights",
+						"operation": "instagram.highlights_tray",
+						"status": 200,
+						"cost": "$0.0001",
+						"source": "db",
+						"fetched_at": "2026-12-12T23:19:33.885775+00:00",
+						"request_id": "req_f45dd512c18820895a5d418bbf796f9c",
+						"cached": true,
+						"items": null,
+						"stopped": null
+					},
+					{
+						"part": "about",
+						"operation": "instagram.about",
+						"status": 200,
+						"cost": "$0.0100",
+						"source": "db",
+						"fetched_at": "2026-12-13T01:17:07.461922+00:00",
+						"request_id": "req_094d0356f8ab394fcc5733d47116accc",
+						"cached": true,
+						"items": null,
+						"stopped": null
+					}
+				]
+			}
+		}
+	},
+	"/v2/instagram/post": {
+		"source": "apps/api-portal/src/lib/v2/catalog.previews.json v2InstagramPost, recorded 2026-12-12T15:06:46.685Z; emails moved to example.com and link queries and *_token values and cursors cut, so the public repo scan passes",
+		"query": {
+			"url": "https://www.instagram.com/reel/DWl4ib2DhCY/",
+			"include": "post,comments:36,likers"
+		},
+		"answer": {
+			"data": {
+				"post": {
+					"id": "3865744512132190360",
+					"shortcode": "DWl4ib2DhCY",
+					"taken_at": "2026-04-01T14:11:59+00:00",
+					"kind": "video",
+					"product_type": "clips",
+					"caption": "Bad time to not be checking your phone 😭",
+					"hashtags": [],
+					"mentions": [],
+					"accessibility_caption": "Video by MrBeast on April 01, 2026.",
+					"likes": 1542683,
+					"comments": 333093,
+					"views": null,
+					"counts_hidden": false,
+					"comments_disabled": null,
+					"is_pinned": null,
+					"is_paid_partnership": null,
+					"owner": {
+						"id": "2278169415",
+						"username": "mrbeast",
+						"full_name": "MrBeast",
+						"is_verified": true,
+						"is_private": false,
+						"avatar_url": "/examples/instagram/f55c4226ed9b70e9.webp",
+						"latest_story_at": null,
+						"extra": {}
+					},
+					"coauthors": [],
+					"sponsors": [],
+					"tagged": [],
+					"location": null,
+					"audio": {
+						"id": "34463418436635503",
+						"title": "Original audio",
+						"artist": "mrbeast",
+						"is_original": true
+					},
+					"thumbnail_url": "/examples/instagram/52d2ef469912661c.webp",
+					"video_duration": null,
+					"media": [
+						{
+							"kind": "video",
+							"url": null,
+							"width": 720,
+							"height": 1280,
+							"duration": null
+						}
+					],
+					"media_urls": [null],
+					"extra": {}
+				},
+				"comments": {
+					"items": [
+						{
+							"id": "18492012556118425",
+							"text": "bro we are also your subscriber",
+							"created_at": "2026-12-12T13:31:15+00:00",
+							"likes": 0,
+							"replies": null,
+							"liked_by_owner": null,
+							"owner": {
+								"id": "77346711816",
+								"username": "azan_vivo",
+								"full_name": null,
+								"is_verified": false,
+								"is_private": null,
+								"avatar_url": "/examples/instagram/ba9edcc0838c0c88.webp",
+								"latest_story_at": null,
+								"extra": {}
+							},
+							"extra": {},
+							"key": "id:18492012556118425"
+						},
+						{
+							"id": "18104091284427671",
+							"text": "Gold necklace please",
+							"created_at": "2026-12-12T13:27:41+00:00",
+							"likes": 0,
+							"replies": null,
+							"liked_by_owner": null,
+							"owner": {
+								"id": "30442461727",
+								"username": "zk940790",
+								"full_name": null,
+								"is_verified": false,
+								"is_private": null,
+								"avatar_url": "/examples/instagram/3e51a4650788ee63.webp",
+								"latest_story_at": null,
+								"extra": {}
+							},
+							"extra": {},
+							"key": "id:18104091284427671"
+						}
+					],
+					"next_cursor": "recorded-cursor-5",
+					"has_more": true
+				},
+				"likers": null
+			},
+			"meta": {
+				"cost": "$0.001034",
+				"balance": "$5.0000",
+				"request_id": "req_33d99424596831ab6243127f9c86ab0a",
+				"cached": false,
+				"parts": [
+					{
+						"part": "post",
+						"operation": "instagram.post",
+						"status": 200,
+						"cost": "$0.0009",
+						"source": "db",
+						"fetched_at": "2026-12-12T13:35:26.649947+00:00",
+						"request_id": "req_c19df77b93ba6a3e1df2c762a2019ba4",
+						"cached": true,
+						"items": null,
+						"stopped": null
+					},
+					{
+						"part": "comments",
+						"operation": "instagram.post_comments",
+						"status": 200,
+						"cost": "$0.000134",
+						"source": "db",
+						"fetched_at": "2026-12-12T13:35:28.158985+00:00",
+						"request_id": "req_ae8505a619073878b9fecb44b30c8b4a",
+						"cached": true,
+						"items": 36,
+						"stopped": "count",
+						"asked": 36
+					},
+					{
+						"part": "likers",
+						"operation": "instagram.likers",
+						"status": 502,
+						"cost": "$0.0000",
+						"code": "upstream_error",
+						"message": "The platform read failed. Retry it. You are not charged.",
+						"request_id": "req_576e3699b6810af1b26c70d04f66203f"
+					}
+				]
+			},
+			"errors": [
+				{
+					"part": "likers",
+					"status": 502,
+					"code": "upstream_error",
+					"message": "The platform read failed. Retry it. You are not charged.",
+					"request_id": "req_576e3699b6810af1b26c70d04f66203f"
+				}
+			]
+		}
+	},
+	"/v2/linkedin/company": {
+		"source": "crawler-v3 9706210e48 LinkedIn v2_shape answers from the job's live reads on 2026-12-16 (apps/api-portal/tests/unit/linkedin-shape-answers.json), in the /v2 envelope of the earlier recording",
+		"query": {
+			"handle": "microsoft",
+			"include": "account,posts,jobs:3,job_count,ads:3"
+		},
+		"answer": {
+			"data": {
+				"account": {
+					"id": "1035",
+					"urn": "urn:li:organization:1035",
+					"handle": "microsoft",
+					"url": "https://www.linkedin.com/company/microsoft/",
+					"name": "Microsoft",
+					"about": "Every company has a mission. What's ours? To empower every person and every organization to achieve more. We believe technology can and shou",
+					"industry": "Software Development",
+					"size": "10,001+ employees",
+					"size_min": 10001,
+					"size_max": null,
+					"associated_members": 229041,
+					"headquarters": "Redmond, Washington",
+					"country": "US",
+					"company_type": "Public Company",
+					"founded_year": null,
+					"specialties": ["Business Software", "Developer Tools", "Home & Educational Software", "Tablets"],
+					"website": "https://news.microsoft.com/",
+					"logo_url": "https://media.licdn.com/dms/image/v2/D560BAQH32RJQCl3dDQ/company-logo_200_200/B56ZYQ0mrGGoAM-/0/1744038948046/microsoft_logo?e=2147483647&v=",
+					"followers": 29735047,
+					"affiliated_pages": [
+						{
+							"handle": "github",
+							"kind": "company",
+							"url": "https://www.linkedin.com/company/github/",
+							"name": "GitHub",
+							"industry": "Software Development",
+							"location": "San Francisco, CA",
+							"logo_url": "https://media.licdn.com/dms/image/v2/D560BAQGxQRyEwD643g/company-logo_100_100/B56Z3045ErGgAQ-/0/1777930048179/github_logo?e=2147483647&v=bet"
+						},
+						{
+							"handle": "microsoft-ai",
+							"kind": "company",
+							"url": "https://www.linkedin.com/company/microsoft-ai/",
+							"name": "Microsoft AI",
+							"industry": "Software Development",
+							"location": "Redmond, Washington",
+							"logo_url": "https://media.licdn.com/dms/image/v2/D560BAQHFvUw9m77CbA/company-logo_100_100/B56ZnovjGLIsAQ-/0/1760546414603/microsoft_ai_logo?e=2147483647"
+						},
+						{
+							"handle": "xbox",
+							"kind": "company",
+							"url": "https://www.linkedin.com/company/xbox/",
+							"name": "XBOX",
+							"industry": "Entertainment Providers",
+							"location": null,
+							"logo_url": "https://media.licdn.com/dms/image/v2/D560BAQEJSh7bTcAq6A/company-logo_100_100/B56aHm8z9oJ0AI-/0/1794876064044/xbox_logo?e=2147483647&v=beta&"
+						},
+						{
+							"handle": "halostudios",
+							"kind": "company",
+							"url": "https://www.linkedin.com/company/halostudios/",
+							"name": "Halo Studios",
+							"industry": "Computer Games",
+							"location": "Redmond, WA",
+							"logo_url": "https://media.licdn.com/dms/image/v2/D560BAQFFNok03gWXXA/company-logo_100_100/company-logo_100_100/0/1728257606926/343_industries_logo?e=214"
+						}
+					]
+				},
+				"posts": {
+					"company": {
+						"id": "1035",
+						"urn": "urn:li:organization:1035",
+						"handle": "microsoft",
+						"url": "https://www.linkedin.com/company/microsoft/",
+						"name": "Microsoft",
+						"about": "Every company has a mission. What's ours? To empower every person and every organization to achieve more. We believe technology can and shou",
+						"industry": "Software Development",
+						"size": "10,001+ employees",
+						"size_min": 10001,
+						"size_max": null,
+						"associated_members": 229041,
+						"headquarters": "Redmond, Washington",
+						"country": "US",
+						"company_type": "Public Company",
+						"founded_year": null,
+						"specialties": ["Business Software", "Developer Tools", "Home & Educational Software", "Tablets"],
+						"website": "https://news.microsoft.com/",
+						"logo_url": "https://media.licdn.com/dms/image/v2/D560BAQH32RJQCl3dDQ/company-logo_200_200/B56ZYQ0mrGGoAM-/0/1744038948046/microsoft_logo?e=2147483647&v=",
+						"followers": 29735047,
+						"affiliated_pages": [
+							{
+								"handle": "github",
+								"kind": "company",
+								"url": "https://www.linkedin.com/company/github/",
+								"name": "GitHub",
+								"industry": "Software Development",
+								"location": "San Francisco, CA",
+								"logo_url": "https://media.licdn.com/dms/image/v2/D560BAQGxQRyEwD643g/company-logo_100_100/B56Z3045ErGgAQ-/0/1777930048179/github_logo?e=2147483647&v=bet"
+							},
+							{
+								"handle": "microsoft-ai",
+								"kind": "company",
+								"url": "https://www.linkedin.com/company/microsoft-ai/",
+								"name": "Microsoft AI",
+								"industry": "Software Development",
+								"location": "Redmond, Washington",
+								"logo_url": "https://media.licdn.com/dms/image/v2/D560BAQHFvUw9m77CbA/company-logo_100_100/B56ZnovjGLIsAQ-/0/1760546414603/microsoft_ai_logo?e=2147483647"
+							},
+							{
+								"handle": "xbox",
+								"kind": "company",
+								"url": "https://www.linkedin.com/company/xbox/",
+								"name": "XBOX",
+								"industry": "Entertainment Providers",
+								"location": null,
+								"logo_url": "https://media.licdn.com/dms/image/v2/D560BAQEJSh7bTcAq6A/company-logo_100_100/B56aHm8z9oJ0AI-/0/1794876064044/xbox_logo?e=2147483647&v=beta&"
+							},
+							{
+								"handle": "halostudios",
+								"kind": "company",
+								"url": "https://www.linkedin.com/company/halostudios/",
+								"name": "Halo Studios",
+								"industry": "Computer Games",
+								"location": "Redmond, WA",
+								"logo_url": "https://media.licdn.com/dms/image/v2/D560BAQFFNok03gWXXA/company-logo_100_100/company-logo_100_100/0/1728257606926/343_industries_logo?e=214"
+							}
+						]
+					},
+					"posts": [
+						{
+							"id": "7533922939524796416",
+							"urn": "urn:li:activity:7533922939524796416",
+							"url": "https://www.linkedin.com/posts/microsoft_behind-every-lap-is-a-team-building-toward-activity-7533922939524796416-ey6T",
+							"text": "Behind every lap is a team building toward something bigger. Meet the people who help Kimi get ready, stay focused, and make it to the grid ",
+							"posted_at": "2026-12-02T16:00:02.300000+00:00",
+							"format": "text",
+							"reactions": 433,
+							"comments": 13,
+							"hashtags": [],
+							"image_url": null
+						},
+						{
+							"id": "7533220808010174464",
+							"urn": "urn:li:activity:7533220808010174464",
+							"url": "https://www.linkedin.com/posts/microsoft_housing-affordability-climate-resilience-activity-7533220808010174464--_aR",
+							"text": "Housing affordability, climate resilience, public safety: our region's toughest challenges need leaders who can work across sectors. Since 1",
+							"posted_at": "2026-11-30T17:30:01.102000+00:00",
+							"format": "text",
+							"reactions": 186,
+							"comments": 30,
+							"hashtags": [],
+							"image_url": null
+						}
+					],
+					"stats": {
+						"engagement_rate_mean": 1.4847798962618086e-5,
+						"posts_per_week": 7.148918959852306,
+						"top_post": {
+							"id": "7533213299946082306",
+							"url": "https://www.linkedin.com/posts/microsoft_november-2026-microsoft-ignite-activity-7533213299946082306-2jIO",
+							"engagement": 814
+						},
+						"formats": [
+							{
+								"format": "text",
+								"count": 4,
+								"share": 1.0
+							}
+						],
+						"posts_read": 4,
+						"oldest_posted_at": "2026-11-29T17:30:01.689000+00:00",
+						"newest_posted_at": "2026-12-02T16:00:02.300000+00:00",
+						"status": "partial"
+					}
+				},
+				"jobs": {
+					"items": [
+						{
+							"id": "4474182677",
+							"url": "https://www.linkedin.com/jobs/view/principal-applied-scientist-ads-monetization-at-microsoft-4474182677",
+							"title": "Principal Applied Scientist-Ads Monetization",
+							"company": {
+								"id": "1035",
+								"handle": "microsoft",
+								"name": "Microsoft"
+							},
+							"location": "Redmond, WA",
+							"posted_on": "2026-12-04",
+							"insight": "Actively Hiring",
+							"key": "id:4474182677"
+						},
+						{
+							"id": "4478794710",
+							"url": "https://www.linkedin.com/jobs/view/principal-applied-scientist-m365-copilot-at-microsoft-4478794710",
+							"title": "Principal Applied Scientist- M365 Copilot",
+							"company": {
+								"id": "1035",
+								"handle": "microsoft",
+								"name": "Microsoft"
+							},
+							"location": "Redmond, WA",
+							"posted_on": "2026-12-16",
+							"insight": "Be an early applicant",
+							"key": "id:4478794710"
+						},
+						{
+							"id": "4476177880",
+							"url": "https://www.linkedin.com/jobs/view/senior-applied-scientist-ads-monetization-at-microsoft-4476177880",
+							"title": "Senior Applied Scientist - Ads Monetization",
+							"company": {
+								"id": "1035",
+								"handle": "microsoft",
+								"name": "Microsoft"
+							},
+							"location": "Redmond, WA",
+							"posted_on": "2026-12-08",
+							"insight": "Actively Hiring",
+							"key": "id:4476177880"
+						}
+					],
+					"next_cursor": null,
+					"has_more": false
+				},
+				"job_count": {
+					"company_id": "1035",
+					"count": 1000,
+					"count_at_least": true
+				},
+				"ads": {
+					"items": [
+						{
+							"id": "1647940426",
+							"url": "https://www.linkedin.com/ad-library/detail/1647940426",
+							"advertiser": {
+								"kind": null,
+								"id": null,
+								"handle": null,
+								"name": "LaunchDarkly",
+								"url": null,
+								"logo_url": "https://media.licdn.com/dms/image/v2/C560BAQFYzutyDFZMfw/company-logo_100_100/company-logo_100_100/0/1656691661998/launchdarkly_logo?e=17938"
+							},
+							"paid_by": null,
+							"format": "Video Ad",
+							"creative_type": "SPONSORED_VIDEO",
+							"headline": "Running agents, or playing a slot machine?",
+							"text": "Marek Poliks, Head of AI at LaunchDarkly, and Mirco Hering, Managing Director of AI at Accenture, discuss the real risk …",
+							"text_truncated": true,
+							"media_urls": [
+								"https://media.licdn.com/dms/image/v2/D5610AQED4WXw3NDnSg/videocover-high/B56aDqLqqpHUAo-/0/1790635329535?e=2147483647&v=beta&t=7AcqCd0LVQKyV"
+							],
+							"destination_urls": [],
+							"started_on": null,
+							"ended_on": null,
+							"impressions": null,
+							"targeting": null,
+							"detail_read": false,
+							"key": "id:1647940426"
+						},
+						{
+							"id": "1647934266",
+							"url": "https://www.linkedin.com/ad-library/detail/1647934266",
+							"advertiser": {
+								"kind": null,
+								"id": null,
+								"handle": null,
+								"name": "JFrog",
+								"url": null,
+								"logo_url": "https://media.licdn.com/dms/image/v2/D4E0BAQHCVFoGxxzjMA/company-logo_100_100/B4EZ82WwNOIAAM-/0/1783323362335/jfrog_ltd_logo?e=1793836800&v="
+							},
+							"paid_by": null,
+							"format": "Document Ad",
+							"creative_type": "SPONSORED_UPDATE_NATIVE_DOCUMENT",
+							"headline": null,
+							"text": "Don't sacrifice speed for security. See the exact architecture Ledger relies on to automate remediation and secure its s…",
+							"text_truncated": true,
+							"media_urls": [
+								"https://media.licdn.com/dms/image/v2/D5610AQGYP4EaYIJZNw/ads-document-cover-images_480/B56aFG.V8FIcAw-/0/1792192115803/JFrog-Ledger-Case-Stu",
+								"https://media.licdn.com/dms/image/v2/D5610AQGYP4EaYIJZNw/ads-document-cover-images_480/B56aFG.V8FIcAw-/1/1792192115803/JFrog-Ledger-Case-Stu",
+								"https://media.licdn.com/dms/image/v2/D5610AQGYP4EaYIJZNw/ads-document-cover-images_480/B56aFG.V8FIcAw-/2/1792192115803/JFrog-Ledger-Case-Stu"
+							],
+							"destination_urls": [],
+							"started_on": null,
+							"ended_on": null,
+							"impressions": null,
+							"targeting": null,
+							"detail_read": false,
+							"key": "id:1647934266"
+						},
+						{
+							"id": "1647901826",
+							"url": "https://www.linkedin.com/ad-library/detail/1647901826",
+							"advertiser": {
+								"kind": null,
+								"id": null,
+								"handle": null,
+								"name": "LaunchDarkly",
+								"url": null,
+								"logo_url": "https://media.licdn.com/dms/image/v2/C560BAQFYzutyDFZMfw/company-logo_100_100/company-logo_100_100/0/1656691661998/launchdarkly_logo?e=17938"
+							},
+							"paid_by": null,
+							"format": "Video Ad",
+							"creative_type": "SPONSORED_VIDEO",
+							"headline": "Running agents, or playing a slot machine?",
+							"text": "Marek Poliks, Head of AI at LaunchDarkly, and Mirco Hering, Managing Director of AI at Accenture, discuss the real risk …",
+							"text_truncated": true,
+							"media_urls": [
+								"https://media.licdn.com/dms/image/v2/D5610AQED4WXw3NDnSg/videocover-high/B56aDqLqqpHUAo-/0/1790635329535?e=2147483647&v=beta&t=7AcqCd0LVQKyV"
+							],
+							"destination_urls": [],
+							"started_on": null,
+							"ended_on": null,
+							"impressions": null,
+							"targeting": null,
+							"detail_read": false,
+							"key": "id:1647901826"
+						}
+					],
+					"next_cursor": null,
+					"has_more": false
+				}
+			},
+			"meta": {
+				"cost": "$0.005218",
+				"balance": "$5.0000",
+				"request_id": "req_fd8f89b09babc3da3c7d9c52e025f33c",
+				"parts": [
+					{
+						"part": "account",
+						"operation": "linkedin.company",
+						"status": 200,
+						"cost": "$0.0003",
+						"source": "db",
+						"fetched_at": "2026-12-09T10:45:24.819667+00:00",
+						"request_id": "req_2ca7fae3a5ea27de9a7b6b9b51b9fad6"
+					},
+					{
+						"part": "posts",
+						"operation": "linkedin.company_full",
+						"status": 200,
+						"cost": "$0.0003",
+						"source": "db",
+						"fetched_at": "2026-12-09T12:51:57.626760+00:00",
+						"request_id": "req_db164df3ae8559e84d0ab7d6947bb45c"
+					},
+					{
+						"part": "jobs",
+						"operation": "linkedin.company_jobs",
+						"status": 200,
+						"cost": "$0.000589",
+						"source": "db",
+						"fetched_at": "2026-12-09T12:52:10.804557+00:00",
+						"request_id": "req_889d2356cae18a3996df5ac92eeda12d",
+						"items": 36,
+						"asked": 36,
+						"stopped": "count"
+					},
+					{
+						"part": "job_count",
+						"operation": "linkedin.company_job_count",
+						"status": 200,
+						"cost": "$0.0003",
+						"source": "db",
+						"fetched_at": "2026-12-09T12:52:01.022899+00:00",
+						"request_id": "req_e526efef94f7cded63431bcd2808aadb"
+					},
+					{
+						"part": "ads",
+						"operation": "linkedin.company_ads",
+						"status": 200,
+						"cost": "$0.003729",
+						"source": "db",
+						"fetched_at": "2026-12-09T12:52:19.042390+00:00",
+						"request_id": "req_0c944aa149f2853285a13c19d8c0b9e7",
+						"items": 36,
+						"asked": 36,
+						"stopped": "count"
+					}
+				]
+			}
+		}
+	},
+	"/v2/linkedin/job": {
+		"source": "crawler-v3 9706210e48 LinkedIn v2_shape answers from the job's live reads on 2026-12-16 (apps/api-portal/tests/unit/linkedin-shape-answers.json), in the /v2 envelope of the earlier recording",
+		"query": {
+			"id": "4474182677",
+			"include": "job"
+		},
+		"answer": {
+			"data": {
+				"job": {
+					"id": "4474182677",
+					"url": "https://www.linkedin.com/jobs/view/4474182677",
+					"title": "Principal Applied Scientist-Ads Monetization",
+					"company": {
+						"id": "1035",
+						"handle": "microsoft",
+						"name": "Microsoft"
+					},
+					"location": "Redmond, WA",
+					"posted_at": "2026-12-09T16:43:03.127834+00:00",
+					"posted_at_approximate": true,
+					"posted_text": "1 week ago",
+					"employment_type": "Full-time",
+					"seniority_level": "Not Applicable",
+					"industries": "Software Development",
+					"description": "Overview Join Microsoft Monetization to build the future of AI-powered monetization and shape how people discover, choose, and engage with p",
+					"applicants": 29,
+					"applicants_over": null,
+					"applicants_under": null,
+					"applicants_text": "29 applicants",
+					"closed": false,
+					"closed_seen_at": null
+				}
+			},
+			"meta": {
+				"cost": "$0.0003",
+				"balance": "$5.0000",
+				"request_id": "req_d3296d3ddae4c321753f22064de06f53",
+				"parts": [
+					{
+						"part": "job",
+						"operation": "linkedin.job",
+						"status": 200,
+						"cost": "$0.0003",
+						"source": "db",
+						"fetched_at": "2026-12-09T12:51:58.681490+00:00",
+						"request_id": "req_232bb5b807b51ea6d8653efd1813f03c"
+					}
+				]
+			}
+		}
+	},
+	"/v2/linkedin/person": {
+		"source": "crawler-v3 9706210e48 LinkedIn v2_shape answers from the job's live reads on 2026-12-16 (apps/api-portal/tests/unit/linkedin-shape-answers.json), in the /v2 envelope of the earlier recording",
+		"query": {
+			"handle": "reidhoffman",
+			"include": "profile"
+		},
+		"answer": {
+			"data": {
+				"profile": {
+					"id": "1213",
+					"urn": "urn:li:member:1213",
+					"handle": "reidhoffman",
+					"url": "https://www.linkedin.com/in/reidhoffman/",
+					"name": "Reid Hoffman",
+					"headline": "Co-Founder, LinkedIn, Manas AI & Inflection AI. Founding Team, PayPal. Author of Superagency. Podcaster of Possible and Masters of Scale.",
+					"about": "My current priority is investing in and building with AI to benefit humanity.  Recently, I've co-founded Inflection.AI and ManasAI.co.  \n\nI ",
+					"badges": ["Creator", "Top Voice"],
+					"location": "United States",
+					"country": "US",
+					"followers": 2807867,
+					"connections": 500,
+					"connections_exact": false,
+					"current_company": {
+						"name": "Manas AI",
+						"handle": "manas-ai"
+					},
+					"photo_url": "https://media.licdn.com/dms/image/v2/D5603AQHW7wKzPb3DAg/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/171821620"
+				}
+			},
+			"meta": {
+				"cost": "$0.0005",
+				"balance": "$5.0000",
+				"request_id": "req_019293dd079d389d9adcfe611b2bdcaa",
+				"parts": [
+					{
+						"part": "profile",
+						"operation": "linkedin.profile",
+						"status": 200,
+						"cost": "$0.0005",
+						"source": "db",
+						"fetched_at": "2026-12-09T11:09:16.079131+00:00",
+						"request_id": "req_18a03ac8279bf7c3f089514a1d47d147"
+					}
+				]
+			}
+		}
+	},
+	"/v2/linkedin/post": {
+		"source": "crawler-v3 9706210e48 LinkedIn v2_shape answers from the job's live reads on 2026-12-16 (apps/api-portal/tests/unit/linkedin-shape-answers.json), in the /v2 envelope of the earlier recording",
+		"query": {
+			"url": "https://www.linkedin.com/feed/update/urn:li:activity:7521256785148706816/",
+			"include": "post"
+		},
+		"answer": {
+			"data": {
+				"post": {
+					"id": "7521256785148706816",
+					"urn": "urn:li:activity:7521256785148706816",
+					"url": "https://www.linkedin.com/feed/update/urn:li:activity:7521256785148706816/",
+					"text": "We're redefining the SDLC for the agentic era. Lots of GitHub updates this morning at Universe: • GitHub Copilot Fusion delivers frontier-le",
+					"posted_at": "2026-10-28T17:09:15.772000+00:00",
+					"edited": false,
+					"format": "video",
+					"reactions": 11001,
+					"comments": 443,
+					"hashtags": [],
+					"images": [],
+					"video": {
+						"poster_url": "https://media.licdn.com/dms/image/v2/D5605AQFI8obN6sQ-rQ/videocover-low/B56aGDfKnOIsBI-/0/1793207348901?e=2147483647&v=beta&t=X0IkIeAiScAp4D",
+						"url": "https://dms.licdn.com/playlist/vid/v2/D5605AQFI8obN6sQ-rQ/mp4-720p-30fp-crf28/B56aGDfKnOIsB8-/0/1793207349585?e=2147483647&v=beta&t=GfdrZjUj",
+						"aspect_ratio": 1.90625
+					},
+					"author": {
+						"kind": "member",
+						"id": null,
+						"handle": "satyanadella",
+						"url": "https://www.linkedin.com/in/satyanadella/",
+						"name": "Satya Nadella",
+						"headline": "Chairman and CEO at Microsoft",
+						"photo_url": "https://media.licdn.com/dms/image/v2/C5603AQHHUuOSlRVA1w/profile-displayphoto-shrink_400_400/profile-displayphoto-shrink_400_400/0/157972662"
+					},
+					"first_comments": [
+						{
+							"id": "7521270126503936000",
+							"urn": "urn:li:comment:(urn:li:activity:7521256785148706816,7521270126503936000)",
+							"text": "Satya Nadella This does not match with what your company is trying to do. 60000 voluntry exit suggests that you are out of ideas. Copilot is",
+							"commented_at": "2026-10-28T18:02:16.601000+00:00",
+							"reactions": 72,
+							"author": {
+								"kind": "member",
+								"handle": "justdsos366",
+								"url": "https://www.linkedin.com/in/justdsos366/",
+								"name": "Siddharth Sharma"
+							}
+						},
+						{
+							"id": "7521263268317921280",
+							"urn": "urn:li:comment:(urn:li:activity:7521256785148706816,7521263268317921280)",
+							"text": "The line I'd underline in the announcement has no feature attached: \"Developers set the direction, make decisions, and stay accountable for ",
+							"commented_at": "2026-10-28T17:35:01.482000+00:00",
+							"reactions": 9,
+							"author": {
+								"kind": "member",
+								"handle": "yvcorbeil",
+								"url": "https://www.linkedin.com/in/yvcorbeil/",
+								"name": "Yv Corbeil"
+							}
+						}
+					]
+				}
+			},
+			"meta": {
+				"cost": "$0.0009",
+				"balance": "$5.0000",
+				"request_id": "req_f645492609a055c14d31b9087ba2a596",
+				"cached": true,
+				"parts": [
+					{
+						"part": "post",
+						"operation": "linkedin.post",
+						"status": 200,
+						"cost": "$0.0006",
+						"source": "db",
+						"fetched_at": "2026-12-16T07:48:32.317101+00:00",
+						"request_id": "req_697a9f8d5d5318f18945483706fe34be",
+						"cached": true,
+						"items": null,
+						"stopped": null
+					}
+				]
+			}
+		}
+	},
+	"/v2/meta_ads/ad": {
+		"source": "apps/api-portal/src/lib/v2/catalog.previews.json v2MetaAdsAd, recorded 2026-12-09T07:11:39.907Z; emails moved to example.com and link queries and *_token values and cursors cut, so the public repo scan passes",
+		"query": {
+			"id": "https://www.facebook.com/ads/library/",
+			"include": "ad"
+		},
+		"answer": {
+			"data": {
+				"ad": {
+					"id": "1618764609500191",
+					"shortcode": null,
+					"taken_at": "2026-11-24T08:00:00+00:00",
+					"kind": "image",
+					"product_type": "IMAGE",
+					"caption": "Discover Laila Edwards’ favorite cold-weather Nike styles and gifts.",
+					"hashtags": [],
+					"mentions": [],
+					"accessibility_caption": null,
+					"likes": null,
+					"comments": null,
+					"views": null,
+					"counts_hidden": null,
+					"comments_disabled": null,
+					"is_pinned": null,
+					"is_paid_partnership": false,
+					"owner": {
+						"id": "15087023444",
+						"username": "nike",
+						"full_name": "Nike",
+						"is_verified": null,
+						"is_private": false,
+						"avatar_url": "/examples/meta_ads/37d0569b840430a4.webp",
+						"latest_story_at": null,
+						"extra": {
+							"category": "Sportswear",
+							"likes": 39488826,
+							"is_deleted": false,
+							"url": "https://www.facebook.com/nike"
+						}
+					},
+					"coauthors": [],
+					"sponsors": [],
+					"tagged": [],
+					"location": null,
+					"audio": null,
+					"thumbnail_url": "/examples/meta_ads/917501c8baa9e8e7.webp",
+					"video_duration": null,
+					"media": [
+						{
+							"kind": "image",
+							"url": "/examples/meta_ads/917501c8baa9e8e7.webp",
+							"width": null,
+							"height": null,
+							"duration": null
+						}
+					],
+					"media_urls": ["/examples/meta_ads/917501c8baa9e8e7.webp"],
+					"extra": {
+						"url": "https://www.facebook.com/ads/library/",
+						"is_active": true,
+						"end_date": "2026-12-08T08:00:00+00:00",
+						"title": "Give the Gift of Nike",
+						"link_caption": "nike.com",
+						"link_url": "https://www.nike.com/retail",
+						"link_domain": "nike.com",
+						"cta_type": "SHOP_NOW",
+						"cta_text": "Shop now",
+						"collation_id": null,
+						"collation_count": null,
+						"publisher_platforms": ["facebook", "instagram"],
+						"countries": [],
+						"categories": ["UNKNOWN"],
+						"currency": null
+					}
+				}
+			},
+			"meta": {
+				"cost": "$0.0022",
+				"balance": "$5.0000",
+				"request_id": "req_ed6cad65c272311ae004ec105e1bea35",
+				"parts": [
+					{
+						"part": "ad",
+						"operation": "meta_ads.ad",
+						"status": 200,
+						"cost": "$0.0022",
+						"source": "db",
+						"fetched_at": "2026-12-08T19:55:11.134273+00:00",
+						"request_id": "req_674736031f11a2f4e5b90fbd3234cd4e"
+					}
+				]
+			}
+		}
+	},
+	"/v2/meta_ads/advertiser": {
+		"source": "apps/api-portal/src/lib/v2/catalog.previews.json v2MetaAdsAdvertiser, recorded 2026-12-12T23:44:23.961Z; emails moved to example.com and link queries and *_token values and cursors cut, so the public repo scan passes",
+		"query": {
+			"name_or_page": "Huda Beauty",
+			"include": "advertiser,ads:36"
+		},
+		"answer": {
+			"data": {
+				"advertiser": {
+					"id": "114619875225579",
+					"username": "hudabeauty",
+					"full_name": "Huda Beauty",
+					"is_verified": null,
+					"is_private": false,
+					"avatar_url": "/examples/meta_ads/ab3c62dee02a1030.webp",
+					"latest_story_at": null,
+					"extra": {
+						"category": "Arts and entertainment",
+						"likes": 7741470,
+						"is_deleted": false,
+						"url": "https://www.facebook.com/hudabeauty"
+					}
+				},
+				"ads": {
+					"items": [
+						{
+							"id": "1968622130527907",
+							"shortcode": null,
+							"taken_at": "2026-04-03T07:00:00+00:00",
+							"kind": "video",
+							"product_type": "VIDEO",
+							"caption": "🍓☕️",
+							"hashtags": [],
+							"mentions": [],
+							"accessibility_caption": null,
+							"likes": null,
+							"comments": null,
+							"views": null,
+							"counts_hidden": null,
+							"comments_disabled": null,
+							"is_pinned": null,
+							"is_paid_partnership": true,
+							"owner": {
+								"id": "114619875225579",
+								"username": "hudabeauty",
+								"full_name": "Huda Beauty",
+								"is_verified": null,
+								"is_private": false,
+								"avatar_url": "/examples/meta_ads/ab3c62dee02a1030.webp",
+								"latest_story_at": null,
+								"extra": {
+									"category": "Entertainment",
+									"likes": 7741470,
+									"is_deleted": false,
+									"url": "https://www.facebook.com/hudabeauty"
+								}
+							},
+							"coauthors": [],
+							"sponsors": [
+								{
+									"id": "409330023176446",
+									"username": null,
+									"full_name": "Huda Kattan",
+									"is_verified": null,
+									"is_private": false,
+									"avatar_url": null,
+									"latest_story_at": null,
+									"extra": {
+										"category": null,
+										"likes": null,
+										"is_deleted": null,
+										"url": "https://www.facebook.com/409330023176446"
+									}
+								}
+							],
+							"tagged": [],
+							"location": null,
+							"audio": null,
+							"thumbnail_url": "/examples/meta_ads/84e0ed3da5deee76.webp",
+							"video_duration": null,
+							"media": [
+								{
+									"kind": "video",
+									"url": null,
+									"width": null,
+									"height": null,
+									"duration": null
+								}
+							],
+							"media_urls": [null],
+							"extra": {
+								"url": "https://www.facebook.com/ads/library/",
+								"is_active": false,
+								"end_date": "2026-04-07T07:00:00+00:00",
+								"title": null,
+								"link_caption": null,
+								"link_url": null,
+								"link_domain": null,
+								"cta_type": null,
+								"cta_text": null,
+								"collation_id": "1613749626510676",
+								"collation_count": 1,
+								"publisher_platforms": ["facebook", "instagram", "audience_network"],
+								"countries": [],
+								"categories": ["UNKNOWN"],
+								"currency": null
+							},
+							"key": "id:1968622130527907"
+						},
+						{
+							"id": "4215161245285556",
+							"shortcode": null,
+							"taken_at": "2025-12-24T08:00:00+00:00",
+							"kind": "video",
+							"product_type": "VIDEO",
+							"caption": "MEET EASY BAKE PRESSED POWDER 🤎\nA matte, lightweight setting powder that instantly blurs for that soft-focus finish. Perfect for all-over setting, or touch-ups, keeping your skin airbrushed for up to 12 hours. \n🤎 Ultra-fine, medium-coverage formula\n🤎 Talc-free and fragrance-free\n🤎 A new double-sided sponge: one side for creams, one side for powder\n🤎 Available in 8 gorgeous shades\n\n📱 Be first to try on @sephora Jan 6\n🌍 Launching worldwide Jan 8",
+							"hashtags": [],
+							"mentions": ["sephora"],
+							"accessibility_caption": null,
+							"likes": null,
+							"comments": null,
+							"views": null,
+							"counts_hidden": null,
+							"comments_disabled": null,
+							"is_pinned": null,
+							"is_paid_partnership": true,
+							"owner": {
+								"id": "114619875225579",
+								"username": "hudabeauty",
+								"full_name": "Huda Beauty",
+								"is_verified": null,
+								"is_private": false,
+								"avatar_url": "/examples/meta_ads/ab3c62dee02a1030.webp",
+								"latest_story_at": null,
+								"extra": {
+									"category": "Entertainment",
+									"likes": 7741470,
+									"is_deleted": false,
+									"url": "https://www.facebook.com/hudabeauty"
+								}
+							},
+							"coauthors": [],
+							"sponsors": [
+								{
+									"id": "409330023176446",
+									"username": null,
+									"full_name": "Huda Kattan",
+									"is_verified": null,
+									"is_private": false,
+									"avatar_url": null,
+									"latest_story_at": null,
+									"extra": {
+										"category": null,
+										"likes": null,
+										"is_deleted": null,
+										"url": "https://www.facebook.com/409330023176446"
+									}
+								}
+							],
+							"tagged": [],
+							"location": null,
+							"audio": null,
+							"thumbnail_url": "/examples/meta_ads/2ac56117f6a18de4.webp",
+							"video_duration": null,
+							"media": [
+								{
+									"kind": "video",
+									"url": null,
+									"width": null,
+									"height": null,
+									"duration": null
+								}
+							],
+							"media_urls": [null],
+							"extra": {
+								"url": "https://www.facebook.com/ads/library/",
+								"is_active": false,
+								"end_date": "2026-01-06T08:00:00+00:00",
+								"title": null,
+								"link_caption": "hudabeauty.com",
+								"link_url": "https://hudabeauty.com/default/products/easy-bake-pressed-powder-hb01500m",
+								"link_domain": "hudabeauty.com",
+								"cta_type": "LEARN_MORE",
+								"cta_text": "Learn more",
+								"collation_id": "1223915386280426",
+								"collation_count": 1,
+								"publisher_platforms": ["facebook", "instagram", "audience_network"],
+								"countries": [],
+								"categories": ["UNKNOWN"],
+								"currency": null
+							},
+							"key": "id:4215161245285556"
+						}
+					],
+					"next_cursor": "recorded-cursor-8",
+					"has_more": true
+				}
+			},
+			"meta": {
+				"cost": "$0.01546",
+				"balance": "$5.0000",
+				"request_id": "req_7a32b121dca3424c2ce9f816670f2160",
+				"parts": [
+					{
+						"part": "advertiser",
+						"operation": "meta_ads.search_companies",
+						"status": 200,
+						"cost": "$0.0025",
+						"source": "live",
+						"fetched_at": "2026-12-12T23:44:17.738941+00:00",
+						"request_id": "req_bafb6def5070ae9c18399e45fdb4ccc5"
+					},
+					{
+						"part": "ads",
+						"operation": "meta_ads.company_ads",
+						"status": 200,
+						"cost": "$0.01296",
+						"source": "live",
+						"fetched_at": "2026-12-12T23:44:23.757332+00:00",
+						"request_id": "req_07795dcb51fa2b989e6723468ba421d3",
+						"items": 36,
+						"asked": 36,
+						"stopped": "count"
+					}
+				]
+			}
+		}
+	},
+	"/v2/tiktok/creator": {
+		"source": "apps/api-portal/src/lib/v2/catalog.previews.json v2TikTokCreator, recorded 2026-12-12T23:05:24.119Z; emails moved to example.com and link queries and *_token values and cursors cut, so the public repo scan passes",
+		"query": {
+			"handle": "haileybieber",
+			"include": "account,posts:36,followers:36,following:36,email,playlists"
+		},
+		"answer": {
+			"data": {
+				"account": {
+					"id": "6772347709954851846",
+					"username": "haileybieber",
+					"full_name": "Hailey Bieber",
+					"biography": "",
+					"followers": 19472191,
+					"following": 175,
+					"posts": 294,
+					"is_verified": true,
+					"is_private": false,
+					"avatar_url": "/examples/tiktok/4ecc2edd357e27af.webp",
+					"external_url": "https://itunes.apple.com/us/album/daisies/1825994646",
+					"links": [
+						{
+							"url": "https://itunes.apple.com/us/album/daisies/1825994646",
+							"title": null
+						}
+					],
+					"category": null,
+					"business_category": null,
+					"is_business": null,
+					"is_professional": null,
+					"business_email": null,
+					"business_phone": null,
+					"business_address": null,
+					"pronouns": [],
+					"highlight_reel_count": null,
+					"has_clips": null,
+					"is_recently_joined": null,
+					"fbid": null,
+					"extra": {
+						"sec_uid": "MS4wLjABAAAAEYR3OAi014XQ7sF50TRClYjsY6pBXRDje1H9XJ_ZuyVLELj6ViiYle-PSmaPT27v",
+						"heart_count": 330224762,
+						"region": null
+					}
+				},
+				"posts": {
+					"items": [
+						{
+							"id": "7509561478769380639",
+							"shortcode": null,
+							"taken_at": "2025-05-28T18:14:14+00:00",
+							"kind": "video",
+							"product_type": null,
+							"caption": "and I’m just in my room like this..",
+							"hashtags": [],
+							"mentions": [],
+							"accessibility_caption": null,
+							"likes": 6900000,
+							"comments": 19500,
+							"views": 94600000,
+							"counts_hidden": null,
+							"comments_disabled": null,
+							"is_pinned": true,
+							"is_paid_partnership": false,
+							"owner": {
+								"id": "6772347709954851846",
+								"username": "haileybieber",
+								"full_name": "Hailey Bieber",
+								"is_verified": true,
+								"is_private": false,
+								"avatar_url": "/examples/tiktok/4ecc2edd357e27af.webp",
+								"latest_story_at": null,
+								"extra": {
+									"sec_uid": "MS4wLjABAAAAEYR3OAi014XQ7sF50TRClYjsY6pBXRDje1H9XJ_ZuyVLELj6ViiYle-PSmaPT27v",
+									"signature": "",
+									"bio_link": null,
+									"follower_count": 19500000,
+									"following_count": 175,
+									"video_count": 294,
+									"heart_count": 330200000,
+									"region": null
+								}
+							},
+							"coauthors": [],
+							"sponsors": [],
+							"tagged": [],
+							"location": null,
+							"audio": {
+								"id": "6696414588985935873",
+								"title": "I'm Not a Girl, Not Yet a Woman",
+								"artist": "Britney Spears",
+								"is_original": false
+							},
+							"thumbnail_url": "/examples/tiktok/9df621f5be69b66b.webp",
+							"video_duration": 11,
+							"media": [
+								{
+									"kind": "video",
+									"url": "https://v16-webapp-prime.tiktok.com/video/tos/alisg/tos-alisg-ve-37c799-sg/oMBgjPY6vCTfupurvNeCAKfiff4QIog4ABouJg/",
+									"width": 576,
+									"height": 1024,
+									"duration": 11
+								}
+							],
+							"media_urls": [
+								"https://v16-webapp-prime.tiktok.com/video/tos/alisg/tos-alisg-ve-37c799-sg/oMBgjPY6vCTfupurvNeCAKfiff4QIog4ABouJg/"
+							],
+							"extra": {
+								"url": "https://www.tiktok.com/@haileybieber/video/7509561478769380639",
+								"shares": 61800,
+								"saves": 143139
+							},
+							"key": "id:7509561478769380639"
+						},
+						{
+							"id": "7333677409516178734",
+							"shortcode": null,
+							"taken_at": "2024-02-09T18:54:38+00:00",
+							"kind": "video",
+							"product_type": null,
+							"caption": "🍓🍰📲🤳🏻🤳🏻",
+							"hashtags": [],
+							"mentions": [],
+							"accessibility_caption": null,
+							"likes": 4600000,
+							"comments": 22400,
+							"views": 83000000,
+							"counts_hidden": null,
+							"comments_disabled": null,
+							"is_pinned": true,
+							"is_paid_partnership": false,
+							"owner": {
+								"id": "6772347709954851846",
+								"username": "haileybieber",
+								"full_name": "Hailey Bieber",
+								"is_verified": true,
+								"is_private": false,
+								"avatar_url": "/examples/tiktok/4ecc2edd357e27af.webp",
+								"latest_story_at": null,
+								"extra": {
+									"sec_uid": "MS4wLjABAAAAEYR3OAi014XQ7sF50TRClYjsY6pBXRDje1H9XJ_ZuyVLELj6ViiYle-PSmaPT27v",
+									"signature": "",
+									"bio_link": null,
+									"follower_count": 19500000,
+									"following_count": 175,
+									"video_count": 294,
+									"heart_count": 330200000,
+									"region": null
+								}
+							},
+							"coauthors": [],
+							"sponsors": [],
+							"tagged": [],
+							"location": null,
+							"audio": {
+								"id": "7332741086869211950",
+								"title": "make you mine",
+								"artist": "Madison Beer",
+								"is_original": false
+							},
+							"thumbnail_url": "/examples/tiktok/077bb4dd693a3250.webp",
+							"video_duration": 16,
+							"media": [
+								{
+									"kind": "video",
+									"url": "https://v16-webapp-prime.tiktok.com/video/tos/alisg/tos-alisg-ve-37c799-sg/osfhdnsSxBDFqmNIQEuzfBAYb8SgPlLnDERGEX/",
+									"width": 576,
+									"height": 1024,
+									"duration": 16
+								}
+							],
+							"media_urls": [
+								"https://v16-webapp-prime.tiktok.com/video/tos/alisg/tos-alisg-ve-37c799-sg/osfhdnsSxBDFqmNIQEuzfBAYb8SgPlLnDERGEX/"
+							],
+							"extra": {
+								"url": "https://www.tiktok.com/@haileybieber/video/7333677409516178734",
+								"shares": 32400,
+								"saves": 150735
+							},
+							"key": "id:7333677409516178734"
+						}
+					],
+					"next_cursor": "recorded-cursor-9",
+					"has_more": true
+				},
+				"followers": {
+					"items": [
+						{
+							"id": "7706613050333316129",
+							"username": "nanaprivv.3",
+							"full_name": "Nana",
+							"is_verified": false,
+							"is_private": true,
+							"avatar_url": "/examples/tiktok/1701f0d0ba56bb59.webp",
+							"latest_story_at": null,
+							"extra": {
+								"sec_uid": "MS4wLjABAAAA9mhTVO4nzgyoK5K40m5OF9RVYDhnNFvwVcW1DKVcBiOLprpfdod1CNej5hxZopbb",
+								"signature": null,
+								"bio_link": null,
+								"follower_count": 45,
+								"following_count": 122,
+								"video_count": null,
+								"heart_count": null,
+								"region": null
+							},
+							"key": "id:7706613050333316129"
+						},
+						{
+							"id": "7718423275316397057",
+							"username": "evie35288",
+							"full_name": "Evie<3",
+							"is_verified": false,
+							"is_private": true,
+							"avatar_url": "/examples/tiktok/9846698c23955ef4.webp",
+							"latest_story_at": null,
+							"extra": {
+								"sec_uid": "MS4wLjABAAAAvjkYlMirrAr8aDyCWTDsNSnWAHraOODKrGKuf66lEVfMDuicfYNjIXYwtUATYa0F",
+								"signature": null,
+								"bio_link": null,
+								"follower_count": 2,
+								"following_count": 23,
+								"video_count": null,
+								"heart_count": null,
+								"region": null
+							},
+							"key": "id:7718423275316397057"
+						}
+					],
+					"next_cursor": "recorded-cursor-10",
+					"has_more": true
+				},
+				"following": {
+					"items": [
+						{
+							"id": "7424530610813174827",
+							"username": "extracrispyelle",
+							"full_name": "Extra Crispy Elle",
+							"is_verified": false,
+							"is_private": false,
+							"avatar_url": "/examples/tiktok/a2efbb231fb9105f.webp",
+							"latest_story_at": null,
+							"extra": {
+								"sec_uid": "MS4wLjABAAAA8VU5_BYsDXa_TFpwsv8Tx6neAt71gwUxUUHUN0G-Gfqo2zaCiPwJXbXBg2Dk9TR0",
+								"signature": "LA based \nrecipes & recs\nan extra crispy lifestyle\n💌 extracrispyelle@example.com",
+								"bio_link": null,
+								"follower_count": 11800,
+								"following_count": 361,
+								"video_count": null,
+								"heart_count": null,
+								"region": null
+							},
+							"key": "id:7424530610813174827"
+						},
+						{
+							"id": "81397925037174784",
+							"username": "dairius.g_",
+							"full_name": "dairius.g_",
+							"is_verified": false,
+							"is_private": false,
+							"avatar_url": "/examples/tiktok/5a2bb34ae44b0e9e.webp",
+							"latest_story_at": null,
+							"extra": {
+								"sec_uid": "MS4wLjABAAAAhMpABYfvRycBj-kRUw5fvvUio3mNS2_7WDgfMvVF4rmuFqZQNBVvM6OB7VUJVu9u",
+								"signature": "songwriter · recording artist\n✉ dairiusmusic@example.com",
+								"bio_link": null,
+								"follower_count": 559,
+								"following_count": 139,
+								"video_count": null,
+								"heart_count": null,
+								"region": null
+							},
+							"key": "id:81397925037174784"
+						}
+					],
+					"next_cursor": "recorded-cursor-11",
+					"has_more": true
+				},
+				"email": {
+					"outcome": "none_found",
+					"subject": {
+						"profile_id": 107067,
+						"linked_profile_ids": [],
+						"kind": "unknown",
+						"private": false,
+						"display_name": "Hailey Bieber",
+						"primary": {
+							"platform": "tiktok",
+							"handle": "haileybieber"
+						}
+					},
+					"best_email": null,
+					"emails": [],
+					"handles": {
+						"instagram": [],
+						"tiktok": [
+							{
+								"handle": "haileybieber",
+								"url": "https://www.tiktok.com/@haileybieber",
+								"link": "input",
+								"confidence": 1,
+								"tracked": true,
+								"evidence": []
+							}
+						],
+						"youtube": [],
+						"x": [],
+						"facebook": [],
+						"threads": [],
+						"linkedin": [],
+						"pinterest": [],
+						"snapchat": [],
+						"twitch": []
+					},
+					"websites": [],
+					"link_pages": [],
+					"phones": [],
+					"run": {
+						"level": "fast",
+						"freshness": "auto",
+						"budget_ms": 1650,
+						"elapsed_ms": 1467,
+						"partial": true,
+						"partial_reason": "pages_cut_by_budget",
+						"pages_cut": 1,
+						"stored": {
+							"hit": false,
+							"read_ms": 39,
+							"last_run_at": "2026-10-31T15:42:44.805326Z",
+							"last_run_level": "thorough"
+						},
+						"pages_read": 0,
+						"pages": [],
+						"ai_calls": [],
+						"search_calls": [],
+						"cost_usd": 0,
+						"skipped": [
+							{
+								"step": "live profile read",
+								"reason": "not_needed"
+							},
+							{
+								"step": "social reads",
+								"reason": "not_needed"
+							},
+							{
+								"step": "declared_link https://itunes.apple.com/us/album/daisies/1825994646?i=1825994649&app=itunes&at=1000lLce",
+								"reason": "budget"
+							}
+						],
+						"engine_version": "contact-find-v1"
+					}
+				},
+				"playlists": []
+			},
+			"meta": {
+				"cost": "$0.001858",
+				"balance": "$5.0000",
+				"request_id": "req_9a0384f54ed019318ec2f8d608d5319e",
+				"parts": [
+					{
+						"part": "account",
+						"operation": "tiktok.user_detail",
+						"status": 200,
+						"cost": "$0.0005",
+						"source": "db",
+						"fetched_at": "2026-12-12T21:27:13.955392+00:00",
+						"request_id": "req_f56842f5f7c914cc9a70246340235461"
+					},
+					{
+						"part": "posts",
+						"operation": "tiktok.item_list",
+						"status": 200,
+						"cost": "$0.000618",
+						"source": "db",
+						"fetched_at": "2026-12-12T21:27:15.622254+00:00",
+						"request_id": "req_4002022976fe0f0bbed3ae1628e25524",
+						"items": 36,
+						"asked": 36,
+						"stopped": "count"
+					},
+					{
+						"part": "followers",
+						"operation": "tiktok.followers",
+						"status": 200,
+						"cost": "$0.00012",
+						"source": "db",
+						"fetched_at": "2026-12-12T21:27:13.883491+00:00",
+						"request_id": "req_b0b7652204aeb0a0151e00be3ddee8a5",
+						"items": 36,
+						"asked": 36,
+						"stopped": "count"
+					},
+					{
+						"part": "following",
+						"operation": "tiktok.following",
+						"status": 200,
+						"cost": "$0.00012",
+						"source": "db",
+						"fetched_at": "2026-12-12T21:27:13.454647+00:00",
+						"request_id": "req_3852379ec8c5180fcf65c198dc3f7050",
+						"items": 36,
+						"asked": 36,
+						"stopped": "count"
+					},
+					{
+						"part": "email",
+						"operation": "contacts.find_fast",
+						"status": 200,
+						"cost": "$0.0000",
+						"request_id": "req_2d166bbdc3a8f8c4c25d860aa3655b99"
+					},
+					{
+						"part": "playlists",
+						"operation": "tiktok.user_playlist",
+						"status": 200,
+						"cost": "$0.0005",
+						"source": "db",
+						"fetched_at": "2026-12-12T21:27:13.280593+00:00",
+						"request_id": "req_63c90688a81a1c680e7d1976729e071f"
+					}
+				]
+			}
+		}
+	},
+	"/v2/tiktok/post": {
+		"source": "apps/api-portal/src/lib/v2/catalog.previews.json v2TikTokVideo, recorded 2026-12-08T19:18:57.346Z; emails moved to example.com and link queries and *_token values and cursors cut, so the public repo scan passes",
+		"query": {
+			"url": "https://www.tiktok.com/@mrbeast/video/7707741942771191054",
+			"include": "post,comments:36,transcript,related"
+		},
+		"answer": {
+			"data": {
+				"post": {
+					"id": "7707741942771191054",
+					"shortcode": null,
+					"taken_at": "2026-11-13T19:35:41+00:00",
+					"kind": "video",
+					"product_type": null,
+					"caption": "Will the odds be in my favor?",
+					"hashtags": [],
+					"mentions": [],
+					"accessibility_caption": null,
+					"likes": 1200000,
+					"comments": 39100,
+					"views": 18600000,
+					"counts_hidden": null,
+					"comments_disabled": null,
+					"is_pinned": null,
+					"is_paid_partnership": false,
+					"owner": {
+						"id": "6614519312189947909",
+						"username": "mrbeast",
+						"full_name": "MrBeast",
+						"is_verified": true,
+						"is_private": false,
+						"avatar_url": "/examples/tiktok/941eab3c7ea947c3.webp",
+						"latest_story_at": null,
+						"extra": {
+							"sec_uid": "MS4wLjABAAAABKjQkOz_IIzXXzEAl_9LGsWhvK-gBnlczwRPXK8EmxAp6K3X0qiaP5_OEqmm0XwG",
+							"signature": "Checkout my new video!👇",
+							"bio_link": null,
+							"follower_count": 149600000,
+							"following_count": 345,
+							"video_count": 494,
+							"heart_count": 1600000000,
+							"region": null
+						}
+					},
+					"coauthors": [],
+					"sponsors": [],
+					"tagged": [],
+					"location": null,
+					"audio": {
+						"id": "7707742031128333070",
+						"title": "original sound",
+						"artist": "MrBeast",
+						"is_original": true
+					},
+					"thumbnail_url": "/examples/tiktok/48ee22744901ff78.webp",
+					"video_duration": 34,
+					"media": [
+						{
+							"kind": "video",
+							"url": "https://v16-webapp-prime.tiktok.com/video/tos/alisg/tos-alisg-ve-37c799-sg/oAaPBAzdE8S4AvGIWDvR3ZBqtimAZiQBb3VE5/",
+							"width": 720,
+							"height": 1280,
+							"duration": 34
+						}
+					],
+					"media_urls": [
+						"https://v16-webapp-prime.tiktok.com/video/tos/alisg/tos-alisg-ve-37c799-sg/oAaPBAzdE8S4AvGIWDvR3ZBqtimAZiQBb3VE5/"
+					],
+					"extra": {
+						"url": "https://www.tiktok.com/@mrbeast/video/7707741942771191054",
+						"shares": 108300,
+						"saves": 74283
+					}
+				},
+				"comments": {
+					"items": [
+						{
+							"id": "7707742628045439766",
+							"text": "Pretty sure that’s illegal?",
+							"created_at": "2026-11-13T19:38:28+00:00",
+							"likes": 73103,
+							"replies": 176,
+							"liked_by_owner": false,
+							"owner": {
+								"id": "7437995219817432096",
+								"username": "avastarrsss",
+								"full_name": "Ava 🪷",
+								"is_verified": null,
+								"is_private": null,
+								"avatar_url": null,
+								"latest_story_at": null,
+								"extra": {
+									"sec_uid": "MS4wLjABAAAA2LBmxwe0r-6he2JieZ6aVCqD34UbGlD7BySShJeBBjSFJy07rBgKlhpW8ccVDNTE"
+								}
+							},
+							"extra": {},
+							"key": "id:7707742628045439766"
+						},
+						{
+							"id": "7707742620038284054",
+							"text": "Why’s bro actually built now",
+							"created_at": "2026-11-13T19:38:17+00:00",
+							"likes": 35873,
+							"replies": 101,
+							"liked_by_owner": false,
+							"owner": {
+								"id": "6984102635209835525",
+								"username": "araven123",
+								"full_name": ".albie™️",
+								"is_verified": null,
+								"is_private": null,
+								"avatar_url": null,
+								"latest_story_at": null,
+								"extra": {
+									"sec_uid": "MS4wLjABAAAArQGoQ9PyNgz7g4bQCksfOUf2Tq-s2DzZZuA5sbUyRALFuPzP5ANGFkTflSUiObRL"
+								}
+							},
+							"extra": {},
+							"key": "id:7707742620038284054"
+						}
+					],
+					"next_cursor": "recorded-cursor-12",
+					"has_more": true
+				},
+				"transcript": {
+					"video_id": "7707741942771191054",
+					"language": "en",
+					"source_url": "https://v16-webapp.tiktok.com/8f036ab01be051a1ecde0dc68afc3a70/6b1afb3f/video/tos/alisg/tos-alisg-v-37c799-sg/bdfe1337d061410483fadb11a9de4e8e/",
+					"text": "I recreated Hunger Games in a real life.\n12 teams competing for that $250,000 over there,\n3, 2, 1.\nWhat my friends don't realize is this isn't going to be a normal game.\nCome on, come on,\ncome on. I'm going.\nCome here, Josh.\nI'll take care of him. Josh! Ah!\nCome on! Turn around!\nRun! For the love of god, get out of here now!"
+				},
+				"related": [
+					{
+						"id": "7715492935944441118",
+						"shortcode": null,
+						"taken_at": "2026-12-04T16:53:18+00:00",
+						"kind": "video",
+						"product_type": null,
+						"caption": "Get your tickets now! Watch Angry Birds 3 in theaters December 23rd.  #AngryBirdsPartner @The Angry Birds Movie 3 #AngryBirdsMovie3",
+						"hashtags": ["angrybirdsmovie3", "angrybirdspartner"],
+						"mentions": ["angrybirdsmovie"],
+						"accessibility_caption": null,
+						"likes": 174200,
+						"comments": 13100,
+						"views": 2600000,
+						"counts_hidden": null,
+						"comments_disabled": null,
+						"is_pinned": null,
+						"is_paid_partnership": false,
+						"owner": {
+							"id": "6614519312189947909",
+							"username": "mrbeast",
+							"full_name": "MrBeast",
+							"is_verified": true,
+							"is_private": false,
+							"avatar_url": "/examples/tiktok/941eab3c7ea947c3.webp",
+							"latest_story_at": null,
+							"extra": {
+								"sec_uid": "MS4wLjABAAAABKjQkOz_IIzXXzEAl_9LGsWhvK-gBnlczwRPXK8EmxAp6K3X0qiaP5_OEqmm0XwG",
+								"signature": "Checkout my new video!👇",
+								"bio_link": null,
+								"follower_count": 149600000,
+								"following_count": 345,
+								"video_count": 495,
+								"heart_count": 1600000000,
+								"region": null
+							}
+						},
+						"coauthors": [],
+						"sponsors": [],
+						"tagged": [],
+						"location": null,
+						"audio": {
+							"id": "7715492988801108767",
+							"title": "original sound",
+							"artist": "MrBeast",
+							"is_original": true
+						},
+						"thumbnail_url": "/examples/tiktok/15259e948c075f2f.webp",
+						"video_duration": 56,
+						"media": [
+							{
+								"kind": "video",
+								"url": "https://v16-webapp-prime.tiktok.com/video/tos/alisg/tos-alisg-ve-37c799-sg/o4wvAicELQBRBSSxva58EV6I0im8Q4BExyAQ8/",
+								"width": 576,
+								"height": 1024,
+								"duration": 56
+							}
+						],
+						"media_urls": [
+							"https://v16-webapp-prime.tiktok.com/video/tos/alisg/tos-alisg-ve-37c799-sg/o4wvAicELQBRBSSxva58EV6I0im8Q4BExyAQ8/"
+						],
+						"extra": {
+							"url": "https://www.tiktok.com/@mrbeast/video/7715492935944441118",
+							"shares": 6766,
+							"saves": 11290
+						}
+					},
+					{
+						"id": "7714754558655859998",
+						"shortcode": null,
+						"taken_at": "2026-12-02T17:08:16+00:00",
+						"kind": "video",
+						"product_type": null,
+						"caption": "Definitely needed a boost for that one…  @Neuro Gum ",
+						"hashtags": [],
+						"mentions": ["neurogum"],
+						"accessibility_caption": null,
+						"likes": 7200000,
+						"comments": 139000,
+						"views": 38100000,
+						"counts_hidden": null,
+						"comments_disabled": null,
+						"is_pinned": null,
+						"is_paid_partnership": true,
+						"owner": {
+							"id": "6614519312189947909",
+							"username": "mrbeast",
+							"full_name": "MrBeast",
+							"is_verified": true,
+							"is_private": false,
+							"avatar_url": "/examples/tiktok/941eab3c7ea947c3.webp",
+							"latest_story_at": null,
+							"extra": {
+								"sec_uid": "MS4wLjABAAAABKjQkOz_IIzXXzEAl_9LGsWhvK-gBnlczwRPXK8EmxAp6K3X0qiaP5_OEqmm0XwG",
+								"signature": "Checkout my new video!👇",
+								"bio_link": null,
+								"follower_count": 149600000,
+								"following_count": 345,
+								"video_count": 495,
+								"heart_count": 1600000000,
+								"region": null
+							}
+						},
+						"coauthors": [],
+						"sponsors": [],
+						"tagged": [],
+						"location": null,
+						"audio": {
+							"id": "7714754726352472863",
+							"title": "original sound",
+							"artist": "MrBeast",
+							"is_original": true
+						},
+						"thumbnail_url": "/examples/tiktok/3a19e7ebcf2526d8.webp",
+						"video_duration": 14,
+						"media": [
+							{
+								"kind": "video",
+								"url": "https://v16-webapp-prime.tiktok.com/video/tos/alisg/tos-alisg-ve-37c799-sg/oABoAUeEQFU46EFOIrEDiIfjE8sHAB3qEVQ7oR/",
+								"width": 576,
+								"height": 1024,
+								"duration": 14
+							}
+						],
+						"media_urls": [
+							"https://v16-webapp-prime.tiktok.com/video/tos/alisg/tos-alisg-ve-37c799-sg/oABoAUeEQFU46EFOIrEDiIfjE8sHAB3qEVQ7oR/"
+						],
+						"extra": {
+							"url": "https://www.tiktok.com/@mrbeast/video/7714754558655859998",
+							"shares": 834400,
+							"saves": 531227
+						}
+					}
+				]
+			},
+			"meta": {
+				"cost": "$0.001801",
+				"balance": "$5.0000",
+				"request_id": "req_b548ffa9dc167b73a5bb64af164e8836",
+				"parts": [
+					{
+						"part": "post",
+						"operation": "tiktok.item_detail",
+						"status": 200,
+						"cost": "$0.0005",
+						"source": "db",
+						"fetched_at": "2026-12-08T05:14:36.162588+00:00",
+						"request_id": "req_5baae843669800bfbb8c3da7d91c2901"
+					},
+					{
+						"part": "comments",
+						"operation": "tiktok.comment_list",
+						"status": 200,
+						"cost": "$0.000301",
+						"source": "live",
+						"fetched_at": "2026-12-08T19:18:57.181769+00:00",
+						"request_id": "req_7d33961b0733e081833271ddcde6c900",
+						"items": 36,
+						"asked": 36,
+						"stopped": "count"
+					},
+					{
+						"part": "transcript",
+						"operation": "tiktok.item_transcript",
+						"status": 200,
+						"cost": "$0.0005",
+						"source": "live",
+						"fetched_at": "2026-12-08T19:18:55.373167+00:00",
+						"request_id": "req_9a48d619ee33a671282285aff95f4082"
+					},
+					{
+						"part": "related",
+						"operation": "tiktok.related_item_list",
+						"status": 200,
+						"cost": "$0.0005",
+						"source": "live",
+						"fetched_at": "2026-12-08T19:18:54.930554+00:00",
+						"request_id": "req_7107f393e8d741404aba6d68192788ee"
+					}
+				]
+			}
+		}
+	},
+	"/v2/xiaohongshu/creator": {
+		"source": "apps/api-portal/src/lib/v2/catalog.previews.json v2XiaohongshuCreator, recorded 2026-12-11T02:41:03.857Z; emails moved to example.com and link queries and *_token values and cursors cut, so the public repo scan passes",
+		"query": {
+			"user_id": "https://www.xiaohongshu.com/user/profile/64b898310000000014037b21",
+			"include": "account"
+		},
+		"answer": {
+			"data": {
+				"account": {
+					"id": "64b898310000000014037b21",
+					"username": "63048342102",
+					"full_name": "潇湘晨报",
+					"biography": "潇湘晨报·晨视频官方账号\n🔍看见温暖｜👩🏻‍🎓全网热点课代表｜✨每周抽奖福利不停",
+					"followers": 10000,
+					"following": 2,
+					"posts": null,
+					"is_verified": null,
+					"is_private": null,
+					"avatar_url": "/examples/xiaohongshu/41d9679356738445.webp",
+					"external_url": null,
+					"links": [],
+					"category": null,
+					"business_category": null,
+					"is_business": null,
+					"is_professional": null,
+					"business_email": null,
+					"business_phone": null,
+					"business_address": null,
+					"pronouns": [],
+					"highlight_reel_count": null,
+					"has_clips": null,
+					"is_recently_joined": null,
+					"fbid": null,
+					"extra": {
+						"red_id": "63048342102",
+						"ip_location": "湖南",
+						"gender": null,
+						"professions": [],
+						"tags": {
+							"location": ["湖南长沙"]
+						},
+						"likes_and_collects": 10000,
+						"approximate_metrics": ["followers", "likes_and_collects"],
+						"notes": [
+							{
+								"title": "请粉丝喝奶茶：免费送100元喜茶卡",
+								"likes": 3741,
+								"likes_approximate": false,
+								"note_type": "normal",
+								"cover_url": "/examples/xiaohongshu/214b78a4b2a990a4.webp",
+								"cover_width": 1440,
+								"cover_height": 2400,
+								"note_id": null
+							},
+							{
+								"title": "领导说粉丝数破60万，抽1位粉丝去旅游",
+								"likes": 2806,
+								"likes_approximate": false,
+								"note_type": "normal",
+								"cover_url": "/examples/xiaohongshu/2150aeeb5d0ca71d.webp",
+								"cover_width": 1440,
+								"cover_height": 2400,
+								"note_id": null
+							},
+							{
+								"title": "钱学森诞辰115年",
+								"likes": 20,
+								"likes_approximate": false,
+								"note_type": "video",
+								"cover_url": "/examples/xiaohongshu/1adbe6cc34b54e75.webp",
+								"cover_width": 360,
+								"cover_height": 480,
+								"note_id": null
+							},
+							{
+								"title": "梁杰财遇害案嫌犯母亲爆粗口挑衅媒体",
+								"likes": 25,
+								"likes_approximate": false,
+								"note_type": "normal",
+								"cover_url": "/examples/xiaohongshu/21833864b13e0da3.webp",
+								"cover_width": 1440,
+								"cover_height": 2400,
+								"note_id": null
+							},
+							{
+								"title": "特朗普再批梁杰财案嫌犯是禽兽",
+								"likes": 158,
+								"likes_approximate": false,
+								"note_type": "video",
+								"cover_url": "/examples/xiaohongshu/c29a504d5a39ac5a.webp",
+								"cover_width": 1080,
+								"cover_height": 1440,
+								"note_id": null
+							},
+							{
+								"title": "梁杰财案超16万人请愿撤换法官",
+								"likes": 191,
+								"likes_approximate": false,
+								"note_type": "normal",
+								"cover_url": "/examples/xiaohongshu/393bc509896a1ade.webp",
+								"cover_width": 1440,
+								"cover_height": 2400,
+								"note_id": null
+							},
+							{
+								"title": "特朗普5天3次为梁杰财发声",
+								"likes": 299,
+								"likes_approximate": false,
+								"note_type": "normal",
+								"cover_url": "/examples/xiaohongshu/6fadc0211400fb25.webp",
+								"cover_width": 1440,
+								"cover_height": 2400,
+								"note_id": null
+							},
+							{
+								"title": "特朗普签行政令现场调侃拜登",
+								"likes": 3503,
+								"likes_approximate": false,
+								"note_type": "video",
+								"cover_url": "/examples/xiaohongshu/dbb696cdb1db6c46.webp",
+								"cover_width": 1062,
+								"cover_height": 1416,
+								"note_id": null
+							},
+							{
+								"title": "埃森科特任以色列总理",
+								"likes": 10,
+								"likes_approximate": false,
+								"note_type": "normal",
+								"cover_url": "/examples/xiaohongshu/d55d6568795ef04b.webp",
+								"cover_width": 1440,
+								"cover_height": 2400,
+								"note_id": null
+							},
+							{
+								"title": "特朗普签行政令再提梁杰财案",
+								"likes": 301,
+								"likes_approximate": false,
+								"note_type": "video",
+								"cover_url": "/examples/xiaohongshu/1ddf909a2d8b995f.webp",
+								"cover_width": 1075,
+								"cover_height": 1433,
+								"note_id": null
+							},
+							{
+								"title": "特朗普签行政令，建立打击暴力犯罪国家协议",
+								"likes": 38,
+								"likes_approximate": false,
+								"note_type": "normal",
+								"cover_url": "/examples/xiaohongshu/de47e9e5057eeb20.webp",
+								"cover_width": 1440,
+								"cover_height": 2400,
+								"note_id": null
+							},
+							{
+								"title": "特朗普5天3谈梁杰财案，称正协助其家人赴美",
+								"likes": 181,
+								"likes_approximate": false,
+								"note_type": "normal",
+								"cover_url": "/examples/xiaohongshu/15239568074fd9c3.webp",
+								"cover_width": 1440,
+								"cover_height": 2400,
+								"note_id": null
+							},
+							{
+								"title": "梁杰财千万美元筹款直接赠与家属，律师解析",
+								"likes": 51,
+								"likes_approximate": false,
+								"note_type": "normal",
+								"cover_url": "/examples/xiaohongshu/92b688acacc50882.webp",
+								"cover_width": 1440,
+								"cover_height": 2400,
+								"note_id": null
+							},
+							{
+								"title": "杨紫琼说全世界都为梁杰财痛心",
+								"likes": 3392,
+								"likes_approximate": false,
+								"note_type": "video",
+								"cover_url": "/examples/xiaohongshu/7f2d2a13ef140f5c.webp",
+								"cover_width": 1069,
+								"cover_height": 1425,
+								"note_id": null
+							},
+							{
+								"title": "律师谈梁杰财千万美元筹款保管使用",
+								"likes": 1148,
+								"likes_approximate": false,
+								"note_type": "video",
+								"cover_url": "/examples/xiaohongshu/a5f3accc0845f152.webp",
+								"cover_width": 1072,
+								"cover_height": 1429,
+								"note_id": null
+							},
+							{
+								"title": "律师：梁杰财案嫌犯前科记录难成量刑依据",
+								"likes": 167,
+								"likes_approximate": false,
+								"note_type": "video",
+								"cover_url": "/examples/xiaohongshu/ce4edfeb9d1cc856.webp",
+								"cover_width": 1069,
+								"cover_height": 1425,
+								"note_id": null
+							},
+							{
+								"title": "吴克群谈拍6组重疾家庭纪录片",
+								"likes": 71,
+								"likes_approximate": false,
+								"note_type": "video",
+								"cover_url": "/examples/xiaohongshu/f863136cc70f4484.webp",
+								"cover_width": 1065,
+								"cover_height": 1420,
+								"note_id": null
+							},
+							{
+								"title": "吴克群自费百万拍摄纪录片：不回本但很值",
+								"likes": 378,
+								"likes_approximate": false,
+								"note_type": "video",
+								"cover_url": "/examples/xiaohongshu/d839195de026ac7b.webp",
+								"cover_width": 1074,
+								"cover_height": 1432,
+								"note_id": null
+							},
+							{
+								"title": "68岁阿姨回应在废弃游乐场照料100多只动物",
+								"likes": 539,
+								"likes_approximate": false,
+								"note_type": "normal",
+								"cover_url": "/examples/xiaohongshu/075c50414308da20.webp",
+								"cover_width": 1440,
+								"cover_height": 2400,
+								"note_id": null
+							},
+							{
+								"title": "黑人小哥怒斥梁杰财案嫌犯：凶手就该下地狱",
+								"likes": 573,
+								"likes_approximate": false,
+								"note_type": "video",
+								"cover_url": "/examples/xiaohongshu/f2ae60cb08dc29fe.webp",
+								"cover_width": 1075,
+								"cover_height": 1433,
+								"note_id": null
+							},
+							{
+								"title": "美评论员呼吁对梁杰财案嫌犯判死刑",
+								"likes": 711,
+								"likes_approximate": false,
+								"note_type": "video",
+								"cover_url": "/examples/xiaohongshu/157c1dd96fcbde90.webp",
+								"cover_width": 1074,
+								"cover_height": 1432,
+								"note_id": null
+							},
+							{
+								"title": "美评论员：任由暴力分子在街头横行是愚蠢的",
+								"likes": 1098,
+								"likes_approximate": false,
+								"note_type": "video",
+								"cover_url": "/examples/xiaohongshu/2e62239bebd9e430.webp",
+								"cover_width": 1073,
+								"cover_height": 1430,
+								"note_id": null
+							},
+							{
+								"title": "梁杰财12月18日入殡",
+								"likes": 1838,
+								"likes_approximate": false,
+								"note_type": "video",
+								"cover_url": "/examples/xiaohongshu/0ffab7c6db99db83.webp",
+								"cover_width": 1080,
+								"cover_height": 1344,
+								"note_id": null
+							},
+							{
+								"title": "梁杰财12月18日入殡，儿子将赴美参加葬礼",
+								"likes": 422,
+								"likes_approximate": false,
+								"note_type": "normal",
+								"cover_url": "/examples/xiaohongshu/8b0300b4f26ab96b.webp",
+								"cover_width": 1440,
+								"cover_height": 2400,
+								"note_id": null
+							},
+							{
+								"title": "81岁的候鸟医生，变空的候鸟医院",
+								"likes": 32,
+								"likes_approximate": false,
+								"note_type": "video",
+								"cover_url": "/examples/xiaohongshu/ae2fb8dec85a2db7.webp",
+								"cover_width": 1592,
+								"cover_height": 1194,
+								"note_id": null
+							},
+							{
+								"title": "傅园慧称曾非常讨厌“洪荒少女”标签",
+								"likes": 456,
+								"likes_approximate": false,
+								"note_type": "video",
+								"cover_url": "/examples/xiaohongshu/96a6ec4f6297bd83.webp",
+								"cover_width": 1066,
+								"cover_height": 1421,
+								"note_id": null
+							},
+							{
+								"title": "日本男子殴打中国女性致颅脑损伤，正面曝光",
+								"likes": 3899,
+								"likes_approximate": false,
+								"note_type": "normal",
+								"cover_url": "/examples/xiaohongshu/6a60993887d14502.webp",
+								"cover_width": 1440,
+								"cover_height": 2400,
+								"note_id": null
+							},
+							{
+								"title": "傅园慧回应wave视频走红",
+								"likes": 2008,
+								"likes_approximate": false,
+								"note_type": "video",
+								"cover_url": "/examples/xiaohongshu/663b7dce0a59e389.webp",
+								"cover_width": 1076,
+								"cover_height": 1434,
+								"note_id": null
+							},
+							{
+								"title": "女子花11万装修庭院却撞款墓地：准备砸了",
+								"likes": 1355,
+								"likes_approximate": false,
+								"note_type": "video",
+								"cover_url": "/examples/xiaohongshu/b6a0cb25079a5a70.webp",
+								"cover_width": 1073,
+								"cover_height": 1431,
+								"note_id": null
+							},
+							{
+								"title": "律师称梁杰财案或仅17岁嫌犯受刑罚",
+								"likes": 1149,
+								"likes_approximate": false,
+								"note_type": "video",
+								"cover_url": "/examples/xiaohongshu/2148117698839963.webp",
+								"cover_width": 1073,
+								"cover_height": 1431,
+								"note_id": null
+							},
+							{
+								"title": "黄仁勋将再赴美国国会接受质询",
+								"likes": 11,
+								"likes_approximate": false,
+								"note_type": "normal",
+								"cover_url": "/examples/xiaohongshu/04a879e0861e2e83.webp",
+								"cover_width": 1440,
+								"cover_height": 2400,
+								"note_id": null
+							},
+							{
+								"title": "考试院回应艺考生称在考场被剪睫毛",
+								"likes": 36,
+								"likes_approximate": false,
+								"note_type": "normal",
+								"cover_url": "/examples/xiaohongshu/0fe5beae920bdc94.webp",
+								"cover_width": 1440,
+								"cover_height": 2400,
+								"note_id": null
+							}
+						]
+					}
+				}
+			},
+			"meta": {
+				"cost": "$0.0007",
+				"balance": "$5.0000",
+				"request_id": "req_6855713a145907e167089ff4ea327601",
+				"cached": true,
+				"parts": [
+					{
+						"part": "account",
+						"operation": "xiaohongshu.user_profile",
+						"status": 200,
+						"cost": "$0.0007",
+						"source": "db",
+						"fetched_at": "2026-12-11T02:00:40.563039+00:00",
+						"request_id": "req_f2996c740f6213d76d646c15c685ad44",
+						"cached": true,
+						"items": null,
+						"stopped": null
+					}
+				]
+			}
+		}
+	},
+	"/v2/xiaohongshu/note": {
+		"source": "apps/api-portal/src/lib/v2/catalog.previews.json v2XiaohongshuNote, recorded 2026-12-11T02:41:04.789Z; emails moved to example.com and link queries and *_token values and cursors cut, so the public repo scan passes",
+		"query": {
+			"note_id": "https://www.xiaohongshu.com/explore/6a7bba2000000000220106b4",
+			"include": "note"
+		},
+		"answer": {
+			"data": {
+				"note": {
+					"id": "6a7bba2000000000220106b4",
+					"shortcode": null,
+					"taken_at": "2026-08-12T00:11:12+00:00",
+					"kind": "carousel",
+					"product_type": null,
+					"caption": "8月12日凌晨，C罗在社交媒体晒出与乔治娜佩戴婚戒的照片，配文：“C❤️G”，宣布成婚喜讯。据悉，两人已在葡萄牙当地举行了“私密而温馨”的婚礼，五个孩子都出席。\n\t\n据此前报道称，C罗在世界杯前接受英国名嘴皮尔斯摩根专访时曾透露希望先完成赢得世界杯的梦想，再举行婚礼。然而，葡萄牙在1/8决赛中以0比1不敌西班牙，令他的最后一次世界杯之旅提前画下句点。消息人士指出，C罗担心如果在世界杯刚刚结束的敏感时期举办婚礼，可能会给人一种在为他人庆功的错觉，无法达成他心中追求完美的仪式感，因此决定与乔治娜商议后延后婚礼。\n\t\n乔治娜与C罗在2016年公开恋爱关系。2017年11月，乔治娜为C罗生下两人的第一个孩子玛蒂娜（Alana Martina）。2021年10月，C罗宣布与乔治娜怀上双胞胎，2022年4月，乔治娜生下女儿Bella Esmeralda，但男婴在分娩过程中不幸夭折。2025年8月，乔治娜在社交媒体晒照，同意C罗的求婚，照片中乔治娜手戴戒指与C罗手牵手：“是的，我愿意。此生此世，生生世世。”\n\t\n在纪录片《我是乔治娜》中，C罗曾谈到了两人结婚一事：“我一直告诉她，‘等我们找到那个契机’（C罗打了个响指），就像生活中很多事一样，她明白我的意思。可能是一年后，可能是6个月，可能是1个月，但我确定这件事1000%会发生。”（都市快报）#热点[话题]# #C罗[话题]# #乔治娜[话题]# #结婚[话题]# #婚礼[话题]# #足球[话题]# #体育[话题]# @热点薯",
+					"hashtags": ["热点", "C罗", "乔治娜", "结婚", "婚礼", "足球", "体育"],
+					"mentions": ["热点薯"],
+					"accessibility_caption": null,
+					"likes": 60000,
+					"comments": 8452,
+					"views": null,
+					"counts_hidden": null,
+					"comments_disabled": null,
+					"is_pinned": null,
+					"is_paid_partnership": null,
+					"owner": {
+						"id": "64b898310000000014037b21",
+						"username": null,
+						"full_name": "潇湘晨报",
+						"is_verified": null,
+						"is_private": null,
+						"avatar_url": "/examples/xiaohongshu/41d9679356738445.webp",
+						"latest_story_at": null,
+						"extra": {}
+					},
+					"coauthors": [],
+					"sponsors": [],
+					"tagged": [],
+					"location": null,
+					"audio": null,
+					"thumbnail_url": "/examples/xiaohongshu/4cd89716790076af.webp",
+					"video_duration": null,
+					"media": [
+						{
+							"kind": "image",
+							"url": "/examples/xiaohongshu/4cd89716790076af.webp",
+							"width": null,
+							"height": null,
+							"duration": null
+						},
+						{
+							"kind": "image",
+							"url": "/examples/xiaohongshu/44e0ae0979506e45.webp",
+							"width": null,
+							"height": null,
+							"duration": null
+						},
+						{
+							"kind": "image",
+							"url": "/examples/xiaohongshu/3986d92bdb7bb1d8.webp",
+							"width": null,
+							"height": null,
+							"duration": null
+						},
+						{
+							"kind": "image",
+							"url": "/examples/xiaohongshu/42934301ebcf0ee8.webp",
+							"width": null,
+							"height": null,
+							"duration": null
+						}
+					],
+					"media_urls": [
+						"/examples/xiaohongshu/4cd89716790076af.webp",
+						"/examples/xiaohongshu/44e0ae0979506e45.webp",
+						"/examples/xiaohongshu/3986d92bdb7bb1d8.webp",
+						"/examples/xiaohongshu/42934301ebcf0ee8.webp"
+					],
+					"extra": {
+						"url": "https://www.xiaohongshu.com/explore/6a7bba2000000000220106b4",
+						"title": "C罗宣布结婚",
+						"saves": 4984,
+						"shares": 12000,
+						"note_type": "normal",
+						"mentioned_users": [
+							{
+								"user_id": "622f299f00000000100098c8",
+								"nickname": "热点薯"
+							}
+						],
+						"is_partial": false,
+						"approximate_metrics": ["likes", "shares"]
+					}
+				}
+			},
+			"meta": {
+				"cost": "$0.0007",
+				"balance": "$5.0000",
+				"request_id": "req_81eceb17bd6babadf9d41b23b8cfd3c5",
+				"cached": true,
+				"parts": [
+					{
+						"part": "note",
+						"operation": "xiaohongshu.note_detail",
+						"status": 200,
+						"cost": "$0.0007",
+						"source": "db",
+						"fetched_at": "2026-12-11T01:00:00.150886+00:00",
+						"request_id": "req_7268599ad0b0318a0ce89d00aa0370c2",
+						"cached": true,
+						"items": null,
+						"stopped": null
+					}
+				]
+			}
+		}
+	},
+	"/v2/youtube/creator": {
+		"source": "apps/api-portal/src/lib/v2/catalog.previews.json v2YouTubeChannel, recorded 2026-12-12T23:12:06.935Z; emails moved to example.com and link queries and *_token values and cursors cut, so the public repo scan passes",
+		"query": {
+			"handle": "@KathleenLights",
+			"include": "account,posts:36,shorts:36,lives:36,email,playlists:36"
+		},
+		"answer": {
+			"data": {
+				"account": {
+					"id": "UC8v4vz_n2rys6Yxpj8LuOBA",
+					"username": "KathleenLights",
+					"full_name": "KathleenLights",
+					"biography": "Hey! I'm Kathleen. An oddball Aquarius with a love for all things beauty! I keep it simple on this channel with reviews and tutorials and sometimes I do fun challenges, but for the most part, I stay pretty old school. I upload on Mondays, Wednesdays and Fridays unless otherwise noted (usually on Twitter so be sure to follow me there). If I am doing a sponsored video, it will be on one of my off days so you get bonus content :) \n\nI absolutely love getting ideas from you guys so please always tell me what kind of videos you want to see in the comments and don't forget to subscribe and click the notification bell to stay up to date with my content.",
+					"followers": 4110000,
+					"following": null,
+					"posts": 1300,
+					"is_verified": false,
+					"is_private": null,
+					"avatar_url": "/examples/youtube/edc231384b003ccd.webp",
+					"external_url": "https://www.instagram.com/kathleenlights/",
+					"links": [
+						{
+							"url": "https://www.instagram.com/kathleenlights/",
+							"title": null
+						},
+						{
+							"url": "https://lightslabel.com/",
+							"title": null
+						},
+						{
+							"url": "https://www.instagram.com/lightslabel/",
+							"title": null
+						}
+					],
+					"category": null,
+					"business_category": null,
+					"is_business": null,
+					"is_professional": null,
+					"business_email": null,
+					"business_phone": null,
+					"business_address": null,
+					"pronouns": [],
+					"highlight_reel_count": null,
+					"has_clips": null,
+					"is_recently_joined": null,
+					"fbid": null,
+					"extra": {
+						"banner_url": "/examples/youtube/bd8bdbdefd8c0aef.webp",
+						"view_count": 664497315,
+						"country": "United States",
+						"joined_date": "2013-01-26T00:00:00Z",
+						"keywords": null
+					}
+				},
+				"posts": {
+					"items": [
+						{
+							"id": "cVdqGWEQ-Mo",
+							"shortcode": null,
+							"taken_at": null,
+							"kind": "video",
+							"product_type": "video",
+							"caption": null,
+							"hashtags": [],
+							"mentions": [],
+							"accessibility_caption": null,
+							"likes": null,
+							"comments": null,
+							"views": 186000,
+							"counts_hidden": null,
+							"comments_disabled": null,
+							"is_pinned": null,
+							"is_paid_partnership": null,
+							"owner": {
+								"id": "UC8v4vz_n2rys6Yxpj8LuOBA",
+								"username": "KathleenLights",
+								"full_name": "KathleenLights",
+								"is_verified": null,
+								"is_private": null,
+								"avatar_url": null,
+								"latest_story_at": null,
+								"extra": {}
+							},
+							"coauthors": [],
+							"sponsors": [],
+							"tagged": [],
+							"location": null,
+							"audio": null,
+							"thumbnail_url": "/examples/youtube/ad025127be86eb19.webp",
+							"video_duration": 1617,
+							"media": [],
+							"media_urls": [],
+							"extra": {
+								"title": "FULL FACE CHATTY GRWM - Current go-to foundation routine",
+								"url": "https://www.youtube.com/watch",
+								"published_text": "8 months ago"
+							},
+							"key": "id:cVdqGWEQ-Mo"
+						},
+						{
+							"id": "AsRAF9VoQzw",
+							"shortcode": null,
+							"taken_at": null,
+							"kind": "video",
+							"product_type": "video",
+							"caption": null,
+							"hashtags": [],
+							"mentions": [],
+							"accessibility_caption": null,
+							"likes": null,
+							"comments": null,
+							"views": 148000,
+							"counts_hidden": null,
+							"comments_disabled": null,
+							"is_pinned": null,
+							"is_paid_partnership": null,
+							"owner": {
+								"id": "UC8v4vz_n2rys6Yxpj8LuOBA",
+								"username": "KathleenLights",
+								"full_name": "KathleenLights",
+								"is_verified": null,
+								"is_private": null,
+								"avatar_url": null,
+								"latest_story_at": null,
+								"extra": {}
+							},
+							"coauthors": [],
+							"sponsors": [],
+							"tagged": [],
+							"location": null,
+							"audio": null,
+							"thumbnail_url": "/examples/youtube/c15633129f37904c.webp",
+							"video_duration": 1321,
+							"media": [],
+							"media_urls": [],
+							"extra": {
+								"title": "MY SPRING OBSESSIONS - Books, Makeup, Polish + Perfume",
+								"url": "https://www.youtube.com/watch",
+								"published_text": "9 months ago"
+							},
+							"key": "id:AsRAF9VoQzw"
+						}
+					],
+					"next_cursor": "recorded-cursor-13",
+					"has_more": true
+				},
+				"shorts": {
+					"items": [
+						{
+							"id": "ndYIE0noqzU",
+							"shortcode": null,
+							"taken_at": null,
+							"kind": "video",
+							"product_type": "short",
+							"caption": null,
+							"hashtags": [],
+							"mentions": [],
+							"accessibility_caption": null,
+							"likes": null,
+							"comments": null,
+							"views": null,
+							"counts_hidden": null,
+							"comments_disabled": null,
+							"is_pinned": null,
+							"is_paid_partnership": null,
+							"owner": {
+								"id": "UC8v4vz_n2rys6Yxpj8LuOBA",
+								"username": "KathleenLights",
+								"full_name": "KathleenLights",
+								"is_verified": null,
+								"is_private": null,
+								"avatar_url": null,
+								"latest_story_at": null,
+								"extra": {}
+							},
+							"coauthors": [],
+							"sponsors": [],
+							"tagged": [],
+							"location": null,
+							"audio": null,
+							"thumbnail_url": "/examples/youtube/32e170832ba3d813.webp",
+							"video_duration": null,
+							"media": [],
+							"media_urls": [],
+							"extra": {
+								"title": "Hostess gift, sorted",
+								"url": "https://www.youtube.com/watch",
+								"published_text": null
+							},
+							"key": "id:ndYIE0noqzU"
+						},
+						{
+							"id": "oP6X6yf7ZTA",
+							"shortcode": null,
+							"taken_at": null,
+							"kind": "video",
+							"product_type": "short",
+							"caption": null,
+							"hashtags": [],
+							"mentions": [],
+							"accessibility_caption": null,
+							"likes": null,
+							"comments": null,
+							"views": null,
+							"counts_hidden": null,
+							"comments_disabled": null,
+							"is_pinned": null,
+							"is_paid_partnership": null,
+							"owner": {
+								"id": "UC8v4vz_n2rys6Yxpj8LuOBA",
+								"username": "KathleenLights",
+								"full_name": "KathleenLights",
+								"is_verified": null,
+								"is_private": null,
+								"avatar_url": null,
+								"latest_story_at": null,
+								"extra": {}
+							},
+							"coauthors": [],
+							"sponsors": [],
+							"tagged": [],
+							"location": null,
+							"audio": null,
+							"thumbnail_url": "/examples/youtube/7d8317980762ef07.webp",
+							"video_duration": null,
+							"media": [],
+							"media_urls": [],
+							"extra": {
+								"title": "There's a LIBRE for every moment #ad #yslbeautypartner @Sephora @YSLBeautyOfficial",
+								"url": "https://www.youtube.com/watch",
+								"published_text": null
+							},
+							"key": "id:oP6X6yf7ZTA"
+						}
+					],
+					"next_cursor": null,
+					"has_more": false
+				},
+				"lives": {
+					"items": [],
+					"next_cursor": null,
+					"has_more": false
+				},
+				"email": {
+					"outcome": "none_found",
+					"subject": {
+						"profile_id": 10002776,
+						"linked_profile_ids": [],
+						"kind": "unknown",
+						"private": false,
+						"display_name": "KathleenLights",
+						"primary": {
+							"platform": "youtube",
+							"handle": "KathleenLights"
+						}
+					},
+					"best_email": null,
+					"emails": [],
+					"handles": {
+						"instagram": [
+							{
+								"handle": "kathleenlights",
+								"url": "https://www.instagram.com/kathleenlights/",
+								"link": "declared_by_subject",
+								"confidence": 0.94,
+								"tracked": true,
+								"evidence": [
+									{
+										"url": "https://www.youtube.com/@KathleenLights",
+										"where": "other",
+										"quote": "",
+										"kind": "declared_by_subject",
+										"hops": 0,
+										"seen_at": "2026-12-12T23:12:06.808507Z"
+									}
+								]
+							},
+							{
+								"handle": "lightslabel",
+								"url": "https://www.instagram.com/lightslabel/",
+								"link": "declared_by_subject",
+								"confidence": 0.94,
+								"tracked": true,
+								"evidence": [
+									{
+										"url": "https://www.youtube.com/@KathleenLights",
+										"where": "other",
+										"quote": "",
+										"kind": "declared_by_subject",
+										"hops": 0,
+										"seen_at": "2026-12-12T23:12:06.808507Z"
+									}
+								]
+							}
+						],
+						"tiktok": [],
+						"youtube": [
+							{
+								"handle": "KathleenLights",
+								"url": "https://www.youtube.com/@KathleenLights",
+								"link": "input",
+								"confidence": 1,
+								"tracked": true,
+								"evidence": []
+							}
+						],
+						"x": [],
+						"facebook": [],
+						"threads": [],
+						"linkedin": [],
+						"pinterest": [],
+						"snapchat": [],
+						"twitch": []
+					},
+					"websites": [
+						{
+							"url": "https://lightslabel.com",
+							"kind": "own_site",
+							"link": "declared_by_subject",
+							"evidence": [
+								{
+									"url": "https://www.youtube.com/@KathleenLights",
+									"where": "other",
+									"quote": "",
+									"kind": "declared_by_subject",
+									"hops": 0,
+									"seen_at": "2026-12-12T23:12:06.808507Z"
+								}
+							]
+						}
+					],
+					"link_pages": [],
+					"phones": [],
+					"run": {
+						"level": "fast",
+						"freshness": "auto",
+						"budget_ms": 1650,
+						"elapsed_ms": 1459,
+						"partial": true,
+						"partial_reason": "pages_cut_by_budget",
+						"pages_cut": 2,
+						"stored": {
+							"hit": false,
+							"read_ms": 4,
+							"last_run_at": null,
+							"last_run_level": null
+						},
+						"pages_read": 0,
+						"pages": [],
+						"ai_calls": [],
+						"search_calls": [],
+						"cost_usd": 0,
+						"skipped": [
+							{
+								"step": "live profile read",
+								"reason": "not_needed"
+							},
+							{
+								"step": "social reads",
+								"reason": "not_needed"
+							},
+							{
+								"step": "declared_link https://lightslabel.com/",
+								"reason": "budget"
+							},
+							{
+								"step": "own_site_home https://lightslabel.com/",
+								"reason": "budget"
+							}
+						],
+						"engine_version": "contact-find-v1"
+					}
+				},
+				"playlists": {
+					"items": [
+						{
+							"id": "PLgFB2ok4-MVtCIZCw83uAq0fhCUqIYE7X",
+							"title": "Lights Lacquer",
+							"description": null,
+							"videos": 17,
+							"thumbnail_url": "/examples/youtube/935a0e4b1d47a474.webp",
+							"url": "https://www.youtube.com/playlist",
+							"key": "id:PLgFB2ok4-MVtCIZCw83uAq0fhCUqIYE7X"
+						},
+						{
+							"id": "PLgFB2ok4-MVs-fRlQgJaZrtYaRRbSbYGL",
+							"title": "Cafecito Season 2",
+							"description": null,
+							"videos": 2,
+							"thumbnail_url": "/examples/youtube/4c8e4de30dfcb506.webp",
+							"url": "https://www.youtube.com/playlist",
+							"key": "id:PLgFB2ok4-MVs-fRlQgJaZrtYaRRbSbYGL"
+						}
+					],
+					"next_cursor": null,
+					"has_more": false
+				}
+			},
+			"meta": {
+				"cost": "$0.002725",
+				"balance": "$5.0000",
+				"request_id": "req_185eaf5a64d422d9c685efd225970639",
+				"parts": [
+					{
+						"part": "account",
+						"operation": "youtube.channel",
+						"status": 200,
+						"cost": "$0.0005",
+						"source": "live",
+						"fetched_at": "2026-12-12T23:12:05.228714+00:00",
+						"request_id": "req_ae5e9f74b9c387f2f61d38fa94942633"
+					},
+					{
+						"part": "posts",
+						"operation": "youtube.channel_videos",
+						"status": 200,
+						"cost": "$0.00096",
+						"source": "live",
+						"fetched_at": "2026-12-12T23:12:06.027014+00:00",
+						"request_id": "req_69bcb4befcc0213176a286b0b01304f4",
+						"items": 36,
+						"asked": 36,
+						"stopped": "count"
+					},
+					{
+						"part": "shorts",
+						"operation": "youtube.channel_shorts",
+						"status": 200,
+						"cost": "$0.000625",
+						"source": "live",
+						"fetched_at": "2026-12-12T23:12:05.773667+00:00",
+						"request_id": "req_30728e90e5bb35bd85e7fcdd77175fa5",
+						"items": 20,
+						"asked": 36,
+						"stopped": "end"
+					},
+					{
+						"part": "lives",
+						"operation": "youtube.channel_lives",
+						"status": 200,
+						"cost": "$0.0000",
+						"source": "live",
+						"fetched_at": "2026-12-12T23:12:06.113702+00:00",
+						"request_id": "req_bf130887f4ed7688c54b434d8aa77200",
+						"items": 0,
+						"asked": 36,
+						"stopped": "end"
+					},
+					{
+						"part": "email",
+						"operation": "contacts.find_fast",
+						"status": 200,
+						"cost": "$0.0000",
+						"request_id": "req_a7ef676e0cb3c943b3d354aad06b1cf4"
+					},
+					{
+						"part": "playlists",
+						"operation": "youtube.channel_playlists",
+						"status": 200,
+						"cost": "$0.00064",
+						"source": "live",
+						"fetched_at": "2026-12-12T23:12:06.639634+00:00",
+						"request_id": "req_c857aae7936fa2c875044daddee16d05",
+						"items": 24,
+						"asked": 36,
+						"stopped": "end"
+					}
+				]
+			}
+		}
+	},
+	"/v2/youtube/post": {
+		"source": "apps/api-portal/src/lib/v2/catalog.previews.json v2YouTubeVideo, recorded 2026-12-12T15:06:55.194Z; emails moved to example.com and link queries and *_token values and cursors cut, so the public repo scan passes",
+		"query": {
+			"url": "https://www.youtube.com/watch",
+			"include": "post,comments:36,transcript,sponsors"
+		},
+		"answer": {
+			"data": {
+				"post": {
+					"id": "6C-xmYnZ_Rc",
+					"shortcode": null,
+					"taken_at": "2026-11-28T17:00:01+00:00",
+					"kind": "video",
+					"product_type": "video",
+					"caption": "Want a chance to win this Lambo? Download Whatnot, follow me so you get notified when the 100 car giveaway stream starts. We’re streaming live at 11/29 at 2 PM ET and when we hit 1M viewers we’re giving away the Lambo. So tell your friends and family to join too! https://whatnot.com/invite/mrbeast WhatnotPartner\n\nSpecial thanks to my friends at Starbucks, find your local coffeehouse here 👉 https://starbucks.app.link/MrBeast StarbucksPartner\n\nMy MrBeast Lab Mega Tech collection is the perfect holiday gift! Shop now at these retailers:\nWalmart: https://www.walmart.com/browse/0?facet=brand%3AMrBeast+Lab&sort=new\nTarget: https://www.target.com/b/mrbeast-lab/-/N-q643leplfr8\nAmazon: https://www.amazon.com/stores/MrBeastLab/page/014CEE25-218D-402D-9147-023CB9E503D6\n\nBig thanks to Castello Odescalchi:\nhttps://odescalchi.it/il-castello/\n\nSUB TO ALL CHANNELS\nwww.youtube.com/@UCX6OQ3DkcsbYNE6H8uQQuVA\nwww.youtube.com/@UC4-79UOlP48-QNGgCko5p2g\nwww.youtube.com/@UCIPPMRA040LQr5QPyJEbmXA\nwww.youtube.c…",
+					"hashtags": [],
+					"mentions": [
+						"UCX6OQ3DkcsbYNE6H8uQQuVA",
+						"UC4-79UOlP48-QNGgCko5p2g",
+						"UCIPPMRA040LQr5QPyJEbmXA",
+						"UCUaT_39o1x6qWjz7K2pWcgw",
+						"UCAiLfjNXkNv24uhpzUgPa6A",
+						"UCZzvDDvaYti8Dd8bLEiSoyQ"
+					],
+					"accessibility_caption": null,
+					"likes": 1729207,
+					"comments": 91000,
+					"views": 137592460,
+					"counts_hidden": null,
+					"comments_disabled": null,
+					"is_pinned": null,
+					"is_paid_partnership": false,
+					"owner": {
+						"id": "UCX6OQ3DkcsbYNE6H8uQQuVA",
+						"username": "MrBeast",
+						"full_name": "MrBeast",
+						"is_verified": null,
+						"is_private": null,
+						"avatar_url": null,
+						"latest_story_at": null,
+						"extra": {}
+					},
+					"coauthors": [],
+					"sponsors": [],
+					"tagged": [],
+					"location": null,
+					"audio": null,
+					"thumbnail_url": "/examples/youtube/f7f44e6e44beed03.webp",
+					"video_duration": 2979,
+					"media": [],
+					"media_urls": [],
+					"extra": {
+						"title": "Drive Around Earth In Lamborghini, Keep It!",
+						"url": "https://www.youtube.com/watch",
+						"published_text": null
+					}
+				},
+				"comments": {
+					"items": [
+						{
+							"id": "UgwW_NdxKqzP_ASFXf94AaABAg",
+							"text": "Join my Whatnot stream tomorrow at 2 PM ET for a chance to win a Lambo :) \nhttps://whatnot.com/invite/mrbeast #WhatnotPartner",
+							"created_at": null,
+							"likes": 15000,
+							"replies": 977,
+							"liked_by_owner": null,
+							"owner": {
+								"id": "UCX6OQ3DkcsbYNE6H8uQQuVA",
+								"username": "MrBeast",
+								"full_name": "@MrBeast",
+								"is_verified": null,
+								"is_private": null,
+								"avatar_url": "/examples/youtube/866b8a0bed7c98f9.webp",
+								"latest_story_at": null,
+								"extra": {}
+							},
+							"extra": {
+								"published_text": "13 days ago",
+								"parent_id": null,
+								"replies_token": "<cut>"
+							},
+							"key": "id:UgwW_NdxKqzP_ASFXf94AaABAg"
+						},
+						{
+							"id": "Ugyk4vaVWvMA1qWRMXl4AaABAg",
+							"text": "Bro does not love his girl 😭😭",
+							"created_at": null,
+							"likes": 119000,
+							"replies": 760,
+							"liked_by_owner": null,
+							"owner": {
+								"id": "UC1Y3eejN8dP8xTTMcOUHNog",
+								"username": "emmanuelgutierrez9522",
+								"full_name": "@emmanuelgutierrez9522",
+								"is_verified": null,
+								"is_private": null,
+								"avatar_url": "/examples/youtube/23ae27e2aeae9cf0.webp",
+								"latest_story_at": null,
+								"extra": {}
+							},
+							"extra": {
+								"published_text": "13 days ago",
+								"parent_id": null,
+								"replies_token": "<cut>"
+							},
+							"key": "id:Ugyk4vaVWvMA1qWRMXl4AaABAg"
+						}
+					],
+					"next_cursor": "recorded-cursor-14",
+					"has_more": true
+				},
+				"transcript": {
+					"video_id": "6C-xmYnZ_Rc",
+					"language": "en",
+					"language_name": "English",
+					"text": "I just bought this BRAND-NEW Lamborghini, and if they drive it ALL the way around the world, it's theirs to keep. Yesss, let's GO! They'll drive across Europe, They'll drive across Europe, North America, China, and the Middle East, through tough terrain and countries they've never driven in before. But even if they make it around the world-- The police lights just turned on. The car they're trying to win can end up so damaged... It's leaking water like CRAZY! ...that it's worth nothing. ...that it's worth nothing. OhHH, MY-- Oh, so it's MY fault?! aHhHHHAH! aHhHHHAH! aHhHHHAH! Your first destination is the Eiffel Tower. I'll see you guys there with a surprise. Give it some gas. Let's see what this thing can do. Yeaaah, BABYYY! Yeaaah, BABYYY! We're in ITALY, driving a LAMBORGHINI. This is REAL!! Where are you most excited to go? Paris sounds amazing. It was our one-year anniversary. It's the city of loveee! And speaking of love, Jim actually plans on proposing to Monika at the end of t…",
+					"segments": [
+						{
+							"start_ms": 0,
+							"duration_ms": 7767,
+							"text": "I just bought this BRAND-NEW Lamborghini, and if they drive it ALL the way around the world, it's theirs to keep. Yesss, let's GO! They'll drive across Europe,"
+						},
+						{
+							"start_ms": 7767,
+							"duration_ms": 7987,
+							"text": "They'll drive across Europe, North America, China, and the Middle East, through tough terrain and countries they've never driven in before."
+						},
+						{
+							"start_ms": 15834,
+							"duration_ms": 7733,
+							"text": "But even if they make it around the world-- The police lights just turned on. The car they're trying to win can end up so damaged... It's leaking water like CRAZY! ...that it's worth nothing."
+						},
+						{
+							"start_ms": 23567,
+							"duration_ms": 2967,
+							"text": "...that it's worth nothing. OhHH, MY-- Oh, so it's MY fault?! aHhHHHAH!"
+						},
+						{
+							"start_ms": 26534,
+							"duration_ms": 67,
+							"text": "aHhHHHAH!"
+						},
+						{
+							"start_ms": 26601,
+							"duration_ms": 7699,
+							"text": "aHhHHHAH! Your first destination is the Eiffel Tower. I'll see you guys there with a surprise. Give it some gas. Let's see what this thing can do. Yeaaah, BABYYY!"
+						},
+						{
+							"start_ms": 34300,
+							"duration_ms": 8733,
+							"text": "Yeaaah, BABYYY! We're in ITALY, driving a LAMBORGHINI. This is REAL!! Where are you most excited to go? Paris sounds amazing."
+						},
+						{
+							"start_ms": 43100,
+							"duration_ms": 7601,
+							"text": "It was our one-year anniversary. It's the city of loveee! And speaking of love, Jim actually plans on proposing to Monika at the end of this video, and she has NO idea."
+						},
+						{
+							"start_ms": 50701,
+							"duration_ms": 7533,
+							"text": "and she has NO idea. From ROME to PARIS, all around the world we gooo! Dude, Italy is AWESOME,"
+						},
+						{
+							"start_ms": 58234,
+							"duration_ms": 7986,
+							"text": "Dude, Italy is AWESOME, especially when you have an Italian supercar. Do you think we can drive through the night to make it to France?"
+						},
+						{
+							"start_ms": 66300,
+							"duration_ms": 8820,
+							"text": "That would be REALLY cool… By the start of day two, they were already halfway to Paris. We should be hitting the Swiss Alps by today or tomorrow. Ohh, YEAH, those are the Alps."
+						},
+						{
+							"start_ms": 75200,
+							"duration_ms": 7800,
+							"text": "Ohh, tunnel, TUNNEL-- I LOOOOVE the tunnels!! I have to do that out of principle. WoOOo!! FRANCE!"
+						},
+						{
+							"start_ms": 83000,
+							"duration_ms": 8000,
+							"text": "WoOOo!! FRANCE! We literally just traveled to another COUNTRY! Jim, Monika, I'm in front of the Eiffel Tower. All right, bet, Jimmy. I'm on my way. Yoooo, this is NUTS!"
+						},
+						{
+							"start_ms": 91000,
+							"duration_ms": 7367,
+							"text": "Yoooo, this is NUTS! WELCOME to PARIS! How's it go--? Wassup, Jimmy?!? Come on over! You guys are around 3% around the world so far."
+						},
+						{
+							"start_ms": 98367,
+							"duration_ms": 6501,
+							"text": "You guys are around 3% around the world so far. We've been taking the scenic route, ya know? I haven't sent you guys your next location. No, we have no idea where we're going next."
+						},
+						{
+							"start_ms": 104868,
+							"duration_ms": 8633,
+							"text": "Noo! Before I tell you guys, Jim, I need you to get in the Lambo. I want to talk with Monika. How have things been so far? Jim and I are trying to figure out how to get through this adventure together."
+						},
+						{
+							"start_ms": 113534,
+							"duration_ms": 2566,
+							"text": "Is he always this obnoxious? YES, always… 100% of the time."
+						},
+						{
+							"start_ms": 116100,
+							"duration_ms": 2100,
+							"text": "aheh HAH! Let's get down to business."
+						},
+						{
+							"start_ms": 118200,
+							"duration_ms": 301,
+							"text": "Yeah."
+						},
+						{
+							"start_ms": 118501,
+							"duration_ms": 7733,
+							"text": "You mentioned to me that at the end of this video, if you win, you want to propose. So, it-- Yes! This is kind of the perfect, most romantic opportunity I could possibly think of."
+						},
+						{
+							"start_ms": 126234,
+							"duration_ms": 3766,
+							"text": "most romantic opportunity I could possibly think of. You want to propose to her right now?"
+						},
+						{
+							"start_ms": 130000,
+							"duration_ms": 5801,
+							"text": "K, not, like, JUST yet… Yeaah. But… maybe by the end of this. Really?? We could do that. Yeah!"
+						},
+						{
+							"start_ms": 135801,
+							"duration_ms": 8333,
+							"text": "Okay… All right, I don't want her to get suspicious. I'm gonna call her over. Hey, MONIKA!! You're probably wondering, how do you cross this ginormous ocean between Europe and USA?"
+						},
+						{
+							"start_ms": 144167,
+							"duration_ms": 3667,
+							"text": "We've been wondering that the entire drive. Well, make your way to London and you'll find out."
+						},
+						{
+							"start_ms": 147834,
+							"duration_ms": 400,
+							"text": "GO!"
+						},
+						{
+							"start_ms": 148234,
+							"duration_ms": 799,
+							"text": "Brooo, we gotta go. We gotta go."
+						},
+						{
+							"start_ms": 149033,
+							"duration_ms": 9100,
+							"text": "All right! You're DRIVING!! You're driving, you're driving. Screw the GPS. Let's GO! Drive safe!! Monika's driving, I know she will. To the UK we go!"
+						},
+						{
+							"start_ms": 158367,
+							"duration_ms": 7700,
+							"text": "Cheers to the easiest MrBeast challenge EVER!! Oh, Jimmyyy! We're hereeeee! Hey, guys!"
+						},
+						{
+							"start_ms": 166067,
+							"duration_ms": 867,
+							"text": "Ohh, ho HO!"
+						},
+						{
+							"start_ms": 166934,
+							"duration_ms": 8520,
+							"text": "Jimmyyy! What's up? I know you guys are probably exhausted, so here's my offer. There's a cargo boat nearby in the port of London ready to take you to the United States,"
+						},
+						{
+							"start_ms": 175534,
+							"duration_ms": 8267,
+							"text": "BUT… it will take three weeks to get there. So instead, you can drive all the way to Belgium to fly the car on a plane that leaves in seven hours."
+						},
+						{
+							"start_ms": 183868,
+							"duration_ms": 8686,
+							"text": "Take your pick, and good luck! He's tempting us. Are you down with Belgium? We CAN'T miss that plane, yo. We'll, uhhh, see you in… Belgium?"
+						},
+						{
+							"start_ms": 192634,
+							"duration_ms": 6600,
+							"text": "All right! You've got seven hours. Good luck!! BOOKING it to Belgium. Up until this point, Jim and Monika have had it pretty easy, so I wasn't expecting a simple deadline to test them this much."
+						},
+						{
+							"start_ms": 199234,
+							"duration_ms": 7933,
+							"text": "so I wasn't expecting a simple deadline to test them this much. Be QUIET! Whaaat?! Be QUIET. I'm driving the car FINE."
+						},
+						{
+							"start_ms": 207167,
+							"duration_ms": 2767,
+							"text": "Be QUIET. I'm driving the car FINE. Leave me alone!"
+						},
+						{
+							"start_ms": 209934,
+							"duration_ms": 767,
+							"text": "Please stop being rude!"
+						}
+					],
+					"segments_complete": true
+				},
+				"sponsors": {
+					"video_id": "6C-xmYnZ_Rc",
+					"is_paid_partnership": false,
+					"sponsors": [
+						{
+							"name": "my friends at Starbucks",
+							"confidence": 0.55,
+							"evidence": "thanks to my friends at Starbucks",
+							"source": "transcript_or_description_phrase"
+						},
+						{
+							"name": "Castello Odescalchi",
+							"confidence": 0.55,
+							"evidence": "thanks to Castello Odescalchi",
+							"source": "transcript_or_description_phrase"
+						},
+						{
+							"name": "organizations to raise over a million dollars to help those i",
+							"confidence": 0.55,
+							"evidence": "partnered with organizations to raise over a million dollars to help those i",
+							"source": "transcript_or_description_phrase"
+						},
+						{
+							"name": "whatnot.com",
+							"confidence": 0.35,
+							"evidence": "https://whatnot.com/invite/mrbeast",
+							"source": "description_link"
+						},
+						{
+							"name": "app.link",
+							"confidence": 0.35,
+							"evidence": "https://starbucks.app.link/MrBeast",
+							"source": "description_link"
+						},
+						{
+							"name": "walmart.com",
+							"confidence": 0.35,
+							"evidence": "https://www.walmart.com/browse/0",
+							"source": "description_link"
+						},
+						{
+							"name": "target.com",
+							"confidence": 0.35,
+							"evidence": "https://www.target.com/b/mrbeast-lab/-/N-q643leplfr8",
+							"source": "description_link"
+						},
+						{
+							"name": "amazon.com",
+							"confidence": 0.35,
+							"evidence": "https://www.amazon.com/stores/MrBeastLab/page/014CEE25-218D-402D-9147-023CB9E503D6",
+							"source": "description_link"
+						},
+						{
+							"name": "odescalchi.it",
+							"confidence": 0.35,
+							"evidence": "https://odescalchi.it/il-castello/",
+							"source": "description_link"
+						},
+						{
+							"name": "mrbeast.store",
+							"confidence": 0.35,
+							"evidence": "https://mrbeast.store",
+							"source": "description_link"
+						},
+						{
+							"name": "viewstats.com",
+							"confidence": 0.35,
+							"evidence": "https://www.viewstats.com/",
+							"source": "description_link"
+						},
+						{
+							"name": "extrememusic.com",
+							"confidence": 0.35,
+							"evidence": "https://www.extrememusic.com",
+							"source": "description_link"
+						},
+						{
+							"name": "mrbeastjobs.com",
+							"confidence": 0.35,
+							"evidence": "https://www.mrbeastjobs.com/",
+							"source": "description_link"
+						}
+					]
+				}
+			},
+			"meta": {
+				"cost": "$0.004845",
+				"balance": "$5.0000",
+				"request_id": "req_4dcc8f1bdbbdc894eafd354b02134b08",
+				"cached": false,
+				"parts": [
+					{
+						"part": "post",
+						"operation": "youtube.video",
+						"status": 200,
+						"cost": "$0.0013",
+						"source": "live",
+						"fetched_at": "2026-12-12T15:06:54.278182+00:00",
+						"request_id": "req_46ec9454de0a1d6233ce77fa242b2795",
+						"cached": false,
+						"items": null,
+						"stopped": null
+					},
+					{
+						"part": "comments",
+						"operation": "youtube.video_comments",
+						"status": 200,
+						"cost": "$0.001645",
+						"source": "live",
+						"fetched_at": "2026-12-12T15:06:54.969647+00:00",
+						"request_id": "req_da7361e226e97fc5de7df588d422d4fc",
+						"cached": false,
+						"items": 36,
+						"stopped": "count",
+						"asked": 36
+					},
+					{
+						"part": "transcript",
+						"operation": "youtube.video_transcript",
+						"status": 200,
+						"cost": "$0.0009",
+						"source": "live",
+						"fetched_at": "2026-12-12T15:06:52.896244+00:00",
+						"request_id": "req_36953c45e7e01513880a1f4c1fd8109b",
+						"cached": false,
+						"items": null,
+						"stopped": null
+					},
+					{
+						"part": "sponsors",
+						"operation": "youtube.video_sponsors",
+						"status": 200,
+						"cost": "$0.0010",
+						"source": "live",
+						"fetched_at": "2026-12-12T15:06:52.905104+00:00",
+						"request_id": "req_e90283b1beab06f11fc2cbb40f8458d4",
+						"cached": false,
+						"items": null,
+						"stopped": null
+					}
+				]
+			}
+		}
+	},
+	"prod:/v2/instagram/creator": {
+		"source": "api.virev.ai 2026-12-16, virev 0.2.0, the owner's cell (handle=romeestrijd, include=account,posts:20); emails moved to example.com and link queries and *_token values and cursors cut, so the public repo scan passes",
+		"query": {
+			"handle": "romeestrijd",
+			"include": "account,posts:20"
+		},
+		"answer": {
+			"data": {
+				"account": {
+					"id": "144912935",
+					"username": "romeestrijd",
+					"full_name": "Romee Strijd",
+					"biography": "info@example.com",
+					"followers": 7748655,
+					"following": 2411,
+					"posts": null,
+					"is_verified": true,
+					"is_private": false,
+					"avatar_url": "https://scontent.cdninstagram.com/v/t51.82787-19/805405881_18636138040016936_4928651149645453343_n.jpg",
+					"external_url": null,
+					"links": [],
+					"category": null,
+					"business_category": null,
+					"is_business": false,
+					"is_professional": true,
+					"business_email": null,
+					"business_phone": null,
+					"business_address": null,
+					"pronouns": [],
+					"highlight_reel_count": null,
+					"has_clips": true,
+					"is_recently_joined": null,
+					"fbid": "17841400508052264",
+					"extra": {}
+				},
+				"posts": {
+					"items": [
+						{
+							"id": "4039742010652954061",
+							"shortcode": "DgQC_SJMQ3N",
+							"taken_at": "2026-11-27T15:57:22+00:00",
+							"kind": "video",
+							"product_type": "clips",
+							"caption": "A @gucci kind of christmas #GucciGift 🖤",
+							"hashtags": ["GucciGift"],
+							"mentions": ["gucci"],
+							"accessibility_caption": null,
+							"likes": 34165,
+							"comments": 529,
+							"views": 887076,
+							"counts_hidden": false,
+							"comments_disabled": null,
+							"is_pinned": false,
+							"is_paid_partnership": false,
+							"owner": {
+								"id": "144912935",
+								"username": "romeestrijd",
+								"full_name": "Romee Strijd",
+								"is_verified": true,
+								"is_private": false,
+								"avatar_url": "https://instagram.ficn3-4.fna.fbcdn.net/v/t51.82787-19/805405881_18636138040016936_4928651149645453343_n.jpg",
+								"latest_story_at": "2026-12-15T17:11:22+00:00",
+								"extra": {}
+							},
+							"coauthors": [],
+							"sponsors": [],
+							"tagged": [
+								{
+									"id": "2421050",
+									"username": "gucci",
+									"full_name": "GUCCI",
+									"is_verified": true,
+									"is_private": null,
+									"avatar_url": "https://instagram.ficn3-4.fna.fbcdn.net/v/t51.82787-19/708695299_18610004371053051_6859634898003396980_n.jpg",
+									"latest_story_at": null,
+									"extra": {}
+								}
+							],
+							"location": null,
+							"audio": {
+								"id": "29315447588107415",
+								"title": "Original audio",
+								"artist": "romeestrijd",
+								"is_original": true
+							},
+							"thumbnail_url": "https://instagram.ficn3-3.fna.fbcdn.net/v/t51.82787-15/928769295_2149870105716839_1307040771055893438_n.jpg",
+							"video_duration": 32.297,
+							"media": [
+								{
+									"kind": "video",
+									"url": "https://instagram.ficn3-4.fna.fbcdn.net/o1/v/t2/f2/m86/AQP3YS695XGUnwFXLxhTK7hNw4MEOUO9zBbi4z1RMCptFg-lfdSgt36W9BusSAFY24Wl6AjfrHM278nlYX9uZBB2itEUPuGy9OYLblY.mp4",
+									"width": 720,
+									"height": 1280,
+									"duration": 32.297
+								}
+							],
+							"media_urls": [
+								"https://instagram.ficn3-4.fna.fbcdn.net/o1/v/t2/f2/m86/AQP3YS695XGUnwFXLxhTK7hNw4MEOUO9zBbi4z1RMCptFg-lfdSgt36W9BusSAFY24Wl6AjfrHM278nlYX9uZBB2itEUPuGy9OYLblY.mp4"
+							],
+							"extra": {},
+							"key": "id:4039742010652954061"
+						},
+						{
+							"id": "4037001181660384326",
+							"shortcode": "DgGTy-OswxG",
+							"taken_at": "2026-11-23T21:08:04+00:00",
+							"kind": "image",
+							"product_type": "feed",
+							"caption": "dangerously close to booking the chop 💇🏼‍♀️",
+							"hashtags": [],
+							"mentions": [],
+							"accessibility_caption": "Photo by Romee Strijd on November 23, 2026. May be an image of one or more people, blonde hair, makeup, leather, jacket, coat and text.",
+							"likes": null,
+							"comments": 240,
+							"views": null,
+							"counts_hidden": true,
+							"comments_disabled": null,
+							"is_pinned": false,
+							"is_paid_partnership": false,
+							"owner": {
+								"id": "144912935",
+								"username": "romeestrijd",
+								"full_name": "Romee Strijd",
+								"is_verified": true,
+								"is_private": false,
+								"avatar_url": "https://instagram.ficn3-4.fna.fbcdn.net/v/t51.82787-19/805405881_18636138040016936_4928651149645453343_n.jpg",
+								"latest_story_at": "2026-12-15T17:11:22+00:00",
+								"extra": {}
+							},
+							"coauthors": [],
+							"sponsors": [],
+							"tagged": [],
+							"location": null,
+							"audio": null,
+							"thumbnail_url": "https://instagram.ficn3-3.fna.fbcdn.net/v/t51.82787-15/925130516_18660310243016936_8377917940243349658_n.jpg",
+							"video_duration": null,
+							"media": [
+								{
+									"kind": "image",
+									"url": "https://instagram.ficn3-3.fna.fbcdn.net/v/t51.82787-15/925130516_18660310243016936_8377917940243349658_n.jpg",
+									"width": 1296,
+									"height": 1712,
+									"duration": null
+								}
+							],
+							"media_urls": [
+								"https://instagram.ficn3-3.fna.fbcdn.net/v/t51.82787-15/925130516_18660310243016936_8377917940243349658_n.jpg"
+							],
+							"extra": {},
+							"key": "id:4037001181660384326"
+						}
+					],
+					"next_cursor": "recorded-cursor-15",
+					"has_more": true
+				}
+			},
+			"meta": {
+				"cost": "$0.003834",
+				"balance": "$600.0000",
+				"request_id": "req_897b5fe14693f0f0c21959f80566790a",
+				"cached": true,
+				"parts": [
+					{
+						"part": "account",
+						"operation": "instagram.loggedout_profile",
+						"status": 200,
+						"cost": "$0.0005",
+						"source": "db",
+						"fetched_at": "2026-12-16T00:01:00.223572+00:00",
+						"request_id": "req_4d4a2a2566a04c3eb2cb060a0056211a",
+						"cached": true,
+						"items": null,
+						"stopped": null
+					},
+					{
+						"part": "posts",
+						"operation": "instagram.user_feed",
+						"status": 200,
+						"cost": "$0.003334",
+						"source": "db",
+						"fetched_at": "2026-12-16T01:10:14.954300+00:00",
+						"request_id": "req_c794f1f2f1ad2dfe877097ccccaf3865",
+						"cached": true,
+						"items": 20,
+						"stopped": "count",
+						"asked": 20
+					}
+				]
+			}
+		}
+	}
+}

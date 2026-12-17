@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# turbo's virev-sdk-python#test: the unit and drift tests on Python 3.9 (.python-version). Under CI the junit file goes
+# turbo's virev-sdk-python#test: the unit tests on Python 3.9 (.python-version). Under CI the junit file goes
 # into the job log as suite virev-sdk-python#test (scripts/ci/junit-log.sh, scripts/ci/junit-suites.mjs), red or green.
 set -euo pipefail
 cd "$(dirname "$0")/.."
