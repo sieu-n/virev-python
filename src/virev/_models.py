@@ -117,6 +117,9 @@ class Page(List[T]):
         self.next_cursor: Optional[str] = raw.get("next_cursor")
         self.has_more: bool = bool(raw.get("has_more"))
         self.resumes_at: Optional[str] = raw.get("resumes_at")
+        # The network's own count of the whole list as its first page states it, such as a TikTok video's comment total;
+        # None where the network states none.
+        self.total: Optional[int] = raw.get("total")
 
     def next_page(self) -> Optional[Page[T]]:
         """The next items of this list, read with the same call and this page's `next_cursor`, or None at the end."""

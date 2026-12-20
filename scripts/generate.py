@@ -18,7 +18,12 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SNAPSHOT = ROOT / "openapi.json"
+# Virev's main repo keeps one openapi.json and one answers.json for both SDKs in packages/virev-sdk-shared, and its
+# scripts/repo/sdk-release.mjs copies them to openapi.json and tests/fixtures/answers.json of the public repo.
+SHARED = ROOT.parent / "virev-sdk-shared"
+SNAPSHOT = SHARED / "openapi.json" if SHARED.is_dir() else ROOT / "openapi.json"
+# Real answers of every subject, recorded on staging and prod, which tests/test_answers.py replays.
+ANSWERS = SHARED / "answers.json" if SHARED.is_dir() else ROOT / "tests" / "fixtures" / "answers.json"
 OUTPUT = ROOT / "src" / "virev" / "_generated.py"
 DEFAULT_URL = "https://api.virev.ai/openapi.json"
 CATALOG = "src/lib/v2/catalog.ts"
@@ -58,18 +63,18 @@ def trim(doc: dict) -> dict:
                 visit(value)
 
     visit(paths)
-    for response in [r for op in operations(paths) for r in op.get("responses", {}).values()] + list(
-        components.get("responses", {}).values()
-    ):
-        for media in response.get("content", {}).values():
-            media.pop("example", None)
-            media.pop("examples", None)
-    trimmed = {
-        section: {n: s for n, s in components[section].items() if n in names} for section, names in wanted.items()
-    }
+    trimmed = {section: {n: components[section][n] for n in sorted(names)} for section, names in wanted.items()}
     if "securitySchemes" in components:
         trimmed["securitySchemes"] = components["securitySchemes"]
-    out = {k: doc[k] for k in ("openapi", "info", "servers") if k in doc}
+    for target in [r for op in operations(paths) for r in op.get("responses", {}).values()] + [
+        t for section in trimmed.values() for t in section.values()
+    ]:
+        for media in target.get("content", {}).values():
+            media.pop("example", None)
+            media.pop("examples", None)
+    # The document's own section order with names sorted, as the JS generator writes it, so either one writes the same
+    # snapshot.
+    out = {k: doc[k] for k in ("openapi", "info")}
     out["paths"] = paths
     out["components"] = {k: trimmed[k] for k in components if k in trimmed}
     out["tags"] = doc.get("tags", [])
@@ -176,6 +181,8 @@ class Models:
         self.docs: dict[str, str] = {}
         self.renamed: dict[str, dict[str, str]] = {}
         self.by_shape: dict[str, str] = {}
+        # A list item's class, such as InstagramPostItem, by the class it extends; it adds the list's `key`.
+        self.bases: dict[str, str] = {}
 
     def ref(self, ref: str) -> tuple[str, str, str | None]:
         name = ref.rsplit("/", 1)[1]
@@ -208,13 +215,14 @@ class Models:
             inline = [m for m in s["allOf"] if "$ref" not in m and m.get("properties")]
             if len(refs) == 1 and len(refs) + len(inline) == len(s["allOf"]):
                 ann, kind, cls = self.ref(refs[0]["$ref"])
-                if cls:
-                    for extra in inline:
-                        self.add_fields(cls, extra, optional=True)
+                if cls and inline:
+                    item = self.item(cls, inline)
+                    return item, kind, item
                 return ann, kind, cls
             return "Dict[str, Any]", PLAIN, None
         t = s.get("type")
-        if "enum" in s and t in ("string", "integer", None):
+        # An enum of nulls alone, as /openapi.json wrote the AI columns before f1c014f6d1, types as its plain type.
+        if "enum" in s and t in ("string", "integer", None) and any(v is not None for v in s["enum"]):
             values = [v for v in s["enum"] if v is not None]
             literal = f"Literal[{', '.join(json.dumps(v) for v in values)}]"
             return (f"Optional[{literal}]" if None in s["enum"] else literal), PLAIN, None
@@ -246,6 +254,24 @@ class Models:
             return name, MODEL, name
         return "Any", PLAIN, None
 
+    def item(self, base: str, inline: list[dict]) -> str:
+        """The class of a list item: its base model with the fields the item adds, such as the list's `key`, so the
+        base model, which also types a single object, never promises them."""
+        shape = json.dumps([base, strip(inline)], sort_keys=True)
+        known = self.by_shape.get(shape)
+        if known:
+            return known
+        name = f"{base}Item"
+        while name in self.classes or name in self.doc["components"]["schemas"]:
+            name += "_"
+        self.by_shape[shape] = name
+        self.bases[name] = base
+        self.classes[name] = []
+        self.docs[name] = f"One {base} of a list, with the list's own fields."
+        for extra in inline:
+            self.add_fields(name, extra, optional=False)
+        return name
+
     def model(self, name: str, s: dict) -> None:
         self.classes[name] = []
         self.docs[name] = s.get("description", "")
@@ -273,7 +299,7 @@ class Models:
     def render(self) -> list[str]:
         out = []
         for name, fields in self.classes.items():
-            out += model_class(name, "Model", self.docs[name], fields)
+            out += model_class(name, self.bases.get(name, "Model"), self.docs[name], fields)
         return out
 
 
@@ -664,7 +690,12 @@ class Render:
 
     def module(self) -> str:
         model_blocks = self.models.render()
-        tables = [f"{name}._fields = {fields_table(fields)}" for name, fields in self.models.classes.items()]
+        tables = [
+            f"{name}._fields = {{**{base}._fields, **{fields_table(fields)}}}"
+            if (base := self.models.bases.get(name))
+            else f"{name}._fields = {fields_table(fields)}"
+            for name, fields in self.models.classes.items()
+        ]
         tables += [f"{name}._renamed = {json.dumps(r)}" for name, r in self.models.renamed.items()]
         names = list(self.models.classes) + self.answer_names
         out = [
@@ -726,6 +757,8 @@ def main(argv: list[str]) -> int:
         url = os.environ.get("VIREV_OPENAPI_URL", DEFAULT_URL)
         with urllib.request.urlopen(url) as response:
             doc = trim(json.load(response))
+        # The JS generator writes the same JSON with JSON.stringify(doc, null, "\t") and formats it with Prettier, as
+        # the main repo's commit does to this file.
         SNAPSHOT.write_text(json.dumps(doc, indent="\t", ensure_ascii=False) + "\n")
     OUTPUT.write_text(generate(json.loads(SNAPSHOT.read_text())))
     return 0

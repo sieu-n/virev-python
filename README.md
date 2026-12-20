@@ -14,7 +14,7 @@ It needs Python 3.9 or newer and depends on `httpx` only. `to_pandas()` also nee
 
 ## Platforms and endpoints
 
-The API has 192 endpoints. The SDK has a typed method for 17 of them, and `client.request` calls the rest with the same key, retries and errors. Each page below lists one platform's endpoints with their prices.
+The API has 199 endpoints. The SDK has a typed method for 17 of them, and `client.request` calls the rest with the same key, retries and errors. Each page below lists one platform's endpoints with their prices.
 
 ### Networks
 
@@ -25,8 +25,8 @@ The API has 192 endpoints. The SDK has a typed method for 17 of them, and `clien
 | [TikTok](docs/tiktok.md)             | Creator, Video, Profile, Video transcript, Videos, Hashtag videos, Hashtag views and video count, Videos using a sound, Video search, Account search and 11 more                                                                                                          | 2             | 22        |
 | [YouTube](docs/youtube.md)           | Channel, Video, Channel videos, Channel Shorts, Channel live streams, Channel playlists, Channel community posts, Community post, Playlist videos, Video search and 13 more                                                                                               | 2             | 25        |
 | [Meta Ads](docs/meta-ads.md)         | Advertiser, Ad, Advertiser ads, Search ads, Advertiser suggestions, Search stored ads, Advertiser profile, Stored advertiser ads, Advertiser insights, Search advertisers and 1 more                                                                                      | 2             | 12        |
-| [LinkedIn](docs/linkedin.md)         | Person, Company, Post, Job, Member profile, Company with posts and stats, Open job count, Company jobs, Job search, Ad and 12 more                                                                                                                                        | 4             | 25        |
-| [Xiaohongshu](docs/xiaohongshu.md)   | Creator, Note, Explore feed, Stored note, Stored creator and Stored creator's notes                                                                                                                                                                                       | 2             | 8         |
+| [LinkedIn](docs/linkedin.md)         | Person, Company, Post, Job, Member profile, Company with posts and stats, Open job count, Company jobs, Company people, Job search and 13 more                                                                                                                            | 4             | 26        |
+| [Xiaohongshu](docs/xiaohongshu.md)   | Creator, Note, Explore feed, Comment replies, Search suggestions, Note comments, Stored note, Stored creator and Stored creator's notes                                                                                                                                   | 2             | 11        |
 | [TikTok Shop](docs/tiktok-shop.md)   | TikTok Shop product search, TikTok Shop shop search, TikTok Shop category tree, TikTok Shop product, TikTok Shop product videos, TikTok Shop product creators, TikTok Shop shop, TikTok Shop shop products, TikTok Shop shop creators, TikTok Shop shop videos and 2 more | 0             | 12        |
 | [Facebook](docs/facebook.md)         | Page, Page photos, Page reels, Page events, Group posts, Post, Post comments, Comment replies, Video transcript, Event and 5 more                                                                                                                                         | 0             | 15        |
 | [Douyin](docs/douyin.md)             | Profile, Posts, Video, Comments, Similar videos, Douyin stored profile, Douyin stored posts and Douyin stored comments                                                                                                                                                    | 0             | 8         |
@@ -37,15 +37,16 @@ The API has 192 endpoints. The SDK has a typed method for 17 of them, and `clien
 
 ### Tools
 
-| Tool                                                     | What it does                                                                                   | Typed methods | Endpoints |
-| -------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ------------- | --------- |
-| [Web Search, Google and Bing](docs/web-search.md)        | Live Google and Bing organic results, in the DataForSEO response shape.                        | 0             | 3         |
-| [Contacts, Find emails](docs/contacts.md)                | Emails, handles, websites and phones of a creator or brand, each with the page we found it on. | 0             | 2         |
-| [Datasets](docs/datasets.md)                             | Buy a list of creators or posts as CSV, JSON or NDJSON.                                        | 0             | 6         |
-| [Batch, Batch crawl API](docs/batch.md)                  | Run one call over a list of inputs as one job.                                                 | 0             | 10        |
-| [Track](docs/track.md)                                   | Run a batch on a schedule and keep every run, so a follower count becomes a series.            | 0             | 7         |
-| [Crawl, Scrape a URL](docs/crawl.md)                     | Scrape any URL with `POST /v2/raw/crawl/web-scraping-api`.                                     | 0             | 1         |
-| [Crawl jobs, Job status and results](docs/crawl-jobs.md) | Check a job and download its results.                                                          | 3             | 3         |
+| Tool                                                     | What it does                                                                                           | Typed methods | Endpoints |
+| -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ | ------------- | --------- |
+| [Web Search, Google and Bing](docs/web-search.md)        | Live Google and Bing organic results, in the DataForSEO response shape.                                | 0             | 4         |
+| [Creator Search, Find creators](docs/creator-search.md)  | Find creators in our index of profiles by words, niche, country, followers, engagement and brand work. | 0             | 2         |
+| [Contacts, Find emails](docs/contacts.md)                | Emails, handles, websites and phones of a creator or brand, each with the page we found it on.         | 0             | 2         |
+| [Datasets](docs/datasets.md)                             | Buy a list of creators or posts as CSV, JSON or NDJSON.                                                | 0             | 6         |
+| [Batch, Batch crawl API](docs/batch.md)                  | Run one call over a list of inputs as one job.                                                         | 0             | 10        |
+| [Track](docs/track.md)                                   | Run a batch on a schedule and keep every run, so a follower count becomes a series.                    | 0             | 7         |
+| [Crawl, Scrape a URL](docs/crawl.md)                     | Scrape any URL with `POST /v2/raw/crawl/web-scraping-api`.                                             | 0             | 1         |
+| [Crawl jobs, Job status and results](docs/crawl-jobs.md) | Check a job and download its results.                                                                  | 3             | 3         |
 
 ## Typed methods
 
@@ -60,11 +61,11 @@ The API has 192 endpoints. The SDK has a typed method for 17 of them, and `clien
 | `client.meta_ads.advertiser()` | `GET /v2/meta_ads/advertiser`   | See every ad a brand runs on Meta                 | advertiser, ads                                                                     |
 | `client.meta_ads.ad()`         | `GET /v2/meta_ads/ad`           | Study one ad's copy, creative and countries       | ad                                                                                  |
 | `client.linkedin.person()`     | `GET /v2/linkedin/person`       | Research a decision maker before you pitch        | profile                                                                             |
-| `client.linkedin.company()`    | `GET /v2/linkedin/company`      | Research a company's posts, hiring and ads        | account, posts, jobs, job_count, ads                                                |
+| `client.linkedin.company()`    | `GET /v2/linkedin/company`      | Research a company's posts, hiring and ads        | account, posts, jobs, job_count, ads, people                                        |
 | `client.linkedin.post()`       | `GET /v2/linkedin/post`         | See who reacted to one post                       | post, author                                                                        |
 | `client.linkedin.job()`        | `GET /v2/linkedin/job`          | Read one opening to spot buying signals           | job                                                                                 |
 | `client.xiaohongshu.creator()` | `GET /v2/xiaohongshu/creator`   | Vet a Xiaohongshu creator's reach and notes       | account                                                                             |
-| `client.xiaohongshu.note()`    | `GET /v2/xiaohongshu/note`      | Check how one note performed and who engaged      | note                                                                                |
+| `client.xiaohongshu.note()`    | `GET /v2/xiaohongshu/note`      | Check how one note performed and who engaged      | note, comments                                                                      |
 | `client.jobs.get()`            | `GET /v1/jobs/{job_id}`         | Read a crawl job                                  |                                                                                     |
 | `client.jobs.results()`        | `GET /v1/jobs/{job_id}/results` | Read a crawl job's results                        |                                                                                     |
 | `client.jobs.cancel()`         | `POST /v1/jobs/{job_id}/cancel` | Stop a crawl job                                  |                                                                                     |
@@ -143,8 +144,8 @@ Every answer is an object. Each part you asked for is an attribute, each nested 
 ```python
 >>> answer
 InstagramCreatorResponse(
-    account=Profile(id='144912935', username='romeestrijd', full_name='Romee Strijd', followers_count=7748655, following_count=2411, is_verified=True, is_private=False, …),
-    posts=Page(20 Posts, has_more=True, next_cursor='eyJtYXhfaWQiOiJBUUhUUHllVTBoWW02VUp6d1ZoVzhFV1B…'),
+    account=InstagramProfile(id='144912935', username='romeestrijd', full_name='Romee Strijd', followers_count=7748655, following_count=2411, is_verified=True, is_private=False, …),
+    posts=Page(20 InstagramPostItems, has_more=True, next_cursor='eyJtYXhfaWQiOiJBUUhUUHllVTBoWW02VUp6d1ZoVzhFV1B…'),
     cost='$0.003834',
     request_id='req_d71ef1fafc08e9ad17afac74fa70aa8e',
 )
@@ -267,7 +268,7 @@ python3 scripts/generate.py --from-snapshot  # regenerate from the committed ope
 
 `VIREV_OPENAPI_URL` defaults to `https://api.virev.ai/openapi.json`.
 
-The tables between the `sdk-docs` markers in this README and every page under `docs/` are written from the same `openapi.json` in Virev's main repository, so edit them there. The notebooks under `examples/` ran against api.virev.ai with their outputs kept.
+The tables between the `sdk-docs` markers in this README and every page under `docs/` are written from the same `openapi.json` in Virev's main repository, which keeps it once for both SDKs in `packages/virev-sdk-shared` with `tests/fixtures/answers.json`, so edit them there. The notebooks under `examples/` ran against api.virev.ai with their outputs kept.
 
 ## Run the tests
 

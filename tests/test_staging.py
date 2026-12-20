@@ -3,9 +3,9 @@ from __future__ import annotations
 import json
 import os
 from itertools import islice
-from pathlib import Path
 
 import pytest
+from generate import SNAPSHOT
 
 from virev import BadRequestError, Model, Page, Virev
 
@@ -14,7 +14,7 @@ pytestmark = pytest.mark.skipif(
     reason="set VIREV_API_KEY and VIREV_BASE_URL to call the API",
 )
 
-DOC = json.loads((Path(__file__).resolve().parent.parent / "openapi.json").read_text())
+DOC = json.loads(SNAPSHOT.read_text())
 
 
 def example(path: str) -> dict:

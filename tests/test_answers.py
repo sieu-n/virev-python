@@ -3,16 +3,16 @@ from __future__ import annotations
 import json
 import pickle
 import sys
-from pathlib import Path
 from typing import Any, Dict, List
 
 import httpx
 import pytest
+from generate import ANSWERS
 
 import virev
 from virev import Model, Page, Virev, types
 
-FIXTURES = json.loads((Path(__file__).resolve().parent / "fixtures" / "answers.json").read_text())
+FIXTURES = json.loads(ANSWERS.read_text())
 
 
 def replay(*answers: Dict[str, Any], status: int = 200):
@@ -63,21 +63,21 @@ def test_the_owners_answer_names_the_post_count_apart_from_the_posts():
     fixture = FIXTURES["prod:/v2/instagram/creator"]
     api, _ = replay(fixture["answer"])
     answer = api.instagram.creator("romeestrijd", account=True, posts=20)
-    assert answer.account.followers_count == 7748655
-    assert answer.account.posts_count is None
+    assert answer.account.followers_count == 7747354
+    assert answer.account.posts_count == 2819
     assert answer.posts[0].caption == fixture["answer"]["data"]["posts"]["items"][0]["caption"]
     assert answer.posts.has_more is True
     with pytest.raises(AttributeError, match="posts_count; the list itself is the answer's posts part"):
         _ = answer.account.posts
     shown = repr(answer)
-    assert "followers_count=7748655" in shown and "posts=Page(2 Posts" in shown and "None" not in shown
+    assert "followers_count=7747354" in shown and "posts=Page(2 InstagramPostItems" in shown and "None" not in shown
 
 
 def test_the_0_2_dict_reads_still_work():
     fixture = FIXTURES["prod:/v2/instagram/creator"]
     api, _ = replay(fixture["answer"])
     answer = api.instagram.creator("romeestrijd", include="account,posts:20")
-    assert answer["data"]["account"]["followers"] == 7748655
+    assert answer["data"]["account"]["followers"] == 7747354
     assert answer["meta"]["cost"] == fixture["answer"]["meta"]["cost"]
     assert answer.get("errors", []) == []
     assert dict(answer) == fixture["answer"]
@@ -228,4 +228,4 @@ def test_a_model_pickles_and_compares_by_its_json():
     api, _ = replay(fixture["answer"])
     account = api.instagram.creator("romeestrijd").account
     again = pickle.loads(pickle.dumps(account))
-    assert again == account and again.followers_count == 7748655
+    assert again == account and again.followers_count == 7747354

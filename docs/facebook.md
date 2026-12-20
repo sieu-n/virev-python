@@ -27,7 +27,7 @@ client = Virev()  # reads VIREV_API_KEY
 | `GET /v2/raw/facebook/post_comments`        | Post comments        | Read what people say under a post            | $0.761568 per 1,000 results |
 | `GET /v2/raw/facebook/post_comment_replies` | Comment replies      | Follow the conversation under one comment    | $3.02262 per 1,000 results  |
 | `GET /v2/raw/facebook/post_transcript`      | Video transcript     | Read what is said in a video                 | $1.20 per 1,000 calls       |
-| `GET /v2/raw/facebook/event_details`        | Event                | Check an event's date, place and turnout     | $1.00 per 1,000 calls       |
+| `GET /v2/raw/facebook/event_details`        | Event                | Check an event's date, place and host        | $1.00 per 1,000 calls       |
 | `GET /v2/raw/facebook/events_search`        | Event search         | Find events on a topic or city               | $0.477221 per 1,000 results |
 | `GET /v2/stored/facebook/profile`           | Stored page          | Look up a saved Page instantly               | $0.50 per 1,000 calls       |
 | `GET /v2/stored/facebook/profile/posts`     | Stored page posts    | Browse a Page's saved posts                  | $0.50 per 1,000 calls       |

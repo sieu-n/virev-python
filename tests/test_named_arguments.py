@@ -3,15 +3,15 @@ from __future__ import annotations
 import inspect
 import json
 from datetime import date, datetime, timedelta, timezone
-from pathlib import Path
 from typing import Any, Dict, List, Tuple
 
 import httpx
 import pytest
+from generate import SNAPSHOT
 
 from virev import Virev
 
-DOC = json.loads((Path(__file__).resolve().parent.parent / "openapi.json").read_text())
+DOC = json.loads(SNAPSHOT.read_text())
 SUBJECTS = {p: item["get"] for p, item in DOC["paths"].items() if "x-parts" in item.get("get", {})}
 EMPTY = {"data": {}, "meta": {"cost": "$0", "request_id": "r", "cached": False, "parts": []}}
 

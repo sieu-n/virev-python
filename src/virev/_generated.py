@@ -13,10 +13,6 @@ if TYPE_CHECKING:
 
 
 __all__ = [
-    "About",
-    "Account",
-    "Audio",
-    "Comment",
     "ContactFindResult",
     "ContactFindResultCandidatesItem",
     "ContactFindResultCompany",
@@ -39,13 +35,34 @@ __all__ = [
     "ContactFindResultSubjectPrimary",
     "ContactFindResultWebsitesItem",
     "EnrichmentResponseData",
-    "Highlight",
+    "EnrichmentResponseDataColumns",
+    "InstagramAbout",
+    "InstagramAccount",
+    "InstagramAccountItem",
+    "InstagramAudio",
+    "InstagramBioLink",
+    "InstagramComment",
+    "InstagramCommentItem",
     "InstagramCreatorMixedResponse",
     "InstagramCreatorRawResponse",
     "InstagramCreatorResponse",
+    "InstagramFacebookPage",
+    "InstagramHighlight",
+    "InstagramMedia",
+    "InstagramPlaceTag",
+    "InstagramPost",
+    "InstagramPostItem",
     "InstagramPostMixedResponse",
+    "InstagramPostOwner",
     "InstagramPostRawResponse",
     "InstagramPostResponse",
+    "InstagramProfile",
+    "InstagramSharedPost",
+    "InstagramStory",
+    "InstagramStoryMention",
+    "InstagramStoryMusic",
+    "InstagramTag",
+    "InstagramVideoRendition",
     "JobCancelResponse",
     "JobCancelResponseData",
     "JobResponse",
@@ -57,10 +74,10 @@ __all__ = [
     "JobResultsResponse",
     "JobResultsResponseData",
     "JobResultsResponseDataResultsItem",
-    "Link",
     "LinkedInAdCountryShare",
     "LinkedInAdImpressions",
     "LinkedInAdLibraryAd",
+    "LinkedInAdLibraryAdItem",
     "LinkedInAdSegments",
     "LinkedInAdTargeting",
     "LinkedInAdTargetingUse",
@@ -71,11 +88,14 @@ __all__ = [
     "LinkedInCompany",
     "LinkedInCompanyFeed",
     "LinkedInCompanyPagePost",
+    "LinkedInCompanyPerson",
+    "LinkedInCompanyPersonItem",
     "LinkedInCompanyResponse",
     "LinkedInJobCompany",
     "LinkedInJobPosting",
     "LinkedInJobResponse",
     "LinkedInListedJobPosting",
+    "LinkedInListedJobPostingItem",
     "LinkedInMember",
     "LinkedInMemberCompany",
     "LinkedInOpenJobs",
@@ -88,42 +108,82 @@ __all__ = [
     "LinkedInPostVideo",
     "LinkedInPostingStats",
     "LinkedInTopPost",
-    "Location",
-    "Media",
-    "MetaAdsAdMixedResponse",
-    "MetaAdsAdRawResponse",
+    "MetaAd",
+    "MetaAdCreative",
+    "MetaAdDisclaimer",
+    "MetaAdItem",
+    "MetaAdPage",
     "MetaAdsAdResponse",
     "MetaAdsAdvertiserMixedResponse",
     "MetaAdsAdvertiserRawResponse",
     "MetaAdsAdvertiserResponse",
-    "Playlist",
-    "Post",
-    "Profile",
-    "Story",
+    "MetaAdvertiser",
+    "MetaAdvertiserInstagram",
+    "TikTokComment",
+    "TikTokCommentItem",
+    "TikTokCommenter",
+    "TikTokCreator",
     "TikTokCreatorMixedResponse",
     "TikTokCreatorRawResponse",
     "TikTokCreatorResponse",
+    "TikTokListedAccount",
+    "TikTokListedAccountItem",
+    "TikTokMention",
+    "TikTokPhoto",
+    "TikTokPlace",
+    "TikTokPlaylist",
     "TikTokPostMixedResponse",
     "TikTokPostRawResponse",
     "TikTokPostResponse",
-    "Transcript",
+    "TikTokSound",
+    "TikTokTranscript",
+    "TikTokVideo",
+    "TikTokVideoAuthor",
+    "TikTokVideoItem",
     "V2Job",
+    "V2JobItem",
     "V2Meta",
     "V2MetaPartsItem",
+    "V2MetaPartsItemLiveError",
     "V2PartError",
+    "XiaohongshuComment",
+    "XiaohongshuCommentImage",
+    "XiaohongshuCommentItem",
+    "XiaohongshuCover",
+    "XiaohongshuCreator",
     "XiaohongshuCreatorResponse",
+    "XiaohongshuImage",
+    "XiaohongshuMention",
+    "XiaohongshuNote",
+    "XiaohongshuNoteAuthor",
     "XiaohongshuNoteResponse",
+    "XiaohongshuNoteTranslation",
+    "XiaohongshuProfileNote",
+    "XiaohongshuReply",
+    "XiaohongshuTopic",
+    "XiaohongshuVideo",
+    "YouTubeCaptionTrack",
+    "YouTubeChannel",
+    "YouTubeChannelLink",
+    "YouTubeChannelRef",
+    "YouTubeComment",
+    "YouTubeCommentAuthor",
+    "YouTubeCommentItem",
     "YouTubeCreatorMixedResponse",
     "YouTubeCreatorRawResponse",
     "YouTubeCreatorResponse",
-    "YouTubePlaylist",
+    "YouTubeListedPlaylist",
+    "YouTubeListedPlaylistItem",
+    "YouTubeLiveDetails",
     "YouTubePostMixedResponse",
     "YouTubePostRawResponse",
     "YouTubePostResponse",
-    "YouTubeSponsors",
-    "YouTubeSponsorsSponsorsItem",
-    "YouTubeTranscript",
-    "YouTubeTranscriptSegmentsItem",
+    "YouTubeSponsorMention",
+    "YouTubeTranscriptSegment",
+    "YouTubeVideo",
+    "YouTubeVideoItem",
+    "YouTubeVideoSponsors",
+    "YouTubeVideoTranscript",
 ]
 
 
@@ -142,7 +202,7 @@ class JobResponseData(Model):
     asked: Optional[int]
     """The items the job asked for, as `asked` on a v2 list part, so an `item_count` below it means the list came back short. Null until the job first reads, and when it named no count, such as a read back to a date."""
     error: Optional[str]
-    """Null unless failed. A failed target carries its own code; incomplete_result appears only when it has none and pages of the result are missing. profile_not_found, post_not_found, upstream_not_found or not_found: the target does not exist or is not visible; a web page that answered 404 or 410 reads not_found, as a sync call answers it. account_unavailable: the account exists, but the platform does not show it to the public (private, restricted, or hidden by Instagram), the same code a sync call answers; results answer 403. Retrying will not change the result until the account changes. not_cached: cached=cache_only found no saved read. incomplete_result: pages of the result are missing; results answer 502. target_tls_failed, target_refused, target_unreachable or target_unavailable: the target site of a web job failed the read, the same code a sync call answers; results answer 424. scrape_blocked: the platform blocked the read, the same code a sync call answers; retry later with a new job. capacity_exhausted: no logged-in reader was free, and source_paused: the source is paused, the same codes a sync call answers; results answer 503; retry later with a new job. temporarily_unavailable: the target could not be read for now (a spent wait or a failed proxy transport); results answer 503; retry later with a new job. result_item_too_large: one result unit exceeds the delivery budget. result_snapshot_missing or result_snapshot_corrupt: the crawler could not serve the retained result of a paid job, and its charge is refunded; if the crawler serves it again, a later results read returns it and charges the job again. crawler_submit_400, crawler_submit_404 or crawler_submit_422: the crawl service refused the job request. crawler_job_failed: any other failure; the same job is not expected to succeed if resubmitted. cancelled: the job was cancelled with POST /v1/jobs/{job_id}/cancel. A job cancelled or failed while it ran bills the distinct items results_url answered while it ran, and nothing more. To keep its items, read results_url with partial reads before you cancel; once it stops, results_url answers its error. result_snapshot_missing and result_snapshot_corrupt follow a charge, and that charge is refunded."""
+    """Null unless failed. A failed target carries its own code; incomplete_result appears only when it has none and pages of the result are missing. profile_not_found, post_not_found, upstream_not_found or not_found: the target does not exist or is not visible; a web page that answered 404 or 410 reads not_found, as a sync call answers it. account_unavailable: the account exists, but the platform does not show it to the public (private, restricted, or hidden by Instagram), the same code a sync call answers; results answer 403. Retrying will not change the result until the account changes. not_cached: cached=cache_only found no saved read. incomplete_result: pages of the result are missing; results answer 502. target_tls_failed, target_refused, target_unreachable or target_unavailable: the target site of a web job failed the read, the same code a sync call answers; results answer 424. post_gated: Instagram shows the post only to signed-in readers, and none of our readers could open it, the same code a sync call answers; results answer 424. scrape_blocked: the platform blocked the read, the same code a sync call answers; retry later with a new job. capacity_exhausted: no logged-in reader was free, and source_paused: the source is paused, the same codes a sync call answers; results answer 503; retry later with a new job. temporarily_unavailable: the target could not be read for now (a spent wait or a failed proxy transport); results answer 503; retry later with a new job. result_item_too_large: one result unit exceeds the delivery budget. result_snapshot_missing or result_snapshot_corrupt: the crawler could not serve the retained result of a paid job, and its charge is refunded; if the crawler serves it again, a later results read returns it and charges the job again. crawler_submit_400, crawler_submit_404 or crawler_submit_422: the crawl service refused the job request. crawler_job_failed: any other failure; the same job is not expected to succeed if resubmitted. cancelled: the job was cancelled with POST /v1/jobs/{job_id}/cancel. A job cancelled or failed while it ran bills the distinct items results_url answered while it ran, and nothing more. To keep its items, read results_url with partial reads before you cancel; once it stops, results_url answers its error. result_snapshot_missing and result_snapshot_corrupt follow a charge, and that charge is refunded."""
     retry_at: Optional[str]
     """Null unless the job failed temporarily_unavailable because a crawl route was closed for every caller. Then it is when the route opens again, and the response carries the same time as a Retry-After header in seconds. Submit a new job after it."""
     total: int
@@ -159,6 +219,8 @@ class JobResponseData(Model):
     """When the job started. Null until it starts."""
     finished_at: Optional[str]
     """When the job finished or failed. Null while it is queued or running."""
+    next_poll_ms: Optional[int]
+    """Only on an answer of a job that is not done yet: the milliseconds to wait before the next read, the same wait as the Retry-After header. Read again after it rather than at a fixed pace."""
 
 
 class JobResponseDataProgress(Model):
@@ -223,7 +285,7 @@ class JobResultsAcceptedData(Model):
     asked: Optional[int]
     """The items the job asked for, as `asked` on a v2 list part, so an `item_count` below it means the list came back short. Null until the job first reads, and when it named no count, such as a read back to a date."""
     error: Optional[str]
-    """Null unless failed. A failed target carries its own code; incomplete_result appears only when it has none and pages of the result are missing. profile_not_found, post_not_found, upstream_not_found or not_found: the target does not exist or is not visible; a web page that answered 404 or 410 reads not_found, as a sync call answers it. account_unavailable: the account exists, but the platform does not show it to the public (private, restricted, or hidden by Instagram), the same code a sync call answers; results answer 403. Retrying will not change the result until the account changes. not_cached: cached=cache_only found no saved read. incomplete_result: pages of the result are missing; results answer 502. target_tls_failed, target_refused, target_unreachable or target_unavailable: the target site of a web job failed the read, the same code a sync call answers; results answer 424. scrape_blocked: the platform blocked the read, the same code a sync call answers; retry later with a new job. capacity_exhausted: no logged-in reader was free, and source_paused: the source is paused, the same codes a sync call answers; results answer 503; retry later with a new job. temporarily_unavailable: the target could not be read for now (a spent wait or a failed proxy transport); results answer 503; retry later with a new job. result_item_too_large: one result unit exceeds the delivery budget. result_snapshot_missing or result_snapshot_corrupt: the crawler could not serve the retained result of a paid job, and its charge is refunded; if the crawler serves it again, a later results read returns it and charges the job again. crawler_submit_400, crawler_submit_404 or crawler_submit_422: the crawl service refused the job request. crawler_job_failed: any other failure; the same job is not expected to succeed if resubmitted. cancelled: the job was cancelled with POST /v1/jobs/{job_id}/cancel. A job cancelled or failed while it ran bills the distinct items results_url answered while it ran, and nothing more. To keep its items, read results_url with partial reads before you cancel; once it stops, results_url answers its error. result_snapshot_missing and result_snapshot_corrupt follow a charge, and that charge is refunded."""
+    """Null unless failed. A failed target carries its own code; incomplete_result appears only when it has none and pages of the result are missing. profile_not_found, post_not_found, upstream_not_found or not_found: the target does not exist or is not visible; a web page that answered 404 or 410 reads not_found, as a sync call answers it. account_unavailable: the account exists, but the platform does not show it to the public (private, restricted, or hidden by Instagram), the same code a sync call answers; results answer 403. Retrying will not change the result until the account changes. not_cached: cached=cache_only found no saved read. incomplete_result: pages of the result are missing; results answer 502. target_tls_failed, target_refused, target_unreachable or target_unavailable: the target site of a web job failed the read, the same code a sync call answers; results answer 424. post_gated: Instagram shows the post only to signed-in readers, and none of our readers could open it, the same code a sync call answers; results answer 424. scrape_blocked: the platform blocked the read, the same code a sync call answers; retry later with a new job. capacity_exhausted: no logged-in reader was free, and source_paused: the source is paused, the same codes a sync call answers; results answer 503; retry later with a new job. temporarily_unavailable: the target could not be read for now (a spent wait or a failed proxy transport); results answer 503; retry later with a new job. result_item_too_large: one result unit exceeds the delivery budget. result_snapshot_missing or result_snapshot_corrupt: the crawler could not serve the retained result of a paid job, and its charge is refunded; if the crawler serves it again, a later results read returns it and charges the job again. crawler_submit_400, crawler_submit_404 or crawler_submit_422: the crawl service refused the job request. crawler_job_failed: any other failure; the same job is not expected to succeed if resubmitted. cancelled: the job was cancelled with POST /v1/jobs/{job_id}/cancel. A job cancelled or failed while it ran bills the distinct items results_url answered while it ran, and nothing more. To keep its items, read results_url with partial reads before you cancel; once it stops, results_url answers its error. result_snapshot_missing and result_snapshot_corrupt follow a charge, and that charge is refunded."""
     retry_at: Optional[str]
     """Null unless the job failed temporarily_unavailable because a crawl route was closed for every caller. Then it is when the route opens again, and the response carries the same time as a Retry-After header in seconds. Submit a new job after it."""
     total: int
@@ -240,6 +302,8 @@ class JobResultsAcceptedData(Model):
     """When the job started. Null until it starts."""
     finished_at: Optional[str]
     """When the job finished or failed. Null while it is queued or running."""
+    next_poll_ms: Optional[int]
+    """Only on an answer of a job that is not done yet: the milliseconds to wait before the next read, the same wait as the Retry-After header. Read again after it rather than at a fixed pace."""
     results: Optional[List[Dict[str, Any]]]
     next_cursor: Optional[str]
     complete: Optional[bool]
@@ -283,6 +347,22 @@ class V2MetaPartsItem(Model):
     status: int
     cost: str
     request_id: Optional[str]
+    source: Optional[str]
+    """`live` when the network was read for this call, `db` when the part answers saved data."""
+    fetched_at: Optional[str]
+    """When the network was read for this part (ISO-8601 UTC). On saved data, the oldest read of its rows."""
+    expired_links: Optional[int]
+    """Set only on a part served as saved with `cached=cache_only`: its signed media links whose own expiry had passed."""
+    version: Optional[str]
+    """On the ai part: the version of the AI read, such as `v4-visual-gpt5.6-terra`."""
+    model: Optional[str]
+    """On the ai part: the model that made the AI read, when it was recorded."""
+    enriched_at: Optional[str]
+    """On the ai part: when the AI read was made."""
+    stored_at: Optional[str]
+    """On an account part: when we last stored this account before the call."""
+    live_error: Optional[V2MetaPartsItemLiveError]
+    """On an account part that answered a stored record because its live read could not finish, such as `{ "status": 504, "code": "deadline_exceeded" }`. The part is billed as a saved read."""
     raw: Optional[bool]
     """Present and true on a part read with `:raw`, whose `data` is the platform’s own answer."""
     items_: Optional[int]
@@ -294,6 +374,13 @@ class V2MetaPartsItem(Model):
     job: Optional[V2Job]
 
 
+class V2MetaPartsItemLiveError(Model):
+    """On an account part that answered a stored record because its live read could not finish, such as `{ "status": 504, "code": "deadline_exceeded" }`. The part is billed as a saved read."""
+
+    status: Optional[int]
+    code: Optional[str]
+
+
 class V2Job(Model):
     """The crawl job that reads the rest of a list part. Poll `status_url`, then read `results_url`."""
 
@@ -301,7 +388,6 @@ class V2Job(Model):
     status: str
     status_url: str
     results_url: str
-    part: Optional[str]
 
 
 class V2PartError(Model):
@@ -314,77 +400,105 @@ class V2PartError(Model):
     """Seconds to wait before you ask for this part again, when its read named a wait."""
 
 
-class Profile(Model):
+class V2JobItem(V2Job):
+    """One V2Job of a list, with the list's own fields."""
+
+    part: str
+
+
+class InstagramProfile(Model):
+    """One account's own profile page."""
+
     id: Optional[str]
-    username: Optional[str]
+    username: str
     full_name: Optional[str]
     biography: Optional[str]
+    bio_mentions: List[str]
+    bio_hashtags: List[str]
     followers_count: Optional[int]
-    """The number of followers. Null when the platform hides this count, such as a Facebook person page read logged out. Null never means zero. JSON key `followers`; the `followers` list is the answer's own `followers` part."""
+    """JSON key `followers`; the `followers` list is the answer's own `followers` part."""
     following_count: Optional[int]
-    """The number of accounts it follows. Null when the platform hides this count, such as a Facebook person page read logged out. Null never means zero. JSON key `following`; the `following` list is the answer's own `following` part."""
+    """JSON key `following`; the `following` list is the answer's own `following` part."""
     posts_count: Optional[int]
-    """The number of posts, not the posts themselves. Null when the read leaves it out, as Instagram's `account` part does unless `include` asks for `account:post_count`, or when the platform hides this count, such as a Facebook person page read logged out. Null never means zero. JSON key `posts`; the `posts` list is the answer's own `posts` part."""
+    """JSON key `posts`; the `posts` list is the answer's own `posts` part."""
+    posts_read_at: Optional[str]
+    approximate_counts: List[Literal["followers", "following", "posts"]]
     is_verified: Optional[bool]
     is_private: Optional[bool]
-    avatar_url: Optional[str]
-    external_url: Optional[str]
-    links: List[Link]
+    account_type: Optional[Literal["personal", "business", "creator"]]
     category: Optional[str]
-    business_category: Optional[str]
-    is_business: Optional[bool]
-    is_professional: Optional[bool]
-    business_email: Optional[str]
-    business_phone: Optional[str]
-    business_address: Optional[str]
+    avatar_url: Optional[str]
+    links: List[InstagramBioLink]
     pronouns: List[str]
-    highlight_reel_count: Optional[int]
-    has_clips: Optional[bool]
-    is_recently_joined: Optional[bool]
+    has_reels: Optional[bool]
+    threads_username: Optional[str]
+    facebook_page: Optional[InstagramFacebookPage]
+    embeds_disabled: Optional[bool]
+    restriction: Optional[str]
     fbid: Optional[str]
-    extra: Optional[Dict[str, Any]]
 
 
-class Link(Model):
-    url: Optional[str]
+class InstagramBioLink(Model):
+    """One link in a profile's bio."""
+
+    url: str
     title: Optional[str]
 
 
-class Post(Model):
-    id: Optional[str]
-    shortcode: Optional[str]
-    taken_at: Optional[str]
+class InstagramFacebookPage(Model):
+    """The Facebook Page a profile links."""
+
+    id: str
+    name: Optional[str]
+
+
+class InstagramPost(Model):
+    """A feed post, carousel or reel."""
+
+    id: str
+    shortcode: str
+    url: str
+    posted_at: Optional[str]
     kind: Optional[Literal["image", "video", "carousel"]]
     product_type: Optional[str]
     caption: Optional[str]
+    caption_edited: Optional[bool]
     hashtags: List[str]
     mentions: List[str]
-    accessibility_caption: Optional[str]
+    alt_text: Optional[str]
     likes: Optional[int]
+    likes_hidden: Optional[bool]
     comments_count: Optional[int]
     """JSON key `comments`; the `comments` list is the answer's own `comments` part."""
     views: Optional[int]
-    counts_hidden: Optional[bool]
+    shares: Optional[int]
+    reposts: Optional[int]
+    facebook_likes: Optional[int]
+    facebook_comments: Optional[int]
     comments_disabled: Optional[bool]
     is_pinned: Optional[bool]
     is_paid_partnership: Optional[bool]
-    owner: Optional[Account]
-    coauthors: List[Account]
-    sponsors: List[Account]
-    tagged: List[Account]
-    location: Optional[Location]
-    audio: Optional[Audio]
+    paid_partners: Optional[List[InstagramAccount]]
+    ai_label: Optional[str]
+    liked_by: Optional[List[str]]
+    topics: Optional[List[str]]
+    owner: Optional[InstagramPostOwner]
+    coauthors: List[InstagramAccount]
+    tagged: List[InstagramTag]
+    location: Optional[InstagramPlaceTag]
+    audio: Optional[InstagramAudio]
     thumbnail_url: Optional[str]
     video_duration: Optional[float]
-    media: List[Media]
-    media_urls: List[str]
-    extra: Optional[Dict[str, Any]]
-    """Facts only Instagram carries; {} when there are none. On a video post whose page offers a rendition larger than the 720 px H.264 file in `media`, `largest_video` is {video_url, audio_url, width, height}: a VP9 video-only stream and a separate audio stream (`audio_url` null for a silent video), each a signed CDN link that expires."""
-    key: Optional[str]
-    """The string that names this item, such as `id:7716425628882357517`. Two items with one `key`, in this answer or another, are one item."""
+    media: List[InstagramMedia]
+    largest_video: Optional[InstagramVideoRendition]
+    preview_comments: Optional[List[InstagramComment]]
 
 
-class Account(Model):
+class InstagramAccount(Model):
+    """An account as a list or another object names it: a follower, a liker, a suggested
+    account, a post's owner, coauthor or tagged account, a commenter.
+    """
+
     id: Optional[str]
     username: Optional[str]
     full_name: Optional[str]
@@ -392,44 +506,106 @@ class Account(Model):
     is_private: Optional[bool]
     avatar_url: Optional[str]
     latest_story_at: Optional[str]
-    extra: Optional[Dict[str, Any]]
-    key: Optional[str]
-    """The string that names this item, such as `id:7716425628882357517`. Two items with one `key`, in this answer or another, are one item."""
 
 
-class Location(Model):
+class InstagramPostOwner(Model):
+    """The account that posted a post, with its follower count where the read or our store
+    names it.
+    """
+
+    id: Optional[str]
+    username: Optional[str]
+    full_name: Optional[str]
+    is_verified: Optional[bool]
+    is_private: Optional[bool]
+    avatar_url: Optional[str]
+    latest_story_at: Optional[str]
+    followers_count: Optional[int]
+    """JSON key `followers`; the `followers` list is the answer's own `followers` part."""
+
+
+class InstagramTag(Model):
+    """An account tagged on a post, where the tag sits on the picture (0 to 1 from the left and
+    top).
+    """
+
+    account: InstagramAccount
+    x: Optional[float]
+    y: Optional[float]
+
+
+class InstagramPlaceTag(Model):
+    """The place a post or story is tagged at."""
+
     id: Optional[str]
     name: Optional[str]
-    slug: Optional[str]
     lat: Optional[float]
     lng: Optional[float]
-    address: Optional[str]
-    city: Optional[str]
-    phone: Optional[str]
-    website: Optional[str]
-    posts_count: Optional[int]
-    """JSON key `posts`; the `posts` list is the answer's own `posts` part."""
 
 
-class Audio(Model):
+class InstagramAudio(Model):
+    """The sound of a reel."""
+
     id: Optional[str]
     title: Optional[str]
     artist: Optional[str]
     is_original: Optional[bool]
 
 
-class Media(Model):
-    """One media slot of a post or story: the post itself, or one carousel child."""
+class InstagramMedia(Model):
+    """One picture or video of a post, a carousel's slide in its order. A video's url is its
+    progressive H.264 mp4, the one file with sound, which is smaller than the upload on most reels
+    (720x1280 for a 1080x1920 or 1440x2560 reel). width and height are the size of the file the
+    url serves, not the upload's. The post's largest_video names a larger stream when there is
+    one.
+    """
 
-    kind: Optional[Literal["image", "video"]]
-    url: Optional[str]
+    kind: Literal["image", "video"]
+    url: str
     width: Optional[int]
     height: Optional[int]
     duration: Optional[float]
 
 
+class InstagramVideoRendition(Model):
+    """A video's largest rendition: a video-only stream and its separate sound stream."""
+
+    video_url: str
+    audio_url: Optional[str]
+    width: Optional[int]
+    height: Optional[int]
+
+
+class InstagramComment(Model):
+    """One top-level comment on a post. Instagram's logged-out comments read lists no replies and
+    sends no reply count (child_comment_count is null on every comment), so a comment carries
+    neither, and the post's comments count includes the replies.
+    """
+
+    id: str
+    text: Optional[str]
+    posted_at: Optional[str]
+    likes: Optional[int]
+    author: Optional[InstagramAccount]
+    gif_url: Optional[str]
+
+
+class InstagramPostItem(InstagramPost):
+    """One InstagramPost of a list, with the list's own fields."""
+
+    key: str
+    """The string that names this item, such as `id:7716425628882357517`. Two items with one `key`, in this answer or another, are one item."""
+
+
+class InstagramAccountItem(InstagramAccount):
+    """One InstagramAccount of a list, with the list's own fields."""
+
+    key: str
+    """The string that names this item, such as `id:7716425628882357517`. Two items with one `key`, in this answer or another, are one item."""
+
+
 class ContactFindResult(Model):
-    """One subject's contacts. `outcome` is `found` (with `best_email`), `none_found`, or `unknown_subject` (with `reason` and `run` only). A `company` result names the domain and matched people. Every address, including those in nested fields, needs positive verification for that exact address. Each entry in `emails` or `candidates` has `grade` set to `valid` and `smtp` set to `deliverable`. A `company_unsure` result includes only `company`, `others` and `run` beside the outcome."""
+    """One subject's contacts. `outcome` is `found` (with `best_email`), `none_found`, or `unknown_subject` (with `reason` and `run` only). A `company` result names the domain and matched people. Every address, including those in nested fields, needs positive verification for that exact address. Each entry in `emails` has `grade` set to `valid` and `smtp` set to `deliverable`, and so does each candidate except on a domain whose mail server accepts any address (`mail.catch_all` true), where a candidate has `grade` `catch_all`. A `company_unsure` result includes only `company`, `others` and `run` beside the outcome."""
 
     outcome: Literal["found", "none_found", "unknown_subject", "company", "company_unsure"]
     """`found` when `best_email` is set, `none_found` when no contactable email turned up, `unknown_subject` when the subject could not be read."""
@@ -466,7 +642,7 @@ class ContactFindResult(Model):
     people: Optional[List[ContactFindResultPeopleItem]]
     """Company answers: each person the addresses belong to, one or more for each of the asked `people`. `emails[].person` and `candidates[].person` are an index in this list."""
     candidates: Optional[List[ContactFindResultCandidatesItem]]
-    """Company answers: verified candidates for the requested people, best first. The finder checks the exact address before returning it. The first one is `best_email` when no requested person has a printed address in `emails`."""
+    """Company answers: candidates for the requested people, best first. The finder checks the exact address with the domain’s mail server before returning it. On a domain whose server accepts any address (`mail.catch_all` true), no check can tell, so each person gets one likely address graded `catch_all`, which costs nothing. The first verified one is `best_email` when no requested person has a printed address in `emails`."""
 
 
 class ContactFindResultSubject(Model):
@@ -876,7 +1052,7 @@ class ContactFindResultPeopleItem(Model):
 
 
 class ContactFindResultCandidatesItem(Model):
-    """One verified candidate."""
+    """One candidate."""
 
     address: Optional[str]
     """The address."""
@@ -886,16 +1062,18 @@ class ContactFindResultCandidatesItem(Model):
     """The index of its person in `people`."""
     pattern: Optional[str]
     """The pattern it was built from, such as `first.last`."""
-    grade: Optional[Literal["valid"]]
-    """`valid` means the finder has positive verification for this exact address on a domain that does not accept all mail."""
+    grade: Optional[Literal["valid", "catch_all"]]
+    """`valid` means the mail server accepted this exact address and refuses made-up ones. `catch_all` means the server accepts any address, so the address is likely but not proven."""
     confidence: Optional[float]
     """0 to 1: how likely the address is right."""
     evidence: Optional[List[ContactFindResultEmailsItemEvidenceItem]]
     """Each place the value was read, which shows the value and ties it to the subject."""
-    smtp: Optional[Literal["deliverable"]]
-    """Positive mailbox verification for this exact address."""
-    basis: Optional[Literal["checked"]]
-    """`checked` means the finder verified the address it inferred from a name pattern."""
+    smtp: Optional[Literal["deliverable", "risky"]]
+    """`deliverable` when the mail server accepted this exact address, `risky` when it accepts any address."""
+    basis: Optional[Literal["checked", "guessed"]]
+    """`checked` means the mail server accepted the address. `guessed` means the server accepts any address, so the check proves nothing."""
+    pattern_source: Optional[Literal["site", "usual_form"]]
+    """`site` when addresses on the company’s own pages showed the pattern. `usual_form` when no pattern was known and the finder asked the mail server about common forms, such as `first.last@`, `first@` and `flast@`."""
     kind: Optional[Literal["work", "personal"]]
     """`personal` for a free mail domain such as gmail.com or naver.com, else `work`."""
 
@@ -965,116 +1143,892 @@ class EnrichmentResponseData(Model):
         ]
     ]
     """Only on answers stored before `category_ids` existed. A new run does not write it, so read `category_ids`."""
+    columns: Optional[EnrichmentResponseDataColumns]
+    """Only with `include=ai:columns`: one value per creator column, read from the profile, its links and its recent posts. A value the extractor could not tell is `null`."""
 
 
-class Highlight(Model):
-    id: Optional[str]
+class EnrichmentResponseDataColumns(Model):
+    """Only with `include=ai:columns`: one value per creator column, read from the profile, its links and its recent posts. A value the extractor could not tell is `null`."""
+
+    display_name_clean: Optional[str]
+    """The account's name with emoji, titles, credentials, taglines and separators removed: 'Jenny Liu' from 'Jenny Liu, MD, FAAD', 'Bella Central' for a shop."""
+    greeting_name: Optional[str]
+    """The name a cold email opens with ('Hi Christina'). Read today by profile_names (alembic 0393)."""
+    first_name: Optional[str]
+    """Given name for the email To line. CJK names split family name last (김두희: first 두희, last 김)."""
+    last_name: Optional[str]
+    """Family name. Null for a mononym or stage name."""
+    person_name: Optional[str]
+    """The whole name as written, for a person or group."""
+    greeting_name_latin: Optional[str]
+    """The Latin-letter form of greeting_name when the account writes one itself ('Mika' beside '美香'), so an English template greets in Latin letters and a Japanese one keeps the native name."""
+    name_source: Optional[Literal["display_name", "handle", "bio", "caption", "none"]]
+    """Where greeting_name came from. An auto-send can require display_name or bio and hold back handle-only guesses."""
+    account_kind: Optional[
+        Literal[
+            "person",
+            "public_figure",
+            "ai_persona",
+            "group",
+            "pet",
+            "brand",
+            "shop",
+            "local_business",
+            "agency",
+            "organization",
+            "magazine",
+            "news_page",
+            "topic_page",
+            "repost_page",
+            "fan_page",
+            "unknown",
+        ]
+    ]
+    """What the account is. One value."""
+    is_creator: Optional[bool]
+    """A person-like account a brand can book for a collab. True for person, group, pet, public_figure and ai_persona, unless professions names politician."""
+    country: Optional[str]
+    """Country the account lives or operates in now; for a business or organization, the country of its office. Use a named place, or several local details that agree (spelling, slang, local events, shops)."""
+    region: Optional[str]
+    """State or province the account is based in: the region of its city, or of a district, area or street the bio or several posts name."""
+    city: Optional[str]
+    """City the account lives or works in now, as named in the bio, captions, hashtags or a business handle; a district or landmark names its city (Gangnam is Seoul). Normalized to one GeoNames city."""
+    primary_language: Optional[str]
+    """The language most of the bio and captions are written in."""
+    languages: Optional[List[str]]
+    """Every language with at least 20% of the captions, or used in the bio."""
+    gender: Optional[Literal["female", "male", "nonbinary", "mixed", "unknown"]]
+    """Gender of the person, or mixed for a group: from the owner's face, a gendered name, pronouns or gendered self-words or emoji (🙇‍♀️); never from the topic alone."""
+    age_range: Optional[Literal["13_17", "18_24", "25_34", "35_44", "45_54", "55_64", "65_plus", "under_13", "unknown"]]
+    """Age bucket of the person now. Use a stated age first: an age or birth year in the bio, name or handle, or a dated clue in a caption ("by 22", "10 years ago in college"). Else read the face."""
+    birth_year: Optional[float]
+    """Birth year when the text states it or an age with a date ('99년생', '▷99', 'turning 30 today' with the post date)."""
+    is_minor: Optional[bool]
+    """The person is under 18 by stated age, birth year, school grade or a clear picture estimate. Campaign screening drops minors."""
+    life_stage: Optional[
+        List[Literal["student", "engaged_or_newlywed", "expecting", "parent", "grandparent", "retired"]]
+    ]
+    """Life stages of the person or people behind the account now. Never a stage of a client, friend or relative they post about."""
+    children_in_posts: Optional[bool]
+    """The posts show the creator's own children or children of their family, in the pictures or as the captions say ('my son', 'with the kids'). False for a child seen only in an ad, a client's photo or a stock picture. A parent whose children never appear is false; life_stage says parent."""
+    professions: Optional[
+        List[
+            Literal[
+                "physician",
+                "dermatologist",
+                "dentist",
+                "nurse",
+                "pharmacist",
+                "psychologist_or_therapist",
+                "nutritionist_or_dietitian",
+                "physiotherapist",
+                "veterinarian",
+                "fitness_trainer",
+                "yoga_or_pilates_teacher",
+                "athlete",
+                "coach_sports",
+                "chef_or_cook",
+                "baker",
+                "bartender_or_sommelier",
+                "makeup_artist",
+                "hair_stylist",
+                "nail_artist",
+                "esthetician",
+                "tattoo_artist",
+                "fashion_stylist",
+                "fashion_designer",
+                "model",
+                "photographer",
+                "videographer_or_filmmaker",
+                "graphic_designer",
+                "illustrator_or_painter",
+                "architect",
+                "interior_designer",
+                "actor",
+                "musician_or_singer",
+                "dancer_or_choreographer",
+                "comedian",
+                "dj",
+                "tv_host_or_presenter",
+                "journalist",
+                "writer_or_author",
+                "podcaster",
+                "teacher_or_educator",
+                "academic_or_researcher",
+                "lawyer",
+                "accountant_or_finance_pro",
+                "real_estate_agent",
+                "software_engineer",
+                "engineer",
+                "scientist",
+                "entrepreneur_or_founder",
+                "marketer",
+                "pilot_or_flight_crew",
+                "farmer",
+                "military_or_police",
+                "firefighter",
+                "religious_leader",
+                "politician",
+                "artisan_or_maker",
+                "skilled_tradesperson",
+                "medical_technician",
+            ]
+        ]
+    ]
+    """Jobs the account holder says they do off Instagram, main first. Posting is never a job: not content creator or influencer, not model for posing in own or sponsored posts, not comedian for own skits. A topic posted about or a relative's job does not count. For a public_figure, name the career they are famous for even when the bio leaves it out (actor, musician_or_singer, athlete, politician, tv_host_or_presenter)."""
+    profession_title: Optional[str]
+    """The job the person holds off Instagram as the account writes it, in English, main first ('Board-Certified Dermatologist'). A family role, student, hobby sport or 'content creator' is not a job. An employer with no title gives 'Works at <employer>'."""
+    deal_signals: Optional[
+        List[
+            Literal[
+                "bio_invites_collabs",
+                "rates_or_media_kit",
+                "business_contact",
+                "manager_or_agency",
+                "paid_partnership_label",
+                "ad_hashtag",
+                "gifted_or_pr_hashtag",
+                "affiliate_code_or_link",
+                "ugc_portfolio",
+                "ambassador_statement",
+                "says_no_promos",
+                "unlabeled_promo",
+            ]
+        ]
+    ]
+    """Every brand-work signal found in the bio, links and read posts. brand_deal_stance is decided from these."""
+    brand_deal_stance: Optional[Literal["open_paid", "open_gifting", "contact_only", "closed", "no_signal"]]
+    """How the account stands on brand work, as its own words and posts show. One value; the first option that holds wins, in the order closed, open_paid, open_gifting, contact_only, no_signal."""
+    sponsored_post_share: Optional[float]
+    """Share of the read posts marked as paid: Instagram's paid partnership label, #ad, #sponsored, #gifted, #partner, #협찬, #PR."""
+    ambassador_of: Optional[List[str]]
+    """Brands the account names as a standing tie: ambassador, team or athlete, official partner, representative or face of ('Team @x', 'ambassador @x'). Screening uses it to skip creators tied to a rival. Write each as a lowercase handle without @ (darcsport), or the brand name when no handle is given."""
+    recent_brand_partners: Optional[List[str]]
+    """Brand handles in the paid-marked posts read: tags, mentions and coauthors."""
+    contact_channels: Optional[
+        List[
+            Literal[
+                "email", "phone", "whatsapp", "dm", "manager_or_agency", "booking_link", "telegram", "kakao_or_line"
+            ]
+        ]
+    ]
+    """Ways to reach the account that the bio and links show."""
+    represented_by: Optional[str]
+    """Manager or agency handle or name the bio routes business to."""
+    sells_own: Optional[
+        List[
+            Literal[
+                "physical_products",
+                "digital_products",
+                "courses_or_coaching",
+                "services_or_appointments",
+                "subscription_content",
+                "events_or_tickets",
+                "affiliate_storefront",
+            ]
+        ]
+    ]
+    """What the account, or a business the bio says its owner runs ('owned by me', 'founder @x', a linked shop), sells or takes bookings for, resold brands included; never another brand's product it only promotes."""
+    link_platforms: Optional[
+        List[
+            Literal[
+                "youtube",
+                "tiktok",
+                "twitch",
+                "x",
+                "facebook",
+                "threads",
+                "snapchat",
+                "pinterest",
+                "linkedin",
+                "spotify_or_podcast",
+                "substack_or_blog",
+                "patreon",
+                "onlyfans_or_fansly",
+                "ltk",
+                "amazon_storefront",
+                "shopmy",
+                "own_store",
+                "link_hub",
+                "course_platform",
+                "booking",
+                "app_store",
+                "other",
+            ]
+        ]
+    ]
+    """Platforms and link kinds in the bio links, by domain."""
+    primary_category: Optional[str]
+    """Main creator category id (person, group, pet, magazine, news, topic, repost or fan pages) from the creator list."""
+    categories: Optional[List[str]]
+    """Up to 3 creator category ids, primary first."""
+    sub_keywords: Optional[List[str]]
+    """Specific topics from a pre-computed keyword list per category; the extractor gets only the keywords of the creator's likely categories injected."""
+    product_categories: Optional[List[str]]
+    """Product category ids (today's company list). For brand and shop: what it sells, filled by the model. For creators: derived from categories through the creator-to-product mapping plus recent_brand_partners."""
+    tagline: Optional[str]
+    """One English line for a result row or an email: who the account is (role, place or name the inputs give) and what its captions or post pictures show. Use only facts in the inputs; the profile picture shows the person, not the posts."""
+    summary: Optional[str]
+    """Two or three English sentences on who runs the account and what it posts, naming the places, brands and series it names. Describe the account, never the inputs: no lines on missing captions or too little to judge. Credit what only the profile picture shows to the picture, never to the posts."""
+    content_formats: Optional[
+        List[
+            Literal[
+                "tutorial_or_explainer",
+                "review_or_recommendation",
+                "routine_or_grwm",
+                "vlog_or_day_in_life",
+                "comedy_or_skit",
+                "haul_or_unboxing",
+                "recipe_or_cooking",
+                "workout",
+                "work_or_behind_the_scenes",
+                "trend_or_dance",
+                "quote_or_text_post",
+                "product_showcase",
+            ]
+        ]
+    ]
+    """The kinds of posts the account makes, most common first: how the posts are made, not their topic, which categories and sub_keywords hold. Give a kind only when the captions or post pictures show it."""
+    brand_safety: Optional[Literal["safe", "mild", "mature", "unsafe"]]
+    """How risky the posts are for a mainstream brand to sponsor. safe unless the inputs show one of the risks named below."""
+    religious_content: Optional[bool]
+    """Faith is a clear, repeated subject of the posts: worship, prayer, scripture, sermons, religious services or pilgrimage, or the account is a church, mosque, temple, ministry or faith leader. False for a cross, verse or blessing only in the bio, a holiday greeting (Christmas, Eid, Diwali), a church wedding, or one temple visit on a trip."""
+    political_content: Optional[bool]
+    """The posts take a side in politics: they back or attack a party, candidate, politician or government, campaign for an election, or push one side of a divisive issue such as abortion, guns or immigration; or the account is a politician, party or partisan page. False for a nonpartisan voter drive or public-service notice, a photo with an official, news told without taking a side, and charity or green causes with no party or candidate."""
+    face_presence: Optional[Literal["self_on_camera", "others_on_camera", "faceless", "mixed"]]
+    """Who is on camera in most posts. Judge from the captions and post pictures; a face in the profile picture alone shows only who runs the account."""
+    production_quality: Optional[Literal["professional", "semi_pro", "casual"]]
+    """How produced the posts look: from the post pictures when shown, else from what the captions say and how they are written. A profile picture alone shows nothing about the posts. Judge the look, not whether the account is a business."""
+    visual_style: Optional[
+        List[
+            Literal[
+                "minimal",
+                "clean_bright",
+                "luxury",
+                "warm_cozy",
+                "colorful_bold",
+                "dark_moody",
+                "vintage_film",
+                "natural_outdoor",
+                "clinical",
+                "studio",
+                "street",
+                "meme_text",
+                "cute_kawaii",
+                "editorial",
+                "illustrated",
+            ]
+        ]
+    ]
+    """The look the posts share, from the post pictures when shown, else only from captions that name a look. A profile picture alone shows who runs the account, not the posts. Best first."""
+    field_sources: Optional[Dict[str, Any]]
+    """Where each column's value came from, as the pipeline step that wrote it: heuristic, hint_kept, model_over_hint, model+picture, profile_names or derived. It is the trust filter for country and age, since country_source and age_source are gone."""
+    enrichment_version: Optional[str]
+    """Version label of the column set and prompt."""
+    enriched_at: Optional[str]
+    """When the run wrote the row."""
+    models: Optional[List[str]]
+    """Models that filled the row."""
+
+
+class InstagramHighlight(Model):
+    """A story highlight on a profile."""
+
+    id: str
     title: Optional[str]
     cover_url: Optional[str]
-    items_: Optional[int]
-    created_at: Optional[str]
-    owner: Optional[Account]
-    stories: List[Story]
+    owner: Optional[InstagramAccount]
+    story_count: Optional[int]
+    stories: Optional[List[InstagramStory]]
 
 
-class Story(Model):
-    id: Optional[str]
-    taken_at: Optional[str]
-    kind: Optional[Literal["image", "video"]]
-    media_url: Optional[str]
+class InstagramStory(Model):
+    """A current story or a slide inside a highlight."""
+
+    id: str
+    shortcode: Optional[str]
+    posted_at: Optional[str]
     expires_at: Optional[str]
+    kind: Literal["image", "video"]
+    media_url: Optional[str]
     video_duration: Optional[float]
-    mentions: List[Account]
+    mentions: List[InstagramStoryMention]
     link: Optional[str]
+    hashtags: List[str]
+    location: Optional[InstagramPlaceTag]
+    shared_post: Optional[InstagramSharedPost]
+    music: Optional[InstagramStoryMusic]
+    is_paid_partnership: Optional[bool]
+    paid_partners: Optional[List[InstagramAccount]]
+    alt_text: Optional[str]
+    thumbnail_url: Optional[str]
+    owner: Optional[InstagramAccount]
+    reshared_from: Optional[InstagramAccount]
 
 
-class About(Model):
-    date_joined: Optional[str]
-    country: Optional[str]
-    former_usernames: List[str]
-    former_username_count: Optional[int]
-    runs_ads: Optional[bool]
+class InstagramStoryMention(Model):
+    """An account mentioned on a story."""
+
+    username: str
+    full_name: Optional[str]
 
 
-class Comment(Model):
+class InstagramSharedPost(Model):
+    """The post or reel a story shares."""
+
+    shortcode: str
+    kind: Optional[Literal["reel", "post"]]
+
+
+class InstagramStoryMusic(Model):
+    """The song on a story's music sticker."""
+
+    title: Optional[str]
+    artist: Optional[str]
+
+
+class InstagramAbout(Model):
+    """The About this account panel."""
+
+    joined_on: Optional[str]
+    based_in: Optional[str]
+    former_usernames: Optional[int]
+    is_verified: bool
+    verified_on: Optional[str]
+    shared_follower_profiles: Optional[int]
+    has_active_ads: Optional[bool]
+
+
+class InstagramCommentItem(InstagramComment):
+    """One InstagramComment of a list, with the list's own fields."""
+
+    key: str
+    """The string that names this item, such as `id:7716425628882357517`. Two items with one `key`, in this answer or another, are one item."""
+
+
+class TikTokCreator(Model):
+    """A TikTok account from its profile page."""
+
     id: Optional[str]
-    text: Optional[str]
+    username: str
+    sec_uid: Optional[str]
+    url: str
+    name: Optional[str]
+    bio: Optional[str]
+    bio_link: Optional[str]
+    avatar_url: Optional[str]
+    is_verified: Optional[bool]
+    is_private: bool
+    is_business: Optional[bool]
+    category: Optional[str]
+    is_shop_seller: Optional[bool]
+    is_organization: Optional[bool]
+    language: Optional[str]
     created_at: Optional[str]
+    followers_count: Optional[int]
+    """JSON key `followers`; the `followers` list is the answer's own `followers` part."""
+    following_count: Optional[int]
+    """JSON key `following`; the `following` list is the answer's own `following` part."""
+    friends: Optional[int]
+    likes: Optional[int]
+    videos: Optional[int]
+    has_playlists: Optional[bool]
+
+
+class TikTokVideo(Model):
+    """One TikTok post: a video or a photo post."""
+
+    id: str
+    url: str
+    kind: Optional[Literal["video", "photo"]]
+    caption: Optional[str]
+    title: Optional[str]
+    posted_at: Optional[str]
+    language: Optional[str]
+    hashtags: List[str]
+    mentions: List[TikTokMention]
+    plays: Optional[int]
+    likes: Optional[int]
+    comments_count: Optional[int]
+    """JSON key `comments`; the `comments` list is the answer's own `comments` part."""
+    shares: Optional[int]
+    saves: Optional[int]
+    rounded_counts: List[Literal["plays", "likes", "comments", "shares"]]
+    duration: Optional[int]
+    width: Optional[int]
+    height: Optional[int]
+    quality: Optional[str]
+    cover_url: Optional[str]
+    cover_alt_text: Optional[str]
+    play_url: Optional[str]
+    photos: List[TikTokPhoto]
+    caption_languages: List[str]
+    sound: Optional[TikTokSound]
+    place: Optional[TikTokPlace]
+    series_id: Optional[str]
+    labels: List[str]
+    effects: List[str]
+    is_ad: Optional[bool]
+    is_shop_video: Optional[bool]
+    ai_label: Optional[int]
+    is_pinned: Optional[bool]
+    duet_allowed: Optional[bool]
+    stitch_allowed: Optional[bool]
+    author: Optional[TikTokVideoAuthor]
+
+
+class TikTokMention(Model):
+    """An account a video's caption @mentions."""
+
+    username: str
+    user_id: Optional[str]
+
+
+class TikTokPhoto(Model):
+    """One image of a photo post."""
+
+    url: str
+    width: Optional[int]
+    height: Optional[int]
+
+
+class TikTokSound(Model):
+    """The sound a video uses."""
+
+    id: Optional[str]
+    title: Optional[str]
+    author: Optional[str]
+    album: Optional[str]
+    duration: Optional[int]
+    is_original: Optional[bool]
+    is_copyrighted: Optional[bool]
+    cover_url: Optional[str]
+
+
+class TikTokPlace(Model):
+    """The place tagged on a video."""
+
+    id: str
+    name: Optional[str]
+    address: Optional[str]
+    city: Optional[str]
+    type: Optional[str]
+
+
+class TikTokVideoAuthor(Model):
+    """The creator of a video as the video names them, with the counts TikTok sends beside it,
+    which it rounds (163000000).
+    """
+
+    id: Optional[str]
+    username: str
+    sec_uid: Optional[str]
+    name: Optional[str]
+    bio: Optional[str]
+    avatar_url: Optional[str]
+    is_verified: Optional[bool]
+    is_private: Optional[bool]
+    followers_count: Optional[int]
+    """JSON key `followers`; the `followers` list is the answer's own `followers` part."""
+    following_count: Optional[int]
+    """JSON key `following`; the `following` list is the answer's own `following` part."""
+    likes: Optional[int]
+    videos: Optional[int]
+    rounded_counts: List[Literal["followers", "following", "likes"]]
+
+
+class TikTokVideoItem(TikTokVideo):
+    """One TikTokVideo of a list, with the list's own fields."""
+
+    key: str
+    """The string that names this item, such as `id:7716425628882357517`. Two items with one `key`, in this answer or another, are one item."""
+
+
+class TikTokListedAccount(Model):
+    """An account as a follower or following list shows it."""
+
+    id: Optional[str]
+    username: str
+    sec_uid: Optional[str]
+    name: Optional[str]
+    bio: Optional[str]
+    avatar_url: Optional[str]
+    is_verified: Optional[bool]
+    is_private: bool
+    is_shop_seller: Optional[bool]
+    followers_count: Optional[int]
+    """JSON key `followers`; the `followers` list is the answer's own `followers` part."""
+    following_count: Optional[int]
+    """JSON key `following`; the `following` list is the answer's own `following` part."""
+    likes: Optional[int]
+    videos: Optional[int]
+
+
+class TikTokListedAccountItem(TikTokListedAccount):
+    """One TikTokListedAccount of a list, with the list's own fields."""
+
+    key: str
+    """The string that names this item, such as `id:7716425628882357517`. Two items with one `key`, in this answer or another, are one item."""
+
+
+class TikTokPlaylist(Model):
+    """A playlist (series) a creator curates."""
+
+    id: Optional[str]
+    name: Optional[str]
+    videos: Optional[int]
+    cover_url: Optional[str]
+    creator_username: Optional[str]
+
+
+class TikTokComment(Model):
+    """A top-level comment on a video."""
+
+    id: str
+    video_id: Optional[str]
+    text: Optional[str]
+    posted_at: Optional[str]
     likes: Optional[int]
     replies: Optional[int]
-    liked_by_owner: Optional[bool]
-    owner: Optional[Account]
-    extra: Optional[Dict[str, Any]]
-    key: Optional[str]
+    liked_by_creator: Optional[bool]
+    pinned_by_creator: Optional[bool]
+    language: Optional[str]
+    image_url: Optional[str]
+    author: Optional[TikTokCommenter]
+
+
+class TikTokCommenter(Model):
+    """The account that wrote a comment."""
+
+    id: Optional[str]
+    username: str
+    sec_uid: Optional[str]
+    name: Optional[str]
+    avatar_url: Optional[str]
+    is_verified: Optional[bool]
+
+
+class TikTokCommentItem(TikTokComment):
+    """One TikTokComment of a list, with the list's own fields."""
+
+    key: str
     """The string that names this item, such as `id:7716425628882357517`. Two items with one `key`, in this answer or another, are one item."""
 
 
-class Playlist(Model):
-    """One playlist (series) a creator curates."""
+class TikTokTranscript(Model):
+    """A video's own caption track as text."""
 
-    id: Optional[str]
-    name: Optional[str]
-    videos: Optional[int]
-    """Video count; null when TikTok leaves it out."""
-    cover_url: Optional[str]
-
-
-class Transcript(Model):
-    """A video’s native caption track as text."""
-
-    video_id: Optional[str]
+    video_id: str
     language: Optional[str]
-    source_url: Optional[str]
-    """The caption file TikTok served."""
+    caption_url: Optional[str]
     text: Optional[str]
 
 
-class YouTubePlaylist(Model):
-    """One playlist."""
+class YouTubeChannel(Model):
+    """A YouTube channel as its own page and About panel show it."""
 
-    id: Optional[str]
+    channel_id: str
+    handle: Optional[str]
+    name: Optional[str]
+    url: str
+    description: Optional[str]
+    subscribers: Optional[int]
+    subscribers_rounded: Optional[bool]
+    videos: Optional[int]
+    views: Optional[int]
+    joined_on: Optional[str]
+    country: Optional[str]
+    is_verified: bool
+    avatar_url: Optional[str]
+    banner_url: Optional[str]
+    links: List[YouTubeChannelLink]
+    has_business_email: Optional[bool]
+
+
+class YouTubeChannelLink(Model):
+    """A link the channel lists on its About panel."""
+
+    title: Optional[str]
+    url: str
+
+
+class YouTubeVideo(Model):
+    """A video, a Short or a live stream: one object at one watch URL. A listing (a channel tab,
+    a playlist, a search) carries its title, views and a relative date; a video read from its
+    own watch page also carries its exact date, likes, description and the rest.
+    """
+
+    video_id: str
+    url: str
     title: Optional[str]
     description: Optional[str]
-    videos: Optional[int]
-    """Video count; null when YouTube leaves it out."""
+    format: Literal["video", "short", "live"]
+    published_at: Optional[str]
+    published_text: Optional[str]
+    published_by: Optional[str]
+    duration_seconds: Optional[int]
+    views: Optional[int]
+    views_rounded: Optional[bool]
+    likes: Optional[int]
+    comments_count: Optional[int]
+    """JSON key `comments`; the `comments` list is the answer's own `comments` part."""
+    comments_rounded: Optional[bool]
+    comments_disabled: Optional[bool]
+    paid_promotion: Optional[bool]
+    category: Optional[str]
+    tags: Optional[List[str]]
+    hashtags: List[str]
+    mentions: List[str]
     thumbnail_url: Optional[str]
-    url: Optional[str]
-    key: Optional[str]
+    channel: Optional[YouTubeChannelRef]
+    collaborators: Optional[List[YouTubeChannelRef]]
+    captions: Optional[List[YouTubeCaptionTrack]]
+    live: Optional[YouTubeLiveDetails]
+
+
+class YouTubeChannelRef(Model):
+    """A channel as another object names it: the channel that published a video or a community
+    post, made a playlist, or a collaborator a video credits. A listing names fewer of these
+    facts than a watch page.
+    """
+
+    channel_id: Optional[str]
+    handle: Optional[str]
+    name: Optional[str]
+    avatar_url: Optional[str]
+
+
+class YouTubeCaptionTrack(Model):
+    """A caption track a video offers."""
+
+    language: str
+    name: Optional[str]
+    is_auto_generated: bool
+
+
+class YouTubeLiveDetails(Model):
+    """When a live stream ran."""
+
+    started_at: Optional[str]
+    ended_at: Optional[str]
+    is_live_now: bool
+
+
+class YouTubeVideoItem(YouTubeVideo):
+    """One YouTubeVideo of a list, with the list's own fields."""
+
+    key: str
     """The string that names this item, such as `id:7716425628882357517`. Two items with one `key`, in this answer or another, are one item."""
 
 
-class YouTubeTranscript(Model):
-    """A video’s caption track as timed segments and joined text."""
+class YouTubeListedPlaylist(Model):
+    """A playlist as a channel's Playlists tab or a search lists it."""
 
-    video_id: Optional[str]
+    playlist_id: str
+    url: str
+    title: Optional[str]
+    videos: Optional[int]
+    thumbnail_url: Optional[str]
+    channel: Optional[YouTubeChannelRef]
+
+
+class YouTubeListedPlaylistItem(YouTubeListedPlaylist):
+    """One YouTubeListedPlaylist of a list, with the list's own fields."""
+
+    key: str
+    """The string that names this item, such as `id:7716425628882357517`. Two items with one `key`, in this answer or another, are one item."""
+
+
+class YouTubeComment(Model):
+    """A top-level comment on a video."""
+
+    comment_id: str
+    text: Optional[str]
+    published_text: Optional[str]
+    published_by: Optional[str]
+    likes: Optional[int]
+    likes_rounded: Optional[bool]
+    author: YouTubeCommentAuthor
+    is_pinned: Optional[bool]
+    replies: Optional[int]
+    replies_token: Optional[str]
+
+
+class YouTubeCommentAuthor(Model):
+    """The channel that wrote a comment or a reply."""
+
+    channel_id: Optional[str]
+    handle: Optional[str]
+    avatar_url: Optional[str]
+    is_verified: Optional[bool]
+    is_creator: Optional[bool]
+
+
+class YouTubeCommentItem(YouTubeComment):
+    """One YouTubeComment of a list, with the list's own fields."""
+
+    key: str
+    """The string that names this item, such as `id:7716425628882357517`. Two items with one `key`, in this answer or another, are one item."""
+
+
+class YouTubeVideoTranscript(Model):
+    """A video's caption track in one language as timed segments and joined text."""
+
+    video_id: str
     language: Optional[str]
     language_name: Optional[str]
+    is_auto_generated: Optional[bool]
     text: Optional[str]
-    segments: List[YouTubeTranscriptSegmentsItem]
+    word_count: Optional[int]
+    segments: List[YouTubeTranscriptSegment]
     segments_complete: Optional[bool]
-    """false when YouTube cut the track short."""
 
 
-class YouTubeTranscriptSegmentsItem(Model):
-    start_ms: Optional[int]
+class YouTubeTranscriptSegment(Model):
+    start_ms: int
     duration_ms: Optional[int]
-    text: Optional[str]
+    text: str
 
 
-class YouTubeSponsors(Model):
-    video_id: Optional[str]
-    is_paid_partnership: Optional[bool]
-    """The watch page’s paid promotion disclosure."""
-    sponsors: List[YouTubeSponsorsSponsorsItem]
+class YouTubeVideoSponsors(Model):
+    video_id: str
+    paid_promotion: Optional[bool]
+    sponsors: List[YouTubeSponsorMention]
 
 
-class YouTubeSponsorsSponsorsItem(Model):
-    name: Optional[str]
+class YouTubeSponsorMention(Model):
+    """A sponsor the description or transcript names, with the words that name it. Our own
+    heuristic read, not YouTube's list.
+    """
+
+    name: str
     confidence: Optional[float]
     evidence: Optional[str]
-    """The phrase that names the sponsor."""
-    source: Optional[str]
-    """`description` or `transcript`."""
+    source: Literal["transcript_or_description_phrase", "description_link"]
+
+
+class MetaAdvertiser(Model):
+    """A Facebook Page that runs ads, as the Ad Library's lookup or our store knows it."""
+
+    page_id: str
+    name: Optional[str]
+    username: Optional[str]
+    url: str
+    avatar_url: Optional[str]
+    category: Optional[str]
+    likes: Optional[int]
+    is_verified: Optional[bool]
+    instagram: Optional[MetaAdvertiserInstagram]
+    is_deleted: Optional[bool]
+    ads_tallied: Optional[int]
+    """Ads of this Page we hold, by the running tally each stored batch adds to, as of our last read of its ads (last_crawled_at). It can lag ads_counted. Null for a Page we never read and in the search_companies list."""
+    active_ads_tallied: Optional[int]
+    """Of ads_tallied, the ads still running at our last read. Null where ads_tallied is."""
+    ads_counted: Optional[int]
+    """Ads of this Page we hold, counted one by one when its insights were last built (ads_counted_at). Null where the read holds no such count, such as the directory, the watch lookup and the search_companies list, and while its first count is built."""
+    active_ads_counted: Optional[int]
+    """Of ads_counted, the ads running at ads_counted_at. Null where ads_counted is."""
+    ads_counted_at: Optional[str]
+    """When ads_counted and active_ads_counted were counted."""
+    last_crawled_at: Optional[str]
+    """When we last read this Page's ads; null for a Page we never read."""
+
+
+class MetaAdvertiserInstagram(Model):
+    """The Instagram account linked to an advertiser's Page."""
+
+    username: str
+    followers_count: Optional[int]
+    """JSON key `followers`; the `followers` list is the answer's own `followers` part."""
+    is_verified: Optional[bool]
+
+
+class MetaAd(Model):
+    """One ad from the Meta Ad Library."""
+
+    ad_archive_id: str
+    url: str
+    advertiser: MetaAdPage
+    posted_as: Optional[MetaAdPage]
+    partner: Optional[MetaAdPage]
+    is_active: Optional[bool]
+    started_at: Optional[str]
+    ended_at: Optional[str]
+    days_active: Optional[int]
+    display_format: Optional[str]
+    body: Optional[str]
+    title: Optional[str]
+    link_url: Optional[str]
+    link_domain: Optional[str]
+    link_caption: Optional[str]
+    link_description: Optional[str]
+    call_to_action: Optional[str]
+    call_to_action_type: Optional[str]
+    platforms: List[str]
+    categories: List[str]
+    countries: Optional[List[str]]
+    """The countries the ad targeted or reached, as ISO codes such as DE, as the Ad Library lists them for an ad delivered in the EU. Null when Meta listed none."""
+    collation_id: Optional[str]
+    collation_count: Optional[int]
+    paid_for_by: Optional[str]
+    disclaimer: Optional[MetaAdDisclaimer]
+    spend: Optional[str]
+    currency: Optional[str]
+    impressions: Optional[str]
+    reach: Optional[str]
+    gated_type: Optional[str]
+    digitally_created: Optional[bool]
+    creatives: List[MetaAdCreative]
+
+
+class MetaAdPage(Model):
+    """A Facebook Page as an ad names it: the advertiser that runs it, the Page it appears from,
+    or the brand of a paid partnership.
+    """
+
+    page_id: str
+    name: Optional[str]
+    username: Optional[str]
+    url: str
+    avatar_url: Optional[str]
+    category: Optional[str]
+    likes: Optional[int]
+    is_deleted: Optional[bool]
+
+
+class MetaAdDisclaimer(Model):
+    """The contact facts Meta confirmed for the name a political or issue ad is paid for by."""
+
+    phone: Optional[str]
+    email: Optional[str]
+    website: Optional[str]
+    address: Optional[str]
+    confirmed_by: Optional[str]
+    submitted_on: Optional[str]
+
+
+class MetaAdCreative(Model):
+    """One image, video or card the ad shows. A card of a carousel, DPA or DCO ad carries its own
+    headline, text, link and button; a plain image or video carries none of them.
+    """
+
+    kind: Literal["image", "video"]
+    image_url: Optional[str]
+    video_url: Optional[str]
+    preview_image_url: Optional[str]
+    title: Optional[str]
+    body: Optional[str]
+    link_url: Optional[str]
+    link_description: Optional[str]
+    call_to_action: Optional[str]
+    call_to_action_type: Optional[str]
+
+
+class MetaAdItem(MetaAd):
+    """One MetaAd of a list, with the list's own fields."""
+
+    key: str
+    """The string that names this item, such as `id:7716425628882357517`. Two items with one `key`, in this answer or another, are one item."""
 
 
 class LinkedInMember(Model):
@@ -1135,8 +2089,8 @@ class LinkedInAffiliatedPage(Model):
     """A page a company page lists under Affiliated pages: a subsidiary or a showcase page."""
 
     handle: str
-    kind: Literal["company", "showcase"]
-    url: str
+    kind: Optional[Literal["company", "showcase"]]
+    url: Optional[str]
     name: Optional[str]
     industry: Optional[str]
     location: Optional[str]
@@ -1218,6 +2172,13 @@ class LinkedInJobCompany(Model):
     name: Optional[str]
 
 
+class LinkedInListedJobPostingItem(LinkedInListedJobPosting):
+    """One LinkedInListedJobPosting of a list, with the list's own fields."""
+
+    key: str
+    """The string that names this item, such as `id:7716425628882357517`. Two items with one `key`, in this answer or another, are one item."""
+
+
 class LinkedInOpenJobs(Model):
     """How many jobs a company has open worldwide."""
 
@@ -1296,6 +2257,34 @@ class LinkedInAdTargetingUse(Model):
 
     targeted: bool
     excluded: bool
+
+
+class LinkedInAdLibraryAdItem(LinkedInAdLibraryAd):
+    """One LinkedInAdLibraryAd of a list, with the list's own fields."""
+
+    key: str
+    """The string that names this item, such as `id:7716425628882357517`. Two items with one `key`, in this answer or another, are one item."""
+
+
+class LinkedInCompanyPerson(Model):
+    """A person a company's people list names, from the company page's "Employees at" module or a
+    Google search of linkedin.com/in pages. No member page is read, so the name and headline are
+    as the module or the Google result shows them.
+    """
+
+    handle: str
+    url: str
+    name: Optional[str]
+    headline: Optional[str]
+    location: Optional[str]
+    match: Literal["company_page", "search_says_current", "search_mentions"]
+
+
+class LinkedInCompanyPersonItem(LinkedInCompanyPerson):
+    """One LinkedInCompanyPerson of a list, with the list's own fields."""
+
+    key: str
+    """The string that names this item, such as `id:7716425628882357517`. Two items with one `key`, in this answer or another, are one item."""
 
 
 class LinkedInPost(Model):
@@ -1390,33 +2379,215 @@ class LinkedInJobPosting(Model):
     closed_seen_at: Optional[str]
 
 
+class XiaohongshuCreator(Model):
+    """A creator (博主), read from their page or from our store."""
+
+    user_id: str
+    red_id: Optional[str]
+    url: str
+    nickname: Optional[str]
+    bio: Optional[str]
+    avatar_url: Optional[str]
+    gender: Optional[Literal["male", "female"]]
+    ip_location: Optional[str]
+    location: Optional[str]
+    professions: Optional[List[str]]
+    info_tags: Optional[List[str]]
+    official_verify_type: Optional[int]
+    followers_count: Optional[int]
+    """JSON key `followers`; the `followers` list is the answer's own `followers` part."""
+    following_count: Optional[int]
+    """JSON key `following`; the `following` list is the answer's own `following` part."""
+    rounded_counts: List[Literal["followers", "following"]]
+    likes_received: Optional[int]
+    collects_received: Optional[int]
+    notes_posted: Optional[int]
+    collections_public: Optional[bool]
+    recent_notes: Optional[List[XiaohongshuProfileNote]]
+    from_creator_page: bool
+    first_seen_at: Optional[str]
+    last_seen_at: Optional[str]
+
+
+class XiaohongshuProfileNote(Model):
+    """One card on a creator's grid. XHS strips the note id from a guest's grid, so a grid card
+    names no note.
+    """
+
+    type: Literal["normal", "video"]
+    display_title: Optional[str]
+    display_title_en: Optional[str]
+    likes: Optional[int]
+    likes_rounded: bool
+    cover: Optional[XiaohongshuCover]
+    posted_at: Optional[str]
+    is_pinned: bool
+
+
+class XiaohongshuCover(Model):
+    """The cover of a feed or grid card."""
+
+    url: str
+    width: Optional[int]
+    height: Optional[int]
+
+
+class XiaohongshuNote(Model):
+    """One note (笔记), read from its page or from our store."""
+
+    id: str
+    url: str
+    type: Literal["normal", "video"]
+    title: Optional[str]
+    text: Optional[str]
+    posted_at: Optional[str]
+    updated_at: Optional[str]
+    ip_location: Optional[str]
+    likes: Optional[int]
+    collects: Optional[int]
+    comments_count: Optional[int]
+    """JSON key `comments`; the `comments` list is the answer's own `comments` part."""
+    shares: Optional[int]
+    rounded_counts: List[Literal["likes", "collects", "comments", "shares"]]
+    topics: Optional[List[XiaohongshuTopic]]
+    mentions: Optional[List[XiaohongshuMention]]
+    cover_url: Optional[str]
+    images: Optional[List[XiaohongshuImage]]
+    video: Optional[XiaohongshuVideo]
+    translation: Optional[XiaohongshuNoteTranslation]
+    author: Optional[XiaohongshuNoteAuthor]
+    is_partial: bool
+    first_seen_at: Optional[str]
+    last_seen_at: Optional[str]
+
+
+class XiaohongshuTopic(Model):
+    """A topic (话题) a note tags, written #name[话题]# in its text."""
+
+    id: Optional[str]
+    name: str
+
+
+class XiaohongshuMention(Model):
+    """A creator a note @-mentions."""
+
+    user_id: str
+    nickname: Optional[str]
+
+
+class XiaohongshuImage(Model):
+    """One image of a note."""
+
+    url: str
+    width: Optional[int]
+    height: Optional[int]
+    live_photo_url: Optional[str]
+
+
+class XiaohongshuVideo(Model):
+    """A video note's file."""
+
+    url: str
+    width: Optional[int]
+    height: Optional[int]
+    duration_s: Optional[int]
+
+
+class XiaohongshuNoteTranslation(Model):
+    """XHS's own English translation of a note."""
+
+    language: Optional[str]
+    title_en: Optional[str]
+    text_en: Optional[str]
+
+
+class XiaohongshuNoteAuthor(Model):
+    """The creator a note or a feed card names: all XHS gives about its author."""
+
+    user_id: str
+    nickname: Optional[str]
+    avatar_url: Optional[str]
+
+
+class XiaohongshuComment(Model):
+    """A comment on a note, with the first replies XHS shows under it."""
+
+    id: str
+    text: Optional[str]
+    text_en: Optional[str]
+    language: Optional[str]
+    posted_at: Optional[str]
+    likes: Optional[int]
+    likes_rounded: bool
+    replies: Optional[int]
+    replies_rounded: bool
+    images: List[XiaohongshuCommentImage]
+    author: Optional[XiaohongshuNoteAuthor]
+    mentions: List[XiaohongshuMention]
+    by_note_author: bool
+    is_pinned: bool
+    first_replies: List[XiaohongshuReply]
+
+
+class XiaohongshuCommentImage(Model):
+    """A picture attached to a comment."""
+
+    url: str
+    width: Optional[int]
+    height: Optional[int]
+
+
+class XiaohongshuReply(Model):
+    """A reply XHS shows under a comment."""
+
+    id: str
+    text: Optional[str]
+    text_en: Optional[str]
+    language: Optional[str]
+    posted_at: Optional[str]
+    likes: Optional[int]
+    likes_rounded: bool
+    images: List[XiaohongshuCommentImage]
+    author: Optional[XiaohongshuNoteAuthor]
+    reply_to: Optional[XiaohongshuNoteAuthor]
+    mentions: List[XiaohongshuMention]
+    by_note_author: bool
+
+
+class XiaohongshuCommentItem(XiaohongshuComment):
+    """One XiaohongshuComment of a list, with the list's own fields."""
+
+    key: str
+    """The string that names this item, such as `id:7716425628882357517`. Two items with one `key`, in this answer or another, are one item."""
+
+
 class InstagramCreatorMixedResponse(Answer):
     """Creator answer, where a part read with `raw` is the platform's own JSON."""
 
     meta: V2Meta
     errors: Optional[List[V2PartError]]
-    """Present when a part failed. Each failed part is not billed."""
-    crawl_jobs: Optional[List[V2Job]]
+    """Present when a part failed. A failed part is not billed. A part that answered stored data in place of a failed live read is billed as a saved read and is not listed here: its `live_error` in `meta.parts` names the failure."""
+    crawl_jobs: Optional[List[V2JobItem]]
     """Present when a list’s count is past what one call answers. The list in `data` holds the items this call answered, and each job here reads the rest of its `part`."""
-    account: Union[Profile, Dict[str, Any], None]
+    account: Union[InstagramProfile, Dict[str, Any], None]
     """Account details: Name, bio, followers, following, links, category and flags. $0.0005. Takes `account:raw`. Default."""
-    posts: Union[Page[Post], Page[Dict[str, Any]], None]
-    """Posts: The latest posts and reels, newest first, with their counts. $0.17 per 1,000 distinct posts. With no count it reads 20 posts (about 17 s); a call answers up to 297 (about 75 s) and runs a larger count as a job. Takes `posts_since` and `posts_until`. Takes `posts:raw`. Default."""
-    followers: Union[Page[Account], Page[Dict[str, Any]], None]
+    posts: Union[Page[InstagramPostItem], Page[Dict[str, Any]], None]
+    """Posts: The latest posts and reels, newest first, with their counts. $0.166666 per 1,000 distinct posts. With no count it reads 20 posts (about 17 s); a call answers up to 297 (about 75 s) and runs a larger count as a job. Takes `posts_since` and `posts_until`. Takes `posts:raw`. Default."""
+    followers: Union[Page[InstagramAccountItem], Page[Dict[str, Any]], None]
     """Followers: The accounts that follow it. Instagram lists about 50 followers of a large account and all of a smaller one. $0.50 per 1,000 distinct followers. With no count it reads 50 followers (about 38 s); a call answers up to 483 (about 288 s) and runs a larger count as a job. On a small list, a later page can repeat accounts an earlier page returned. A /v1 call bills every row it returns, repeats included. A v2 call with a count returns and bills each account once, also in the job that reads on after the call. Takes `followers:raw`."""
-    following: Union[Page[Account], Page[Dict[str, Any]], None]
+    following: Union[Page[InstagramAccountItem], Page[Dict[str, Any]], None]
     """Following: The accounts it follows. $0.25 per 1,000 distinct accounts. With no count it reads 50 accounts (about 25 s); a call answers up to 1,081 (about 288 s) and runs a larger count as a job. On a small list, a later page can repeat accounts an earlier page returned. A /v1 call bills every row it returns, repeats included. A v2 call with a count returns and bills each account once, also in the job that reads on after the call. Takes `following:raw`."""
     email: Optional[ContactFindResult]
     """Email: The best business email we find for the account, from its bio, links and sibling accounts. An answer with no email is not billed. $0.0200."""
     ai: Optional[EnrichmentResponseData]
     """AI profile: Niche, audience, brand fit and a summary, read from cache or made fresh. $0.0500."""
-    similar: Union[List[Account], Dict[str, Any], None]
+    similar: Union[List[InstagramAccount], Dict[str, Any], None]
     """Similar accounts: The accounts Instagram suggests next to this one. $0.0001. Takes `similar:raw`."""
-    tagged: Union[Page[Post], Page[Dict[str, Any]], None]
-    """Tagged posts: The posts other accounts tagged it in. $0.72 per 10,000 distinct posts. With no count it reads 20 posts (about 11 s); a call answers up to 693 (about 173 s) and runs a larger count as a job. Takes `tagged:raw`."""
-    highlights: Union[List[Highlight], Dict[str, Any], None]
+    tagged: Union[Page[InstagramPostItem], Page[Dict[str, Any]], None]
+    """Tagged posts: The posts other accounts tagged it in. $0.071428 per 1,000 distinct posts. With no count it reads 20 posts (about 11 s); a call answers up to 693 (about 173 s) and runs a larger count as a job. Takes `tagged:raw`."""
+    highlights: Union[List[InstagramHighlight], Dict[str, Any], None]
     """Story highlights: The account's story highlights. $0.0001. Takes `highlights:raw`."""
-    about: Union[About, Dict[str, Any], None]
+    about: Union[InstagramAbout, Dict[str, Any], None]
     """About this account: Join date, country and former usernames. $0.0100. Takes `about:raw`."""
 
 
@@ -1425,28 +2596,28 @@ class InstagramCreatorResponse(InstagramCreatorMixedResponse):
 
     meta: V2Meta
     errors: Optional[List[V2PartError]]
-    """Present when a part failed. Each failed part is not billed."""
-    crawl_jobs: Optional[List[V2Job]]
+    """Present when a part failed. A failed part is not billed. A part that answered stored data in place of a failed live read is billed as a saved read and is not listed here: its `live_error` in `meta.parts` names the failure."""
+    crawl_jobs: Optional[List[V2JobItem]]
     """Present when a list’s count is past what one call answers. The list in `data` holds the items this call answered, and each job here reads the rest of its `part`."""
-    account: Optional[Profile]
+    account: Optional[InstagramProfile]
     """Account details: Name, bio, followers, following, links, category and flags. $0.0005. Takes `account:raw`. Default."""
-    posts: Optional[Page[Post]]
-    """Posts: The latest posts and reels, newest first, with their counts. $0.17 per 1,000 distinct posts. With no count it reads 20 posts (about 17 s); a call answers up to 297 (about 75 s) and runs a larger count as a job. Takes `posts_since` and `posts_until`. Takes `posts:raw`. Default."""
-    followers: Optional[Page[Account]]
+    posts: Optional[Page[InstagramPostItem]]
+    """Posts: The latest posts and reels, newest first, with their counts. $0.166666 per 1,000 distinct posts. With no count it reads 20 posts (about 17 s); a call answers up to 297 (about 75 s) and runs a larger count as a job. Takes `posts_since` and `posts_until`. Takes `posts:raw`. Default."""
+    followers: Optional[Page[InstagramAccountItem]]
     """Followers: The accounts that follow it. Instagram lists about 50 followers of a large account and all of a smaller one. $0.50 per 1,000 distinct followers. With no count it reads 50 followers (about 38 s); a call answers up to 483 (about 288 s) and runs a larger count as a job. On a small list, a later page can repeat accounts an earlier page returned. A /v1 call bills every row it returns, repeats included. A v2 call with a count returns and bills each account once, also in the job that reads on after the call. Takes `followers:raw`."""
-    following: Optional[Page[Account]]
+    following: Optional[Page[InstagramAccountItem]]
     """Following: The accounts it follows. $0.25 per 1,000 distinct accounts. With no count it reads 50 accounts (about 25 s); a call answers up to 1,081 (about 288 s) and runs a larger count as a job. On a small list, a later page can repeat accounts an earlier page returned. A /v1 call bills every row it returns, repeats included. A v2 call with a count returns and bills each account once, also in the job that reads on after the call. Takes `following:raw`."""
     email: Optional[ContactFindResult]
     """Email: The best business email we find for the account, from its bio, links and sibling accounts. An answer with no email is not billed. $0.0200."""
     ai: Optional[EnrichmentResponseData]
     """AI profile: Niche, audience, brand fit and a summary, read from cache or made fresh. $0.0500."""
-    similar: Optional[List[Account]]
+    similar: Optional[List[InstagramAccount]]
     """Similar accounts: The accounts Instagram suggests next to this one. $0.0001. Takes `similar:raw`."""
-    tagged: Optional[Page[Post]]
-    """Tagged posts: The posts other accounts tagged it in. $0.72 per 10,000 distinct posts. With no count it reads 20 posts (about 11 s); a call answers up to 693 (about 173 s) and runs a larger count as a job. Takes `tagged:raw`."""
-    highlights: Optional[List[Highlight]]
+    tagged: Optional[Page[InstagramPostItem]]
+    """Tagged posts: The posts other accounts tagged it in. $0.071428 per 1,000 distinct posts. With no count it reads 20 posts (about 11 s); a call answers up to 693 (about 173 s) and runs a larger count as a job. Takes `tagged:raw`."""
+    highlights: Optional[List[InstagramHighlight]]
     """Story highlights: The account's story highlights. $0.0001. Takes `highlights:raw`."""
-    about: Optional[About]
+    about: Optional[InstagramAbout]
     """About this account: Join date, country and former usernames. $0.0100. Takes `about:raw`."""
 
 
@@ -1455,13 +2626,13 @@ class InstagramCreatorRawResponse(InstagramCreatorMixedResponse):
 
     meta: V2Meta
     errors: Optional[List[V2PartError]]
-    """Present when a part failed. Each failed part is not billed."""
-    crawl_jobs: Optional[List[V2Job]]
+    """Present when a part failed. A failed part is not billed. A part that answered stored data in place of a failed live read is billed as a saved read and is not listed here: its `live_error` in `meta.parts` names the failure."""
+    crawl_jobs: Optional[List[V2JobItem]]
     """Present when a list’s count is past what one call answers. The list in `data` holds the items this call answered, and each job here reads the rest of its `part`."""
     account: Optional[Dict[str, Any]]
     """Account details: Name, bio, followers, following, links, category and flags. $0.0005. Takes `account:raw`. Default."""
     posts: Optional[Page[Dict[str, Any]]]
-    """Posts: The latest posts and reels, newest first, with their counts. $0.17 per 1,000 distinct posts. With no count it reads 20 posts (about 17 s); a call answers up to 297 (about 75 s) and runs a larger count as a job. Takes `posts_since` and `posts_until`. Takes `posts:raw`. Default."""
+    """Posts: The latest posts and reels, newest first, with their counts. $0.166666 per 1,000 distinct posts. With no count it reads 20 posts (about 17 s); a call answers up to 297 (about 75 s) and runs a larger count as a job. Takes `posts_since` and `posts_until`. Takes `posts:raw`. Default."""
     followers: Optional[Page[Dict[str, Any]]]
     """Followers: The accounts that follow it. Instagram lists about 50 followers of a large account and all of a smaller one. $0.50 per 1,000 distinct followers. With no count it reads 50 followers (about 38 s); a call answers up to 483 (about 288 s) and runs a larger count as a job. On a small list, a later page can repeat accounts an earlier page returned. A /v1 call bills every row it returns, repeats included. A v2 call with a count returns and bills each account once, also in the job that reads on after the call. Takes `followers:raw`."""
     following: Optional[Page[Dict[str, Any]]]
@@ -1473,7 +2644,7 @@ class InstagramCreatorRawResponse(InstagramCreatorMixedResponse):
     similar: Optional[Dict[str, Any]]
     """Similar accounts: The accounts Instagram suggests next to this one. $0.0001. Takes `similar:raw`."""
     tagged: Optional[Page[Dict[str, Any]]]
-    """Tagged posts: The posts other accounts tagged it in. $0.72 per 10,000 distinct posts. With no count it reads 20 posts (about 11 s); a call answers up to 693 (about 173 s) and runs a larger count as a job. Takes `tagged:raw`."""
+    """Tagged posts: The posts other accounts tagged it in. $0.071428 per 1,000 distinct posts. With no count it reads 20 posts (about 11 s); a call answers up to 693 (about 173 s) and runs a larger count as a job. Takes `tagged:raw`."""
     highlights: Optional[Dict[str, Any]]
     """Story highlights: The account's story highlights. $0.0001. Takes `highlights:raw`."""
     about: Optional[Dict[str, Any]]
@@ -1485,14 +2656,14 @@ class InstagramPostMixedResponse(Answer):
 
     meta: V2Meta
     errors: Optional[List[V2PartError]]
-    """Present when a part failed. Each failed part is not billed."""
-    crawl_jobs: Optional[List[V2Job]]
+    """Present when a part failed. A failed part is not billed. A part that answered stored data in place of a failed live read is billed as a saved read and is not listed here: its `live_error` in `meta.parts` names the failure."""
+    crawl_jobs: Optional[List[V2JobItem]]
     """Present when a list’s count is past what one call answers. The list in `data` holds the items this call answered, and each job here reads the rest of its `part`."""
-    post: Optional[Post]
+    post: Optional[InstagramPost]
     """Post details: Caption, counts, media and author. $0.0009. Default."""
-    comments: Union[Page[Comment], Page[Dict[str, Any]], None]
-    """Comments: Its comments. $0.38 per 100,000 distinct comments. With no count it reads 20 comments (about 7 s); a call answers up to 1,577 (about 289 s) and runs a larger count as a job. Takes `comments_since` and `comments_until`. Takes `comments:raw`. Default."""
-    likers: Union[List[Account], Dict[str, Any], None]
+    comments: Union[Page[InstagramCommentItem], Page[Dict[str, Any]], None]
+    """Comments: Its comments. $0.03718 per 10,000 distinct comments. With no count it reads 20 comments (about 7 s); a call answers up to 1,577 (about 289 s) and runs a larger count as a job. Takes `comments_since` and `comments_until`. Takes `comments:raw`. Default."""
+    likers: Union[List[InstagramAccount], Dict[str, Any], None]
     """Likers: The accounts that liked the post. $0.0100. Takes `likers:raw`."""
 
 
@@ -1501,14 +2672,14 @@ class InstagramPostResponse(InstagramPostMixedResponse):
 
     meta: V2Meta
     errors: Optional[List[V2PartError]]
-    """Present when a part failed. Each failed part is not billed."""
-    crawl_jobs: Optional[List[V2Job]]
+    """Present when a part failed. A failed part is not billed. A part that answered stored data in place of a failed live read is billed as a saved read and is not listed here: its `live_error` in `meta.parts` names the failure."""
+    crawl_jobs: Optional[List[V2JobItem]]
     """Present when a list’s count is past what one call answers. The list in `data` holds the items this call answered, and each job here reads the rest of its `part`."""
-    post: Optional[Post]
+    post: Optional[InstagramPost]
     """Post details: Caption, counts, media and author. $0.0009. Default."""
-    comments: Optional[Page[Comment]]
-    """Comments: Its comments. $0.38 per 100,000 distinct comments. With no count it reads 20 comments (about 7 s); a call answers up to 1,577 (about 289 s) and runs a larger count as a job. Takes `comments_since` and `comments_until`. Takes `comments:raw`. Default."""
-    likers: Optional[List[Account]]
+    comments: Optional[Page[InstagramCommentItem]]
+    """Comments: Its comments. $0.03718 per 10,000 distinct comments. With no count it reads 20 comments (about 7 s); a call answers up to 1,577 (about 289 s) and runs a larger count as a job. Takes `comments_since` and `comments_until`. Takes `comments:raw`. Default."""
+    likers: Optional[List[InstagramAccount]]
     """Likers: The accounts that liked the post. $0.0100. Takes `likers:raw`."""
 
 
@@ -1517,13 +2688,13 @@ class InstagramPostRawResponse(InstagramPostMixedResponse):
 
     meta: V2Meta
     errors: Optional[List[V2PartError]]
-    """Present when a part failed. Each failed part is not billed."""
-    crawl_jobs: Optional[List[V2Job]]
+    """Present when a part failed. A failed part is not billed. A part that answered stored data in place of a failed live read is billed as a saved read and is not listed here: its `live_error` in `meta.parts` names the failure."""
+    crawl_jobs: Optional[List[V2JobItem]]
     """Present when a list’s count is past what one call answers. The list in `data` holds the items this call answered, and each job here reads the rest of its `part`."""
-    post: Optional[Post]
+    post: Optional[InstagramPost]
     """Post details: Caption, counts, media and author. $0.0009. Default."""
     comments: Optional[Page[Dict[str, Any]]]
-    """Comments: Its comments. $0.38 per 100,000 distinct comments. With no count it reads 20 comments (about 7 s); a call answers up to 1,577 (about 289 s) and runs a larger count as a job. Takes `comments_since` and `comments_until`. Takes `comments:raw`. Default."""
+    """Comments: Its comments. $0.03718 per 10,000 distinct comments. With no count it reads 20 comments (about 7 s); a call answers up to 1,577 (about 289 s) and runs a larger count as a job. Takes `comments_since` and `comments_until`. Takes `comments:raw`. Default."""
     likers: Optional[Dict[str, Any]]
     """Likers: The accounts that liked the post. $0.0100. Takes `likers:raw`."""
 
@@ -1533,20 +2704,20 @@ class TikTokCreatorMixedResponse(Answer):
 
     meta: V2Meta
     errors: Optional[List[V2PartError]]
-    """Present when a part failed. Each failed part is not billed."""
-    crawl_jobs: Optional[List[V2Job]]
+    """Present when a part failed. A failed part is not billed. A part that answered stored data in place of a failed live read is billed as a saved read and is not listed here: its `live_error` in `meta.parts` names the failure."""
+    crawl_jobs: Optional[List[V2JobItem]]
     """Present when a list’s count is past what one call answers. The list in `data` holds the items this call answered, and each job here reads the rest of its `part`."""
-    account: Optional[Profile]
+    account: Optional[TikTokCreator]
     """Account details: Followers, likes, videos count, bio, links and flags. $0.0005. Default."""
-    posts: Union[Page[Post], Page[Dict[str, Any]], None]
-    """Videos: The latest videos, newest first, with their counts. $0.17 per 10,000 distinct videos. With no count it reads 20 videos (about 9 s); a call answers up to 1,190 (about 278 s) and runs a larger count as a job. Takes `posts_since` and `posts_until`. Takes `posts:raw`. Default."""
-    followers: Union[Page[Account], Page[Dict[str, Any]], None]
-    """Followers: The accounts that follow it. $0.30 per 100,000 distinct followers. With no count it reads 50 followers (about 5 s); a call answers up to 4,020 (about 290 s) and runs a larger count as a job. Takes `followers:raw`."""
-    following: Union[Page[Account], Page[Dict[str, Any]], None]
-    """Following: The accounts it follows. $0.39 per 100,000 distinct accounts. With no count it reads 50 accounts (about 21 s); a call answers up to 840 (about 286 s) and runs a larger count as a job. Takes `following:raw`."""
+    posts: Union[Page[TikTokVideoItem], Page[Dict[str, Any]], None]
+    """Videos: The latest videos, newest first, with their counts. $0.016692 per 1,000 distinct videos. With no count it reads 20 videos (about 9 s); a call answers up to 1,190 (about 278 s) and runs a larger count as a job. Takes `posts_since` and `posts_until`. Takes `posts:raw`. Default."""
+    followers: Union[Page[TikTokListedAccountItem], Page[Dict[str, Any]], None]
+    """Followers: The accounts that follow it. $0.02916 per 10,000 distinct followers. With no count it reads 50 followers (about 5 s); a call answers up to 4,020 (about 290 s) and runs a larger count as a job. Takes `followers:raw`."""
+    following: Union[Page[TikTokListedAccountItem], Page[Dict[str, Any]], None]
+    """Following: The accounts it follows. $0.03888 per 10,000 distinct accounts. With no count it reads 50 accounts (about 21 s); a call answers up to 840 (about 286 s) and runs a larger count as a job. Takes `following:raw`."""
     email: Optional[ContactFindResult]
     """Email: The best business email we find for the account, from its bio, links and sibling accounts. An answer with no email is not billed. $0.0200."""
-    playlists: Union[List[Playlist], Dict[str, Any], None]
+    playlists: Union[List[TikTokPlaylist], Dict[str, Any], None]
     """Playlists: The account's playlists, with each one's video count. $0.0001. Takes `playlists:raw`."""
 
 
@@ -1555,20 +2726,20 @@ class TikTokCreatorResponse(TikTokCreatorMixedResponse):
 
     meta: V2Meta
     errors: Optional[List[V2PartError]]
-    """Present when a part failed. Each failed part is not billed."""
-    crawl_jobs: Optional[List[V2Job]]
+    """Present when a part failed. A failed part is not billed. A part that answered stored data in place of a failed live read is billed as a saved read and is not listed here: its `live_error` in `meta.parts` names the failure."""
+    crawl_jobs: Optional[List[V2JobItem]]
     """Present when a list’s count is past what one call answers. The list in `data` holds the items this call answered, and each job here reads the rest of its `part`."""
-    account: Optional[Profile]
+    account: Optional[TikTokCreator]
     """Account details: Followers, likes, videos count, bio, links and flags. $0.0005. Default."""
-    posts: Optional[Page[Post]]
-    """Videos: The latest videos, newest first, with their counts. $0.17 per 10,000 distinct videos. With no count it reads 20 videos (about 9 s); a call answers up to 1,190 (about 278 s) and runs a larger count as a job. Takes `posts_since` and `posts_until`. Takes `posts:raw`. Default."""
-    followers: Optional[Page[Account]]
-    """Followers: The accounts that follow it. $0.30 per 100,000 distinct followers. With no count it reads 50 followers (about 5 s); a call answers up to 4,020 (about 290 s) and runs a larger count as a job. Takes `followers:raw`."""
-    following: Optional[Page[Account]]
-    """Following: The accounts it follows. $0.39 per 100,000 distinct accounts. With no count it reads 50 accounts (about 21 s); a call answers up to 840 (about 286 s) and runs a larger count as a job. Takes `following:raw`."""
+    posts: Optional[Page[TikTokVideoItem]]
+    """Videos: The latest videos, newest first, with their counts. $0.016692 per 1,000 distinct videos. With no count it reads 20 videos (about 9 s); a call answers up to 1,190 (about 278 s) and runs a larger count as a job. Takes `posts_since` and `posts_until`. Takes `posts:raw`. Default."""
+    followers: Optional[Page[TikTokListedAccountItem]]
+    """Followers: The accounts that follow it. $0.02916 per 10,000 distinct followers. With no count it reads 50 followers (about 5 s); a call answers up to 4,020 (about 290 s) and runs a larger count as a job. Takes `followers:raw`."""
+    following: Optional[Page[TikTokListedAccountItem]]
+    """Following: The accounts it follows. $0.03888 per 10,000 distinct accounts. With no count it reads 50 accounts (about 21 s); a call answers up to 840 (about 286 s) and runs a larger count as a job. Takes `following:raw`."""
     email: Optional[ContactFindResult]
     """Email: The best business email we find for the account, from its bio, links and sibling accounts. An answer with no email is not billed. $0.0200."""
-    playlists: Optional[List[Playlist]]
+    playlists: Optional[List[TikTokPlaylist]]
     """Playlists: The account's playlists, with each one's video count. $0.0001. Takes `playlists:raw`."""
 
 
@@ -1577,17 +2748,17 @@ class TikTokCreatorRawResponse(TikTokCreatorMixedResponse):
 
     meta: V2Meta
     errors: Optional[List[V2PartError]]
-    """Present when a part failed. Each failed part is not billed."""
-    crawl_jobs: Optional[List[V2Job]]
+    """Present when a part failed. A failed part is not billed. A part that answered stored data in place of a failed live read is billed as a saved read and is not listed here: its `live_error` in `meta.parts` names the failure."""
+    crawl_jobs: Optional[List[V2JobItem]]
     """Present when a list’s count is past what one call answers. The list in `data` holds the items this call answered, and each job here reads the rest of its `part`."""
-    account: Optional[Profile]
+    account: Optional[TikTokCreator]
     """Account details: Followers, likes, videos count, bio, links and flags. $0.0005. Default."""
     posts: Optional[Page[Dict[str, Any]]]
-    """Videos: The latest videos, newest first, with their counts. $0.17 per 10,000 distinct videos. With no count it reads 20 videos (about 9 s); a call answers up to 1,190 (about 278 s) and runs a larger count as a job. Takes `posts_since` and `posts_until`. Takes `posts:raw`. Default."""
+    """Videos: The latest videos, newest first, with their counts. $0.016692 per 1,000 distinct videos. With no count it reads 20 videos (about 9 s); a call answers up to 1,190 (about 278 s) and runs a larger count as a job. Takes `posts_since` and `posts_until`. Takes `posts:raw`. Default."""
     followers: Optional[Page[Dict[str, Any]]]
-    """Followers: The accounts that follow it. $0.30 per 100,000 distinct followers. With no count it reads 50 followers (about 5 s); a call answers up to 4,020 (about 290 s) and runs a larger count as a job. Takes `followers:raw`."""
+    """Followers: The accounts that follow it. $0.02916 per 10,000 distinct followers. With no count it reads 50 followers (about 5 s); a call answers up to 4,020 (about 290 s) and runs a larger count as a job. Takes `followers:raw`."""
     following: Optional[Page[Dict[str, Any]]]
-    """Following: The accounts it follows. $0.39 per 100,000 distinct accounts. With no count it reads 50 accounts (about 21 s); a call answers up to 840 (about 286 s) and runs a larger count as a job. Takes `following:raw`."""
+    """Following: The accounts it follows. $0.03888 per 10,000 distinct accounts. With no count it reads 50 accounts (about 21 s); a call answers up to 840 (about 286 s) and runs a larger count as a job. Takes `following:raw`."""
     email: Optional[ContactFindResult]
     """Email: The best business email we find for the account, from its bio, links and sibling accounts. An answer with no email is not billed. $0.0200."""
     playlists: Optional[Dict[str, Any]]
@@ -1599,16 +2770,16 @@ class TikTokPostMixedResponse(Answer):
 
     meta: V2Meta
     errors: Optional[List[V2PartError]]
-    """Present when a part failed. Each failed part is not billed."""
-    crawl_jobs: Optional[List[V2Job]]
+    """Present when a part failed. A failed part is not billed. A part that answered stored data in place of a failed live read is billed as a saved read and is not listed here: its `live_error` in `meta.parts` names the failure."""
+    crawl_jobs: Optional[List[V2JobItem]]
     """Present when a list’s count is past what one call answers. The list in `data` holds the items this call answered, and each job here reads the rest of its `part`."""
-    post: Optional[Post]
+    post: Optional[TikTokVideo]
     """Video details: Caption, counts, sound and author. $0.0007. Default."""
-    comments: Union[Page[Comment], Page[Dict[str, Any]], None]
-    """Comments: Its comments. $0.57 per 100,000 distinct comments. With no count it reads 20 comments (about 7 s); a call answers up to 1,248 (about 289 s) and runs a larger count as a job. Takes `comments:raw`. Default."""
-    transcript: Optional[Transcript]
+    comments: Union[Page[TikTokCommentItem], Page[Dict[str, Any]], None]
+    """Comments: Its comments. $0.05637 per 10,000 distinct comments. With no count it reads 20 comments (about 7 s); a call answers up to 1,248 (about 289 s) and runs a larger count as a job. Takes `comments:raw`. Default."""
+    transcript: Optional[TikTokTranscript]
     """Transcript: The video's caption track as text, when TikTok has one. $0.0006."""
-    related: Union[List[Post], Dict[str, Any], None]
+    related: Union[List[TikTokVideo], Dict[str, Any], None]
     """Related videos: The videos TikTok shows next to this one. $0.0003. Takes `related:raw`."""
 
 
@@ -1617,16 +2788,16 @@ class TikTokPostResponse(TikTokPostMixedResponse):
 
     meta: V2Meta
     errors: Optional[List[V2PartError]]
-    """Present when a part failed. Each failed part is not billed."""
-    crawl_jobs: Optional[List[V2Job]]
+    """Present when a part failed. A failed part is not billed. A part that answered stored data in place of a failed live read is billed as a saved read and is not listed here: its `live_error` in `meta.parts` names the failure."""
+    crawl_jobs: Optional[List[V2JobItem]]
     """Present when a list’s count is past what one call answers. The list in `data` holds the items this call answered, and each job here reads the rest of its `part`."""
-    post: Optional[Post]
+    post: Optional[TikTokVideo]
     """Video details: Caption, counts, sound and author. $0.0007. Default."""
-    comments: Optional[Page[Comment]]
-    """Comments: Its comments. $0.57 per 100,000 distinct comments. With no count it reads 20 comments (about 7 s); a call answers up to 1,248 (about 289 s) and runs a larger count as a job. Takes `comments:raw`. Default."""
-    transcript: Optional[Transcript]
+    comments: Optional[Page[TikTokCommentItem]]
+    """Comments: Its comments. $0.05637 per 10,000 distinct comments. With no count it reads 20 comments (about 7 s); a call answers up to 1,248 (about 289 s) and runs a larger count as a job. Takes `comments:raw`. Default."""
+    transcript: Optional[TikTokTranscript]
     """Transcript: The video's caption track as text, when TikTok has one. $0.0006."""
-    related: Optional[List[Post]]
+    related: Optional[List[TikTokVideo]]
     """Related videos: The videos TikTok shows next to this one. $0.0003. Takes `related:raw`."""
 
 
@@ -1635,14 +2806,14 @@ class TikTokPostRawResponse(TikTokPostMixedResponse):
 
     meta: V2Meta
     errors: Optional[List[V2PartError]]
-    """Present when a part failed. Each failed part is not billed."""
-    crawl_jobs: Optional[List[V2Job]]
+    """Present when a part failed. A failed part is not billed. A part that answered stored data in place of a failed live read is billed as a saved read and is not listed here: its `live_error` in `meta.parts` names the failure."""
+    crawl_jobs: Optional[List[V2JobItem]]
     """Present when a list’s count is past what one call answers. The list in `data` holds the items this call answered, and each job here reads the rest of its `part`."""
-    post: Optional[Post]
+    post: Optional[TikTokVideo]
     """Video details: Caption, counts, sound and author. $0.0007. Default."""
     comments: Optional[Page[Dict[str, Any]]]
-    """Comments: Its comments. $0.57 per 100,000 distinct comments. With no count it reads 20 comments (about 7 s); a call answers up to 1,248 (about 289 s) and runs a larger count as a job. Takes `comments:raw`. Default."""
-    transcript: Optional[Transcript]
+    """Comments: Its comments. $0.05637 per 10,000 distinct comments. With no count it reads 20 comments (about 7 s); a call answers up to 1,248 (about 289 s) and runs a larger count as a job. Takes `comments:raw`. Default."""
+    transcript: Optional[TikTokTranscript]
     """Transcript: The video's caption track as text, when TikTok has one. $0.0006."""
     related: Optional[Dict[str, Any]]
     """Related videos: The videos TikTok shows next to this one. $0.0003. Takes `related:raw`."""
@@ -1653,21 +2824,21 @@ class YouTubeCreatorMixedResponse(Answer):
 
     meta: V2Meta
     errors: Optional[List[V2PartError]]
-    """Present when a part failed. Each failed part is not billed."""
-    crawl_jobs: Optional[List[V2Job]]
+    """Present when a part failed. A failed part is not billed. A part that answered stored data in place of a failed live read is billed as a saved read and is not listed here: its `live_error` in `meta.parts` names the failure."""
+    crawl_jobs: Optional[List[V2JobItem]]
     """Present when a list’s count is past what one call answers. The list in `data` holds the items this call answered, and each job here reads the rest of its `part`."""
-    account: Union[Profile, Dict[str, Any], None]
+    account: Union[YouTubeChannel, Dict[str, Any], None]
     """Channel details: Subscribers, views, description and links. $0.0013. Takes `account:raw`. Default."""
-    posts: Union[Page[Post], Page[Dict[str, Any]], None]
-    """Videos: The latest videos, newest first, with their counts. $0.32 per 10,000 distinct videos. With no count it reads 20 videos (about 6 s); a call answers up to 1,440 (about 288 s) and runs a larger count as a job. Takes `posts:raw`. Default."""
-    shorts: Union[Page[Post], Page[Dict[str, Any]], None]
-    """Shorts: The latest Shorts, newest first. $0.30 per 10,000 distinct Shorts. With no count it reads 20 Shorts (about 20 s); a call answers up to 672 (about 274 s) and runs a larger count as a job. Takes `shorts:raw`."""
-    lives: Union[Page[Post], Page[Dict[str, Any]], None]
-    """Live streams: The latest live streams, newest first. $0.32 per 10,000 distinct streams. With no count it reads 20 streams (about 9 s); a call answers up to 858 (about 288 s) and runs a larger count as a job. Takes `lives:raw`."""
+    posts: Union[Page[YouTubeVideoItem], Page[Dict[str, Any]], None]
+    """Videos: The latest videos, newest first, with their counts. $0.031565 per 1,000 distinct videos. With no count it reads 20 videos (about 6 s); a call answers up to 1,440 (about 288 s) and runs a larger count as a job. Takes `posts:raw`. Default."""
+    shorts: Union[Page[YouTubeVideoItem], Page[Dict[str, Any]], None]
+    """Shorts: The latest Shorts, newest first. $0.029602 per 1,000 distinct Shorts. With no count it reads 20 Shorts (about 20 s); a call answers up to 672 (about 274 s) and runs a larger count as a job. Takes `shorts:raw`."""
+    lives: Union[Page[YouTubeVideoItem], Page[Dict[str, Any]], None]
+    """Live streams: The latest live streams, newest first. $0.031634 per 1,000 distinct streams. With no count it reads 20 streams (about 9 s); a call answers up to 858 (about 288 s) and runs a larger count as a job. Takes `lives:raw`."""
     email: Optional[ContactFindResult]
     """Email: The best business email we find for the account, from its bio, links and sibling accounts. An answer with no email is not billed. $0.0200."""
-    playlists: Union[Page[YouTubePlaylist], Page[Dict[str, Any]], None]
-    """Playlists: The channel's playlists. $0.27 per 10,000 distinct playlists. With no count it reads 20 playlists (about 7 s); a call answers up to 1,350 (about 289 s) and runs a larger count as a job. Takes `playlists:raw`."""
+    playlists: Union[Page[YouTubeListedPlaylistItem], Page[Dict[str, Any]], None]
+    """Playlists: The channel's playlists. $0.026392 per 1,000 distinct playlists. With no count it reads 20 playlists (about 7 s); a call answers up to 1,350 (about 289 s) and runs a larger count as a job. Takes `playlists:raw`."""
 
 
 class YouTubeCreatorResponse(YouTubeCreatorMixedResponse):
@@ -1675,21 +2846,21 @@ class YouTubeCreatorResponse(YouTubeCreatorMixedResponse):
 
     meta: V2Meta
     errors: Optional[List[V2PartError]]
-    """Present when a part failed. Each failed part is not billed."""
-    crawl_jobs: Optional[List[V2Job]]
+    """Present when a part failed. A failed part is not billed. A part that answered stored data in place of a failed live read is billed as a saved read and is not listed here: its `live_error` in `meta.parts` names the failure."""
+    crawl_jobs: Optional[List[V2JobItem]]
     """Present when a list’s count is past what one call answers. The list in `data` holds the items this call answered, and each job here reads the rest of its `part`."""
-    account: Optional[Profile]
+    account: Optional[YouTubeChannel]
     """Channel details: Subscribers, views, description and links. $0.0013. Takes `account:raw`. Default."""
-    posts: Optional[Page[Post]]
-    """Videos: The latest videos, newest first, with their counts. $0.32 per 10,000 distinct videos. With no count it reads 20 videos (about 6 s); a call answers up to 1,440 (about 288 s) and runs a larger count as a job. Takes `posts:raw`. Default."""
-    shorts: Optional[Page[Post]]
-    """Shorts: The latest Shorts, newest first. $0.30 per 10,000 distinct Shorts. With no count it reads 20 Shorts (about 20 s); a call answers up to 672 (about 274 s) and runs a larger count as a job. Takes `shorts:raw`."""
-    lives: Optional[Page[Post]]
-    """Live streams: The latest live streams, newest first. $0.32 per 10,000 distinct streams. With no count it reads 20 streams (about 9 s); a call answers up to 858 (about 288 s) and runs a larger count as a job. Takes `lives:raw`."""
+    posts: Optional[Page[YouTubeVideoItem]]
+    """Videos: The latest videos, newest first, with their counts. $0.031565 per 1,000 distinct videos. With no count it reads 20 videos (about 6 s); a call answers up to 1,440 (about 288 s) and runs a larger count as a job. Takes `posts:raw`. Default."""
+    shorts: Optional[Page[YouTubeVideoItem]]
+    """Shorts: The latest Shorts, newest first. $0.029602 per 1,000 distinct Shorts. With no count it reads 20 Shorts (about 20 s); a call answers up to 672 (about 274 s) and runs a larger count as a job. Takes `shorts:raw`."""
+    lives: Optional[Page[YouTubeVideoItem]]
+    """Live streams: The latest live streams, newest first. $0.031634 per 1,000 distinct streams. With no count it reads 20 streams (about 9 s); a call answers up to 858 (about 288 s) and runs a larger count as a job. Takes `lives:raw`."""
     email: Optional[ContactFindResult]
     """Email: The best business email we find for the account, from its bio, links and sibling accounts. An answer with no email is not billed. $0.0200."""
-    playlists: Optional[Page[YouTubePlaylist]]
-    """Playlists: The channel's playlists. $0.27 per 10,000 distinct playlists. With no count it reads 20 playlists (about 7 s); a call answers up to 1,350 (about 289 s) and runs a larger count as a job. Takes `playlists:raw`."""
+    playlists: Optional[Page[YouTubeListedPlaylistItem]]
+    """Playlists: The channel's playlists. $0.026392 per 1,000 distinct playlists. With no count it reads 20 playlists (about 7 s); a call answers up to 1,350 (about 289 s) and runs a larger count as a job. Takes `playlists:raw`."""
 
 
 class YouTubeCreatorRawResponse(YouTubeCreatorMixedResponse):
@@ -1697,21 +2868,21 @@ class YouTubeCreatorRawResponse(YouTubeCreatorMixedResponse):
 
     meta: V2Meta
     errors: Optional[List[V2PartError]]
-    """Present when a part failed. Each failed part is not billed."""
-    crawl_jobs: Optional[List[V2Job]]
+    """Present when a part failed. A failed part is not billed. A part that answered stored data in place of a failed live read is billed as a saved read and is not listed here: its `live_error` in `meta.parts` names the failure."""
+    crawl_jobs: Optional[List[V2JobItem]]
     """Present when a list’s count is past what one call answers. The list in `data` holds the items this call answered, and each job here reads the rest of its `part`."""
     account: Optional[Dict[str, Any]]
     """Channel details: Subscribers, views, description and links. $0.0013. Takes `account:raw`. Default."""
     posts: Optional[Page[Dict[str, Any]]]
-    """Videos: The latest videos, newest first, with their counts. $0.32 per 10,000 distinct videos. With no count it reads 20 videos (about 6 s); a call answers up to 1,440 (about 288 s) and runs a larger count as a job. Takes `posts:raw`. Default."""
+    """Videos: The latest videos, newest first, with their counts. $0.031565 per 1,000 distinct videos. With no count it reads 20 videos (about 6 s); a call answers up to 1,440 (about 288 s) and runs a larger count as a job. Takes `posts:raw`. Default."""
     shorts: Optional[Page[Dict[str, Any]]]
-    """Shorts: The latest Shorts, newest first. $0.30 per 10,000 distinct Shorts. With no count it reads 20 Shorts (about 20 s); a call answers up to 672 (about 274 s) and runs a larger count as a job. Takes `shorts:raw`."""
+    """Shorts: The latest Shorts, newest first. $0.029602 per 1,000 distinct Shorts. With no count it reads 20 Shorts (about 20 s); a call answers up to 672 (about 274 s) and runs a larger count as a job. Takes `shorts:raw`."""
     lives: Optional[Page[Dict[str, Any]]]
-    """Live streams: The latest live streams, newest first. $0.32 per 10,000 distinct streams. With no count it reads 20 streams (about 9 s); a call answers up to 858 (about 288 s) and runs a larger count as a job. Takes `lives:raw`."""
+    """Live streams: The latest live streams, newest first. $0.031634 per 1,000 distinct streams. With no count it reads 20 streams (about 9 s); a call answers up to 858 (about 288 s) and runs a larger count as a job. Takes `lives:raw`."""
     email: Optional[ContactFindResult]
     """Email: The best business email we find for the account, from its bio, links and sibling accounts. An answer with no email is not billed. $0.0200."""
     playlists: Optional[Page[Dict[str, Any]]]
-    """Playlists: The channel's playlists. $0.27 per 10,000 distinct playlists. With no count it reads 20 playlists (about 7 s); a call answers up to 1,350 (about 289 s) and runs a larger count as a job. Takes `playlists:raw`."""
+    """Playlists: The channel's playlists. $0.026392 per 1,000 distinct playlists. With no count it reads 20 playlists (about 7 s); a call answers up to 1,350 (about 289 s) and runs a larger count as a job. Takes `playlists:raw`."""
 
 
 class YouTubePostMixedResponse(Answer):
@@ -1719,16 +2890,16 @@ class YouTubePostMixedResponse(Answer):
 
     meta: V2Meta
     errors: Optional[List[V2PartError]]
-    """Present when a part failed. Each failed part is not billed."""
-    crawl_jobs: Optional[List[V2Job]]
+    """Present when a part failed. A failed part is not billed. A part that answered stored data in place of a failed live read is billed as a saved read and is not listed here: its `live_error` in `meta.parts` names the failure."""
+    crawl_jobs: Optional[List[V2JobItem]]
     """Present when a list’s count is past what one call answers. The list in `data` holds the items this call answered, and each job here reads the rest of its `part`."""
-    post: Union[Post, Dict[str, Any], None]
+    post: Union[YouTubeVideo, Dict[str, Any], None]
     """Video details: Date, counts, description and duration. $0.0013. Takes `post:raw`. Default."""
-    comments: Union[Page[Comment], Page[Dict[str, Any]], None]
-    """Comments: Its top comments. $0.46 per 10,000 distinct comments. With no count it reads 20 comments (about 8 s); a call answers up to 760 (about 284 s) and runs a larger count as a job. Takes `comments:raw`. Default."""
-    transcript: Union[YouTubeTranscript, Dict[str, Any], None]
-    """Transcript: The video's caption track as text, when YouTube has one. $0.0009. Takes `transcript:raw`."""
-    sponsors: Union[YouTubeSponsors, Dict[str, Any], None]
+    comments: Union[Page[YouTubeCommentItem], Page[Dict[str, Any]], None]
+    """Comments: Its top comments. $0.045686 per 1,000 distinct comments. With no count it reads 20 comments (about 8 s); a call answers up to 760 (about 284 s) and runs a larger count as a job. Takes `comments:raw`. Default."""
+    transcript: Union[YouTubeVideoTranscript, Dict[str, Any], None]
+    """Transcript: The video's caption track as text, in English or, with no English track, the video's own language. $0.0009. Takes `transcript:raw`."""
+    sponsors: Union[YouTubeVideoSponsors, Dict[str, Any], None]
     """Sponsors: The brands the video promotes, read from its description and captions. $0.0010. Takes `sponsors:raw`."""
 
 
@@ -1737,16 +2908,16 @@ class YouTubePostResponse(YouTubePostMixedResponse):
 
     meta: V2Meta
     errors: Optional[List[V2PartError]]
-    """Present when a part failed. Each failed part is not billed."""
-    crawl_jobs: Optional[List[V2Job]]
+    """Present when a part failed. A failed part is not billed. A part that answered stored data in place of a failed live read is billed as a saved read and is not listed here: its `live_error` in `meta.parts` names the failure."""
+    crawl_jobs: Optional[List[V2JobItem]]
     """Present when a list’s count is past what one call answers. The list in `data` holds the items this call answered, and each job here reads the rest of its `part`."""
-    post: Optional[Post]
+    post: Optional[YouTubeVideo]
     """Video details: Date, counts, description and duration. $0.0013. Takes `post:raw`. Default."""
-    comments: Optional[Page[Comment]]
-    """Comments: Its top comments. $0.46 per 10,000 distinct comments. With no count it reads 20 comments (about 8 s); a call answers up to 760 (about 284 s) and runs a larger count as a job. Takes `comments:raw`. Default."""
-    transcript: Optional[YouTubeTranscript]
-    """Transcript: The video's caption track as text, when YouTube has one. $0.0009. Takes `transcript:raw`."""
-    sponsors: Optional[YouTubeSponsors]
+    comments: Optional[Page[YouTubeCommentItem]]
+    """Comments: Its top comments. $0.045686 per 1,000 distinct comments. With no count it reads 20 comments (about 8 s); a call answers up to 760 (about 284 s) and runs a larger count as a job. Takes `comments:raw`. Default."""
+    transcript: Optional[YouTubeVideoTranscript]
+    """Transcript: The video's caption track as text, in English or, with no English track, the video's own language. $0.0009. Takes `transcript:raw`."""
+    sponsors: Optional[YouTubeVideoSponsors]
     """Sponsors: The brands the video promotes, read from its description and captions. $0.0010. Takes `sponsors:raw`."""
 
 
@@ -1755,15 +2926,15 @@ class YouTubePostRawResponse(YouTubePostMixedResponse):
 
     meta: V2Meta
     errors: Optional[List[V2PartError]]
-    """Present when a part failed. Each failed part is not billed."""
-    crawl_jobs: Optional[List[V2Job]]
+    """Present when a part failed. A failed part is not billed. A part that answered stored data in place of a failed live read is billed as a saved read and is not listed here: its `live_error` in `meta.parts` names the failure."""
+    crawl_jobs: Optional[List[V2JobItem]]
     """Present when a list’s count is past what one call answers. The list in `data` holds the items this call answered, and each job here reads the rest of its `part`."""
     post: Optional[Dict[str, Any]]
     """Video details: Date, counts, description and duration. $0.0013. Takes `post:raw`. Default."""
     comments: Optional[Page[Dict[str, Any]]]
-    """Comments: Its top comments. $0.46 per 10,000 distinct comments. With no count it reads 20 comments (about 8 s); a call answers up to 760 (about 284 s) and runs a larger count as a job. Takes `comments:raw`. Default."""
+    """Comments: Its top comments. $0.045686 per 1,000 distinct comments. With no count it reads 20 comments (about 8 s); a call answers up to 760 (about 284 s) and runs a larger count as a job. Takes `comments:raw`. Default."""
     transcript: Optional[Dict[str, Any]]
-    """Transcript: The video's caption track as text, when YouTube has one. $0.0009. Takes `transcript:raw`."""
+    """Transcript: The video's caption track as text, in English or, with no English track, the video's own language. $0.0009. Takes `transcript:raw`."""
     sponsors: Optional[Dict[str, Any]]
     """Sponsors: The brands the video promotes, read from its description and captions. $0.0010. Takes `sponsors:raw`."""
 
@@ -1773,13 +2944,13 @@ class MetaAdsAdvertiserMixedResponse(Answer):
 
     meta: V2Meta
     errors: Optional[List[V2PartError]]
-    """Present when a part failed. Each failed part is not billed."""
-    crawl_jobs: Optional[List[V2Job]]
+    """Present when a part failed. A failed part is not billed. A part that answered stored data in place of a failed live read is billed as a saved read and is not listed here: its `live_error` in `meta.parts` names the failure."""
+    crawl_jobs: Optional[List[V2JobItem]]
     """Present when a list’s count is past what one call answers. The list in `data` holds the items this call answered, and each job here reads the rest of its `part`."""
-    advertiser: Optional[Account]
+    advertiser: Optional[MetaAdvertiser]
     """Advertiser details: The Page the Ad Library matches best: name, category, Page likes and Page id. $0.0009. Default."""
-    ads: Union[Page[Post], Page[Dict[str, Any]], None]
-    """Their ads: The advertiser's ads, in the Ad Library's order. $0.16 per 1,000 distinct ads. With no count it reads 20 ads (about 16 s); a call answers up to 380 (about 286 s) and runs a larger count as a job. Takes `ads:raw`. Default."""
+    ads: Union[Page[MetaAdItem], Page[Dict[str, Any]], None]
+    """Their ads: The advertiser's ads, in the Ad Library's order. $0.156062 per 1,000 distinct ads. With no count it reads 20 ads (about 16 s); a call answers up to 380 (about 286 s) and runs a larger count as a job. Takes `ads:raw`. Default."""
 
 
 class MetaAdsAdvertiserResponse(MetaAdsAdvertiserMixedResponse):
@@ -1787,13 +2958,13 @@ class MetaAdsAdvertiserResponse(MetaAdsAdvertiserMixedResponse):
 
     meta: V2Meta
     errors: Optional[List[V2PartError]]
-    """Present when a part failed. Each failed part is not billed."""
-    crawl_jobs: Optional[List[V2Job]]
+    """Present when a part failed. A failed part is not billed. A part that answered stored data in place of a failed live read is billed as a saved read and is not listed here: its `live_error` in `meta.parts` names the failure."""
+    crawl_jobs: Optional[List[V2JobItem]]
     """Present when a list’s count is past what one call answers. The list in `data` holds the items this call answered, and each job here reads the rest of its `part`."""
-    advertiser: Optional[Account]
+    advertiser: Optional[MetaAdvertiser]
     """Advertiser details: The Page the Ad Library matches best: name, category, Page likes and Page id. $0.0009. Default."""
-    ads: Optional[Page[Post]]
-    """Their ads: The advertiser's ads, in the Ad Library's order. $0.16 per 1,000 distinct ads. With no count it reads 20 ads (about 16 s); a call answers up to 380 (about 286 s) and runs a larger count as a job. Takes `ads:raw`. Default."""
+    ads: Optional[Page[MetaAdItem]]
+    """Their ads: The advertiser's ads, in the Ad Library's order. $0.156062 per 1,000 distinct ads. With no count it reads 20 ads (about 16 s); a call answers up to 380 (about 286 s) and runs a larger count as a job. Takes `ads:raw`. Default."""
 
 
 class MetaAdsAdvertiserRawResponse(MetaAdsAdvertiserMixedResponse):
@@ -1801,43 +2972,23 @@ class MetaAdsAdvertiserRawResponse(MetaAdsAdvertiserMixedResponse):
 
     meta: V2Meta
     errors: Optional[List[V2PartError]]
-    """Present when a part failed. Each failed part is not billed."""
-    crawl_jobs: Optional[List[V2Job]]
+    """Present when a part failed. A failed part is not billed. A part that answered stored data in place of a failed live read is billed as a saved read and is not listed here: its `live_error` in `meta.parts` names the failure."""
+    crawl_jobs: Optional[List[V2JobItem]]
     """Present when a list’s count is past what one call answers. The list in `data` holds the items this call answered, and each job here reads the rest of its `part`."""
-    advertiser: Optional[Account]
+    advertiser: Optional[MetaAdvertiser]
     """Advertiser details: The Page the Ad Library matches best: name, category, Page likes and Page id. $0.0009. Default."""
     ads: Optional[Page[Dict[str, Any]]]
-    """Their ads: The advertiser's ads, in the Ad Library's order. $0.16 per 1,000 distinct ads. With no count it reads 20 ads (about 16 s); a call answers up to 380 (about 286 s) and runs a larger count as a job. Takes `ads:raw`. Default."""
+    """Their ads: The advertiser's ads, in the Ad Library's order. $0.156062 per 1,000 distinct ads. With no count it reads 20 ads (about 16 s); a call answers up to 380 (about 286 s) and runs a larger count as a job. Takes `ads:raw`. Default."""
 
 
-class MetaAdsAdMixedResponse(Answer):
-    """Ad answer, where a part read with `raw` is the platform's own JSON."""
-
-    meta: V2Meta
-    errors: Optional[List[V2PartError]]
-    """Present when a part failed. Each failed part is not billed."""
-    ad: Union[Post, Dict[str, Any], None]
-    """Ad details: Copy, creatives, run dates, call to action, platforms and countries. $0.0022. Takes `ad:raw`. Default."""
-
-
-class MetaAdsAdResponse(MetaAdsAdMixedResponse):
+class MetaAdsAdResponse(Answer):
     """Ad answer."""
 
     meta: V2Meta
     errors: Optional[List[V2PartError]]
-    """Present when a part failed. Each failed part is not billed."""
-    ad: Optional[Post]
-    """Ad details: Copy, creatives, run dates, call to action, platforms and countries. $0.0022. Takes `ad:raw`. Default."""
-
-
-class MetaAdsAdRawResponse(MetaAdsAdMixedResponse):
-    """Ad answer with `raw=True`: each part that has a raw form is the platform's own JSON."""
-
-    meta: V2Meta
-    errors: Optional[List[V2PartError]]
-    """Present when a part failed. Each failed part is not billed."""
-    ad: Optional[Dict[str, Any]]
-    """Ad details: Copy, creatives, run dates, call to action, platforms and countries. $0.0022. Takes `ad:raw`. Default."""
+    """Present when a part failed. A failed part is not billed. A part that answered stored data in place of a failed live read is billed as a saved read and is not listed here: its `live_error` in `meta.parts` names the failure."""
+    ad: Optional[MetaAd]
+    """Ad details: Copy, creatives, run dates, call to action, platforms and, for a political ad, its spend and disclaimer. $0.0022. Default."""
 
 
 class LinkedInPersonResponse(Answer):
@@ -1845,7 +2996,7 @@ class LinkedInPersonResponse(Answer):
 
     meta: V2Meta
     errors: Optional[List[V2PartError]]
-    """Present when a part failed. Each failed part is not billed."""
+    """Present when a part failed. A failed part is not billed. A part that answered stored data in place of a failed live read is billed as a saved read and is not listed here: its `live_error` in `meta.parts` names the failure."""
     profile: Optional[LinkedInMember]
     """Profile: Name, headline, location, about, followers, connections and current company. $0.0005. Default."""
 
@@ -1855,19 +3006,21 @@ class LinkedInCompanyResponse(Answer):
 
     meta: V2Meta
     errors: Optional[List[V2PartError]]
-    """Present when a part failed. Each failed part is not billed."""
-    crawl_jobs: Optional[List[V2Job]]
+    """Present when a part failed. A failed part is not billed. A part that answered stored data in place of a failed live read is billed as a saved read and is not listed here: its `live_error` in `meta.parts` names the failure."""
+    crawl_jobs: Optional[List[V2JobItem]]
     """Present when a list’s count is past what one call answers. The list in `data` holds the items this call answered, and each job here reads the rest of its `part`."""
     account: Optional[LinkedInCompany]
     """Company details: Name, about, industry, headquarters, website, followers, size, type and specialties. $0.0003. Default."""
     posts: Optional[LinkedInCompanyFeed]
     """Posts and stats: Every post the public page shows, newest first, with posting cadence, engagement and format figures. $0.0003. Default."""
-    jobs: Optional[Page[LinkedInListedJobPosting]]
-    """Open jobs: The jobs the company has open, newest search first. $0.17 per 10,000 distinct jobs. With no count it reads 20 jobs (about 15 s); a call answers up to 390 (about 287 s) and runs a larger count as a job."""
+    jobs: Optional[Page[LinkedInListedJobPostingItem]]
+    """Open jobs: The jobs the company has open, newest search first. $0.016359 per 1,000 distinct jobs. With no count it reads 20 jobs (about 15 s); a call answers up to 390 (about 287 s) and runs a larger count as a job."""
     job_count: Optional[LinkedInOpenJobs]
     """Open job count: How many jobs the company has open worldwide; `count_at_least` is true when LinkedIn shows only a floor, such as 1,000+. $0.0003."""
-    ads: Optional[Page[LinkedInAdLibraryAd]]
-    """Ads: The company's ads in the LinkedIn Ad Library. $0.11 per 1,000 distinct ads. With no count it reads 20 ads (about 30 s); a call answers up to 216 (about 263 s) and runs a larger count as a job."""
+    ads: Optional[Page[LinkedInAdLibraryAdItem]]
+    """Ads: The company's ads in the LinkedIn Ad Library. $0.103573 per 1,000 distinct ads. With no count it reads 20 ads (about 30 s); a call answers up to 216 (about 263 s) and runs a larger count as a job."""
+    people: Optional[Page[LinkedInCompanyPersonItem]]
+    """People: People who work at the company, with no LinkedIn login. The first page is the people the company page names, and later pages come from web search, so `match` says how sure each row is and `total` is LinkedIn's stated count, not the rows returned. $0.448748 per 1,000 distinct people. With no count it reads 20 people (about 176 s); a call answers up to 90 (about 263 s) and runs a larger count as a job."""
 
 
 class LinkedInPostResponse(Answer):
@@ -1875,7 +3028,7 @@ class LinkedInPostResponse(Answer):
 
     meta: V2Meta
     errors: Optional[List[V2PartError]]
-    """Present when a part failed. Each failed part is not billed."""
+    """Present when a part failed. A failed part is not billed. A part that answered stored data in place of a failed live read is billed as a saved read and is not listed here: its `live_error` in `meta.parts` names the failure."""
     post: Optional[LinkedInPost]
     """Post details: Text, date, author, reactions, comment count and the first comments. $0.0006. Default."""
     author: Optional[LinkedInCompany]
@@ -1887,7 +3040,7 @@ class LinkedInJobResponse(Answer):
 
     meta: V2Meta
     errors: Optional[List[V2PartError]]
-    """Present when a part failed. Each failed part is not billed."""
+    """Present when a part failed. A failed part is not billed. A part that answered stored data in place of a failed live read is billed as a saved read and is not listed here: its `live_error` in `meta.parts` names the failure."""
     job: Optional[LinkedInJobPosting]
     """Job details: Title, description, criteria, applicants and company. A closed job answers with `closed` true. $0.0003. Default."""
 
@@ -1897,8 +3050,8 @@ class XiaohongshuCreatorResponse(Answer):
 
     meta: V2Meta
     errors: Optional[List[V2PartError]]
-    """Present when a part failed. Each failed part is not billed."""
-    account: Optional[Profile]
+    """Present when a part failed. A failed part is not billed. A part that answered stored data in place of a failed live read is billed as a saved read and is not listed here: its `live_error` in `meta.parts` names the failure."""
+    account: Optional[XiaohongshuCreator]
     """Profile: Name, bio, avatar, follower and following counts, likes and saves, IP location, profession tags and the covers of the latest notes. $0.0007. Default."""
 
 
@@ -1907,9 +3060,13 @@ class XiaohongshuNoteResponse(Answer):
 
     meta: V2Meta
     errors: Optional[List[V2PartError]]
-    """Present when a part failed. Each failed part is not billed."""
-    note: Optional[Post]
-    """Note details: Title, text, posted time, like, comment, save and share counts, tags, images or video and author. $0.0007. Default."""
+    """Present when a part failed. A failed part is not billed. A part that answered stored data in place of a failed live read is billed as a saved read and is not listed here: its `live_error` in `meta.parts` names the failure."""
+    crawl_jobs: Optional[List[V2JobItem]]
+    """Present when a list’s count is past what one call answers. The list in `data` holds the items this call answered, and each job here reads the rest of its `part`."""
+    note: Optional[XiaohongshuNote]
+    """Note details: Title, text, English translation, posted and updated time, like, comment, save and share counts, topics, mentions, images or video and author. $0.0007. Default."""
+    comments: Optional[Page[XiaohongshuCommentItem]]
+    """Comments: The note's first page of comments, about 10, each with its text, English translation, likes, time, pictures, author and first replies. A logged-out reader gets this first page only. $0.09675 per 10,000 distinct comments. With no count it reads 20 comments (about 6 s); a call answers up to 1,030 (about 289 s) and runs a larger count as a job. Default."""
 
 
 JobResponse._fields = {"data": ("data", MODEL, JobResponseData), "meta": ("meta", MODEL, JobResponseMeta)}
@@ -1930,6 +3087,7 @@ JobResponseData._fields = {
     "created_at": ("created_at", PLAIN, None),
     "started_at": ("started_at", PLAIN, None),
     "finished_at": ("finished_at", PLAIN, None),
+    "next_poll_ms": ("next_poll_ms", PLAIN, None),
 }
 JobResponseDataProgress._fields = {
     "pages": ("pages", PLAIN, None),
@@ -1975,6 +3133,7 @@ JobResultsAcceptedData._fields = {
     "created_at": ("created_at", PLAIN, None),
     "started_at": ("started_at", PLAIN, None),
     "finished_at": ("finished_at", PLAIN, None),
+    "next_poll_ms": ("next_poll_ms", PLAIN, None),
     "results": ("results", PLAIN, None),
     "next_cursor": ("next_cursor", PLAIN, None),
     "complete": ("complete", PLAIN, None),
@@ -2003,18 +3162,26 @@ V2MetaPartsItem._fields = {
     "status": ("status", PLAIN, None),
     "cost": ("cost", PLAIN, None),
     "request_id": ("request_id", PLAIN, None),
+    "source": ("source", PLAIN, None),
+    "fetched_at": ("fetched_at", PLAIN, None),
+    "expired_links": ("expired_links", PLAIN, None),
+    "version": ("version", PLAIN, None),
+    "model": ("model", PLAIN, None),
+    "enriched_at": ("enriched_at", PLAIN, None),
+    "stored_at": ("stored_at", PLAIN, None),
+    "live_error": ("live_error", MODEL, V2MetaPartsItemLiveError),
     "raw": ("raw", PLAIN, None),
     "items_": ("items", PLAIN, None),
     "asked": ("asked", PLAIN, None),
     "stopped": ("stopped", PLAIN, None),
     "job": ("job", MODEL, V2Job),
 }
+V2MetaPartsItemLiveError._fields = {"status": ("status", PLAIN, None), "code": ("code", PLAIN, None)}
 V2Job._fields = {
     "id": ("id", PLAIN, None),
     "status": ("status", PLAIN, None),
     "status_url": ("status_url", PLAIN, None),
     "results_url": ("results_url", PLAIN, None),
-    "part": ("part", PLAIN, None),
 }
 V2PartError._fields = {
     "part": ("part", PLAIN, None),
@@ -2024,65 +3191,74 @@ V2PartError._fields = {
     "request_id": ("request_id", PLAIN, None),
     "retry_after": ("retry_after", PLAIN, None),
 }
-Profile._fields = {
+V2JobItem._fields = {**V2Job._fields, **{"part": ("part", PLAIN, None)}}
+InstagramProfile._fields = {
     "id": ("id", PLAIN, None),
     "username": ("username", PLAIN, None),
     "full_name": ("full_name", PLAIN, None),
     "biography": ("biography", PLAIN, None),
+    "bio_mentions": ("bio_mentions", PLAIN, None),
+    "bio_hashtags": ("bio_hashtags", PLAIN, None),
     "followers_count": ("followers", PLAIN, None),
     "following_count": ("following", PLAIN, None),
     "posts_count": ("posts", PLAIN, None),
+    "posts_read_at": ("posts_read_at", PLAIN, None),
+    "approximate_counts": ("approximate_counts", PLAIN, None),
     "is_verified": ("is_verified", PLAIN, None),
     "is_private": ("is_private", PLAIN, None),
-    "avatar_url": ("avatar_url", PLAIN, None),
-    "external_url": ("external_url", PLAIN, None),
-    "links": ("links", MODELS, Link),
+    "account_type": ("account_type", PLAIN, None),
     "category": ("category", PLAIN, None),
-    "business_category": ("business_category", PLAIN, None),
-    "is_business": ("is_business", PLAIN, None),
-    "is_professional": ("is_professional", PLAIN, None),
-    "business_email": ("business_email", PLAIN, None),
-    "business_phone": ("business_phone", PLAIN, None),
-    "business_address": ("business_address", PLAIN, None),
+    "avatar_url": ("avatar_url", PLAIN, None),
+    "links": ("links", MODELS, InstagramBioLink),
     "pronouns": ("pronouns", PLAIN, None),
-    "highlight_reel_count": ("highlight_reel_count", PLAIN, None),
-    "has_clips": ("has_clips", PLAIN, None),
-    "is_recently_joined": ("is_recently_joined", PLAIN, None),
+    "has_reels": ("has_reels", PLAIN, None),
+    "threads_username": ("threads_username", PLAIN, None),
+    "facebook_page": ("facebook_page", MODEL, InstagramFacebookPage),
+    "embeds_disabled": ("embeds_disabled", PLAIN, None),
+    "restriction": ("restriction", PLAIN, None),
     "fbid": ("fbid", PLAIN, None),
-    "extra": ("extra", PLAIN, None),
 }
-Link._fields = {"url": ("url", PLAIN, None), "title": ("title", PLAIN, None)}
-Post._fields = {
+InstagramBioLink._fields = {"url": ("url", PLAIN, None), "title": ("title", PLAIN, None)}
+InstagramFacebookPage._fields = {"id": ("id", PLAIN, None), "name": ("name", PLAIN, None)}
+InstagramPost._fields = {
     "id": ("id", PLAIN, None),
     "shortcode": ("shortcode", PLAIN, None),
-    "taken_at": ("taken_at", PLAIN, None),
+    "url": ("url", PLAIN, None),
+    "posted_at": ("posted_at", PLAIN, None),
     "kind": ("kind", PLAIN, None),
     "product_type": ("product_type", PLAIN, None),
     "caption": ("caption", PLAIN, None),
+    "caption_edited": ("caption_edited", PLAIN, None),
     "hashtags": ("hashtags", PLAIN, None),
     "mentions": ("mentions", PLAIN, None),
-    "accessibility_caption": ("accessibility_caption", PLAIN, None),
+    "alt_text": ("alt_text", PLAIN, None),
     "likes": ("likes", PLAIN, None),
+    "likes_hidden": ("likes_hidden", PLAIN, None),
     "comments_count": ("comments", PLAIN, None),
     "views": ("views", PLAIN, None),
-    "counts_hidden": ("counts_hidden", PLAIN, None),
+    "shares": ("shares", PLAIN, None),
+    "reposts": ("reposts", PLAIN, None),
+    "facebook_likes": ("facebook_likes", PLAIN, None),
+    "facebook_comments": ("facebook_comments", PLAIN, None),
     "comments_disabled": ("comments_disabled", PLAIN, None),
     "is_pinned": ("is_pinned", PLAIN, None),
     "is_paid_partnership": ("is_paid_partnership", PLAIN, None),
-    "owner": ("owner", MODEL, Account),
-    "coauthors": ("coauthors", MODELS, Account),
-    "sponsors": ("sponsors", MODELS, Account),
-    "tagged": ("tagged", MODELS, Account),
-    "location": ("location", MODEL, Location),
-    "audio": ("audio", MODEL, Audio),
+    "paid_partners": ("paid_partners", MODELS, InstagramAccount),
+    "ai_label": ("ai_label", PLAIN, None),
+    "liked_by": ("liked_by", PLAIN, None),
+    "topics": ("topics", PLAIN, None),
+    "owner": ("owner", MODEL, InstagramPostOwner),
+    "coauthors": ("coauthors", MODELS, InstagramAccount),
+    "tagged": ("tagged", MODELS, InstagramTag),
+    "location": ("location", MODEL, InstagramPlaceTag),
+    "audio": ("audio", MODEL, InstagramAudio),
     "thumbnail_url": ("thumbnail_url", PLAIN, None),
     "video_duration": ("video_duration", PLAIN, None),
-    "media": ("media", MODELS, Media),
-    "media_urls": ("media_urls", PLAIN, None),
-    "extra": ("extra", PLAIN, None),
-    "key": ("key", PLAIN, None),
+    "media": ("media", MODELS, InstagramMedia),
+    "largest_video": ("largest_video", MODEL, InstagramVideoRendition),
+    "preview_comments": ("preview_comments", MODELS, InstagramComment),
 }
-Account._fields = {
+InstagramAccount._fields = {
     "id": ("id", PLAIN, None),
     "username": ("username", PLAIN, None),
     "full_name": ("full_name", PLAIN, None),
@@ -2090,34 +3266,57 @@ Account._fields = {
     "is_private": ("is_private", PLAIN, None),
     "avatar_url": ("avatar_url", PLAIN, None),
     "latest_story_at": ("latest_story_at", PLAIN, None),
-    "extra": ("extra", PLAIN, None),
-    "key": ("key", PLAIN, None),
 }
-Location._fields = {
+InstagramPostOwner._fields = {
+    "id": ("id", PLAIN, None),
+    "username": ("username", PLAIN, None),
+    "full_name": ("full_name", PLAIN, None),
+    "is_verified": ("is_verified", PLAIN, None),
+    "is_private": ("is_private", PLAIN, None),
+    "avatar_url": ("avatar_url", PLAIN, None),
+    "latest_story_at": ("latest_story_at", PLAIN, None),
+    "followers_count": ("followers", PLAIN, None),
+}
+InstagramTag._fields = {
+    "account": ("account", MODEL, InstagramAccount),
+    "x": ("x", PLAIN, None),
+    "y": ("y", PLAIN, None),
+}
+InstagramPlaceTag._fields = {
     "id": ("id", PLAIN, None),
     "name": ("name", PLAIN, None),
-    "slug": ("slug", PLAIN, None),
     "lat": ("lat", PLAIN, None),
     "lng": ("lng", PLAIN, None),
-    "address": ("address", PLAIN, None),
-    "city": ("city", PLAIN, None),
-    "phone": ("phone", PLAIN, None),
-    "website": ("website", PLAIN, None),
-    "posts_count": ("posts", PLAIN, None),
 }
-Audio._fields = {
+InstagramAudio._fields = {
     "id": ("id", PLAIN, None),
     "title": ("title", PLAIN, None),
     "artist": ("artist", PLAIN, None),
     "is_original": ("is_original", PLAIN, None),
 }
-Media._fields = {
+InstagramMedia._fields = {
     "kind": ("kind", PLAIN, None),
     "url": ("url", PLAIN, None),
     "width": ("width", PLAIN, None),
     "height": ("height", PLAIN, None),
     "duration": ("duration", PLAIN, None),
 }
+InstagramVideoRendition._fields = {
+    "video_url": ("video_url", PLAIN, None),
+    "audio_url": ("audio_url", PLAIN, None),
+    "width": ("width", PLAIN, None),
+    "height": ("height", PLAIN, None),
+}
+InstagramComment._fields = {
+    "id": ("id", PLAIN, None),
+    "text": ("text", PLAIN, None),
+    "posted_at": ("posted_at", PLAIN, None),
+    "likes": ("likes", PLAIN, None),
+    "author": ("author", MODEL, InstagramAccount),
+    "gif_url": ("gif_url", PLAIN, None),
+}
+InstagramPostItem._fields = {**InstagramPost._fields, **{"key": ("key", PLAIN, None)}}
+InstagramAccountItem._fields = {**InstagramAccount._fields, **{"key": ("key", PLAIN, None)}}
 ContactFindResult._fields = {
     "outcome": ("outcome", PLAIN, None),
     "reason": ("reason", PLAIN, None),
@@ -2289,6 +3488,7 @@ ContactFindResultCandidatesItem._fields = {
     "evidence": ("evidence", MODELS, ContactFindResultEmailsItemEvidenceItem),
     "smtp": ("smtp", PLAIN, None),
     "basis": ("basis", PLAIN, None),
+    "pattern_source": ("pattern_source", PLAIN, None),
     "kind": ("kind", PLAIN, None),
 }
 EnrichmentResponseData._fields = {
@@ -2306,89 +3506,454 @@ EnrichmentResponseData._fields = {
     "bio_summary": ("bio_summary", PLAIN, None),
     "content_summary": ("content_summary", PLAIN, None),
     "primary_niche": ("primary_niche", PLAIN, None),
+    "columns": ("columns", MODEL, EnrichmentResponseDataColumns),
 }
-Highlight._fields = {
+EnrichmentResponseDataColumns._fields = {
+    "display_name_clean": ("display_name_clean", PLAIN, None),
+    "greeting_name": ("greeting_name", PLAIN, None),
+    "first_name": ("first_name", PLAIN, None),
+    "last_name": ("last_name", PLAIN, None),
+    "person_name": ("person_name", PLAIN, None),
+    "greeting_name_latin": ("greeting_name_latin", PLAIN, None),
+    "name_source": ("name_source", PLAIN, None),
+    "account_kind": ("account_kind", PLAIN, None),
+    "is_creator": ("is_creator", PLAIN, None),
+    "country": ("country", PLAIN, None),
+    "region": ("region", PLAIN, None),
+    "city": ("city", PLAIN, None),
+    "primary_language": ("primary_language", PLAIN, None),
+    "languages": ("languages", PLAIN, None),
+    "gender": ("gender", PLAIN, None),
+    "age_range": ("age_range", PLAIN, None),
+    "birth_year": ("birth_year", PLAIN, None),
+    "is_minor": ("is_minor", PLAIN, None),
+    "life_stage": ("life_stage", PLAIN, None),
+    "children_in_posts": ("children_in_posts", PLAIN, None),
+    "professions": ("professions", PLAIN, None),
+    "profession_title": ("profession_title", PLAIN, None),
+    "deal_signals": ("deal_signals", PLAIN, None),
+    "brand_deal_stance": ("brand_deal_stance", PLAIN, None),
+    "sponsored_post_share": ("sponsored_post_share", PLAIN, None),
+    "ambassador_of": ("ambassador_of", PLAIN, None),
+    "recent_brand_partners": ("recent_brand_partners", PLAIN, None),
+    "contact_channels": ("contact_channels", PLAIN, None),
+    "represented_by": ("represented_by", PLAIN, None),
+    "sells_own": ("sells_own", PLAIN, None),
+    "link_platforms": ("link_platforms", PLAIN, None),
+    "primary_category": ("primary_category", PLAIN, None),
+    "categories": ("categories", PLAIN, None),
+    "sub_keywords": ("sub_keywords", PLAIN, None),
+    "product_categories": ("product_categories", PLAIN, None),
+    "tagline": ("tagline", PLAIN, None),
+    "summary": ("summary", PLAIN, None),
+    "content_formats": ("content_formats", PLAIN, None),
+    "brand_safety": ("brand_safety", PLAIN, None),
+    "religious_content": ("religious_content", PLAIN, None),
+    "political_content": ("political_content", PLAIN, None),
+    "face_presence": ("face_presence", PLAIN, None),
+    "production_quality": ("production_quality", PLAIN, None),
+    "visual_style": ("visual_style", PLAIN, None),
+    "field_sources": ("field_sources", PLAIN, None),
+    "enrichment_version": ("enrichment_version", PLAIN, None),
+    "enriched_at": ("enriched_at", PLAIN, None),
+    "models": ("models", PLAIN, None),
+}
+InstagramHighlight._fields = {
     "id": ("id", PLAIN, None),
     "title": ("title", PLAIN, None),
     "cover_url": ("cover_url", PLAIN, None),
-    "items_": ("items", PLAIN, None),
-    "created_at": ("created_at", PLAIN, None),
-    "owner": ("owner", MODEL, Account),
-    "stories": ("stories", MODELS, Story),
+    "owner": ("owner", MODEL, InstagramAccount),
+    "story_count": ("story_count", PLAIN, None),
+    "stories": ("stories", MODELS, InstagramStory),
 }
-Story._fields = {
+InstagramStory._fields = {
     "id": ("id", PLAIN, None),
-    "taken_at": ("taken_at", PLAIN, None),
+    "shortcode": ("shortcode", PLAIN, None),
+    "posted_at": ("posted_at", PLAIN, None),
+    "expires_at": ("expires_at", PLAIN, None),
     "kind": ("kind", PLAIN, None),
     "media_url": ("media_url", PLAIN, None),
-    "expires_at": ("expires_at", PLAIN, None),
     "video_duration": ("video_duration", PLAIN, None),
-    "mentions": ("mentions", MODELS, Account),
+    "mentions": ("mentions", MODELS, InstagramStoryMention),
     "link": ("link", PLAIN, None),
+    "hashtags": ("hashtags", PLAIN, None),
+    "location": ("location", MODEL, InstagramPlaceTag),
+    "shared_post": ("shared_post", MODEL, InstagramSharedPost),
+    "music": ("music", MODEL, InstagramStoryMusic),
+    "is_paid_partnership": ("is_paid_partnership", PLAIN, None),
+    "paid_partners": ("paid_partners", MODELS, InstagramAccount),
+    "alt_text": ("alt_text", PLAIN, None),
+    "thumbnail_url": ("thumbnail_url", PLAIN, None),
+    "owner": ("owner", MODEL, InstagramAccount),
+    "reshared_from": ("reshared_from", MODEL, InstagramAccount),
 }
-About._fields = {
-    "date_joined": ("date_joined", PLAIN, None),
-    "country": ("country", PLAIN, None),
+InstagramStoryMention._fields = {"username": ("username", PLAIN, None), "full_name": ("full_name", PLAIN, None)}
+InstagramSharedPost._fields = {"shortcode": ("shortcode", PLAIN, None), "kind": ("kind", PLAIN, None)}
+InstagramStoryMusic._fields = {"title": ("title", PLAIN, None), "artist": ("artist", PLAIN, None)}
+InstagramAbout._fields = {
+    "joined_on": ("joined_on", PLAIN, None),
+    "based_in": ("based_in", PLAIN, None),
     "former_usernames": ("former_usernames", PLAIN, None),
-    "former_username_count": ("former_username_count", PLAIN, None),
-    "runs_ads": ("runs_ads", PLAIN, None),
+    "is_verified": ("is_verified", PLAIN, None),
+    "verified_on": ("verified_on", PLAIN, None),
+    "shared_follower_profiles": ("shared_follower_profiles", PLAIN, None),
+    "has_active_ads": ("has_active_ads", PLAIN, None),
 }
-Comment._fields = {
+InstagramCommentItem._fields = {**InstagramComment._fields, **{"key": ("key", PLAIN, None)}}
+TikTokCreator._fields = {
     "id": ("id", PLAIN, None),
-    "text": ("text", PLAIN, None),
+    "username": ("username", PLAIN, None),
+    "sec_uid": ("sec_uid", PLAIN, None),
+    "url": ("url", PLAIN, None),
+    "name": ("name", PLAIN, None),
+    "bio": ("bio", PLAIN, None),
+    "bio_link": ("bio_link", PLAIN, None),
+    "avatar_url": ("avatar_url", PLAIN, None),
+    "is_verified": ("is_verified", PLAIN, None),
+    "is_private": ("is_private", PLAIN, None),
+    "is_business": ("is_business", PLAIN, None),
+    "category": ("category", PLAIN, None),
+    "is_shop_seller": ("is_shop_seller", PLAIN, None),
+    "is_organization": ("is_organization", PLAIN, None),
+    "language": ("language", PLAIN, None),
     "created_at": ("created_at", PLAIN, None),
+    "followers_count": ("followers", PLAIN, None),
+    "following_count": ("following", PLAIN, None),
+    "friends": ("friends", PLAIN, None),
     "likes": ("likes", PLAIN, None),
-    "replies": ("replies", PLAIN, None),
-    "liked_by_owner": ("liked_by_owner", PLAIN, None),
-    "owner": ("owner", MODEL, Account),
-    "extra": ("extra", PLAIN, None),
-    "key": ("key", PLAIN, None),
+    "videos": ("videos", PLAIN, None),
+    "has_playlists": ("has_playlists", PLAIN, None),
 }
-Playlist._fields = {
+TikTokVideo._fields = {
+    "id": ("id", PLAIN, None),
+    "url": ("url", PLAIN, None),
+    "kind": ("kind", PLAIN, None),
+    "caption": ("caption", PLAIN, None),
+    "title": ("title", PLAIN, None),
+    "posted_at": ("posted_at", PLAIN, None),
+    "language": ("language", PLAIN, None),
+    "hashtags": ("hashtags", PLAIN, None),
+    "mentions": ("mentions", MODELS, TikTokMention),
+    "plays": ("plays", PLAIN, None),
+    "likes": ("likes", PLAIN, None),
+    "comments_count": ("comments", PLAIN, None),
+    "shares": ("shares", PLAIN, None),
+    "saves": ("saves", PLAIN, None),
+    "rounded_counts": ("rounded_counts", PLAIN, None),
+    "duration": ("duration", PLAIN, None),
+    "width": ("width", PLAIN, None),
+    "height": ("height", PLAIN, None),
+    "quality": ("quality", PLAIN, None),
+    "cover_url": ("cover_url", PLAIN, None),
+    "cover_alt_text": ("cover_alt_text", PLAIN, None),
+    "play_url": ("play_url", PLAIN, None),
+    "photos": ("photos", MODELS, TikTokPhoto),
+    "caption_languages": ("caption_languages", PLAIN, None),
+    "sound": ("sound", MODEL, TikTokSound),
+    "place": ("place", MODEL, TikTokPlace),
+    "series_id": ("series_id", PLAIN, None),
+    "labels": ("labels", PLAIN, None),
+    "effects": ("effects", PLAIN, None),
+    "is_ad": ("is_ad", PLAIN, None),
+    "is_shop_video": ("is_shop_video", PLAIN, None),
+    "ai_label": ("ai_label", PLAIN, None),
+    "is_pinned": ("is_pinned", PLAIN, None),
+    "duet_allowed": ("duet_allowed", PLAIN, None),
+    "stitch_allowed": ("stitch_allowed", PLAIN, None),
+    "author": ("author", MODEL, TikTokVideoAuthor),
+}
+TikTokMention._fields = {"username": ("username", PLAIN, None), "user_id": ("user_id", PLAIN, None)}
+TikTokPhoto._fields = {"url": ("url", PLAIN, None), "width": ("width", PLAIN, None), "height": ("height", PLAIN, None)}
+TikTokSound._fields = {
+    "id": ("id", PLAIN, None),
+    "title": ("title", PLAIN, None),
+    "author": ("author", PLAIN, None),
+    "album": ("album", PLAIN, None),
+    "duration": ("duration", PLAIN, None),
+    "is_original": ("is_original", PLAIN, None),
+    "is_copyrighted": ("is_copyrighted", PLAIN, None),
+    "cover_url": ("cover_url", PLAIN, None),
+}
+TikTokPlace._fields = {
+    "id": ("id", PLAIN, None),
+    "name": ("name", PLAIN, None),
+    "address": ("address", PLAIN, None),
+    "city": ("city", PLAIN, None),
+    "type": ("type", PLAIN, None),
+}
+TikTokVideoAuthor._fields = {
+    "id": ("id", PLAIN, None),
+    "username": ("username", PLAIN, None),
+    "sec_uid": ("sec_uid", PLAIN, None),
+    "name": ("name", PLAIN, None),
+    "bio": ("bio", PLAIN, None),
+    "avatar_url": ("avatar_url", PLAIN, None),
+    "is_verified": ("is_verified", PLAIN, None),
+    "is_private": ("is_private", PLAIN, None),
+    "followers_count": ("followers", PLAIN, None),
+    "following_count": ("following", PLAIN, None),
+    "likes": ("likes", PLAIN, None),
+    "videos": ("videos", PLAIN, None),
+    "rounded_counts": ("rounded_counts", PLAIN, None),
+}
+TikTokVideoItem._fields = {**TikTokVideo._fields, **{"key": ("key", PLAIN, None)}}
+TikTokListedAccount._fields = {
+    "id": ("id", PLAIN, None),
+    "username": ("username", PLAIN, None),
+    "sec_uid": ("sec_uid", PLAIN, None),
+    "name": ("name", PLAIN, None),
+    "bio": ("bio", PLAIN, None),
+    "avatar_url": ("avatar_url", PLAIN, None),
+    "is_verified": ("is_verified", PLAIN, None),
+    "is_private": ("is_private", PLAIN, None),
+    "is_shop_seller": ("is_shop_seller", PLAIN, None),
+    "followers_count": ("followers", PLAIN, None),
+    "following_count": ("following", PLAIN, None),
+    "likes": ("likes", PLAIN, None),
+    "videos": ("videos", PLAIN, None),
+}
+TikTokListedAccountItem._fields = {**TikTokListedAccount._fields, **{"key": ("key", PLAIN, None)}}
+TikTokPlaylist._fields = {
     "id": ("id", PLAIN, None),
     "name": ("name", PLAIN, None),
     "videos": ("videos", PLAIN, None),
     "cover_url": ("cover_url", PLAIN, None),
+    "creator_username": ("creator_username", PLAIN, None),
 }
-Transcript._fields = {
+TikTokComment._fields = {
+    "id": ("id", PLAIN, None),
+    "video_id": ("video_id", PLAIN, None),
+    "text": ("text", PLAIN, None),
+    "posted_at": ("posted_at", PLAIN, None),
+    "likes": ("likes", PLAIN, None),
+    "replies": ("replies", PLAIN, None),
+    "liked_by_creator": ("liked_by_creator", PLAIN, None),
+    "pinned_by_creator": ("pinned_by_creator", PLAIN, None),
+    "language": ("language", PLAIN, None),
+    "image_url": ("image_url", PLAIN, None),
+    "author": ("author", MODEL, TikTokCommenter),
+}
+TikTokCommenter._fields = {
+    "id": ("id", PLAIN, None),
+    "username": ("username", PLAIN, None),
+    "sec_uid": ("sec_uid", PLAIN, None),
+    "name": ("name", PLAIN, None),
+    "avatar_url": ("avatar_url", PLAIN, None),
+    "is_verified": ("is_verified", PLAIN, None),
+}
+TikTokCommentItem._fields = {**TikTokComment._fields, **{"key": ("key", PLAIN, None)}}
+TikTokTranscript._fields = {
     "video_id": ("video_id", PLAIN, None),
     "language": ("language", PLAIN, None),
-    "source_url": ("source_url", PLAIN, None),
+    "caption_url": ("caption_url", PLAIN, None),
     "text": ("text", PLAIN, None),
 }
-YouTubePlaylist._fields = {
-    "id": ("id", PLAIN, None),
+YouTubeChannel._fields = {
+    "channel_id": ("channel_id", PLAIN, None),
+    "handle": ("handle", PLAIN, None),
+    "name": ("name", PLAIN, None),
+    "url": ("url", PLAIN, None),
+    "description": ("description", PLAIN, None),
+    "subscribers": ("subscribers", PLAIN, None),
+    "subscribers_rounded": ("subscribers_rounded", PLAIN, None),
+    "videos": ("videos", PLAIN, None),
+    "views": ("views", PLAIN, None),
+    "joined_on": ("joined_on", PLAIN, None),
+    "country": ("country", PLAIN, None),
+    "is_verified": ("is_verified", PLAIN, None),
+    "avatar_url": ("avatar_url", PLAIN, None),
+    "banner_url": ("banner_url", PLAIN, None),
+    "links": ("links", MODELS, YouTubeChannelLink),
+    "has_business_email": ("has_business_email", PLAIN, None),
+}
+YouTubeChannelLink._fields = {"title": ("title", PLAIN, None), "url": ("url", PLAIN, None)}
+YouTubeVideo._fields = {
+    "video_id": ("video_id", PLAIN, None),
+    "url": ("url", PLAIN, None),
     "title": ("title", PLAIN, None),
     "description": ("description", PLAIN, None),
+    "format": ("format", PLAIN, None),
+    "published_at": ("published_at", PLAIN, None),
+    "published_text": ("published_text", PLAIN, None),
+    "published_by": ("published_by", PLAIN, None),
+    "duration_seconds": ("duration_seconds", PLAIN, None),
+    "views": ("views", PLAIN, None),
+    "views_rounded": ("views_rounded", PLAIN, None),
+    "likes": ("likes", PLAIN, None),
+    "comments_count": ("comments", PLAIN, None),
+    "comments_rounded": ("comments_rounded", PLAIN, None),
+    "comments_disabled": ("comments_disabled", PLAIN, None),
+    "paid_promotion": ("paid_promotion", PLAIN, None),
+    "category": ("category", PLAIN, None),
+    "tags": ("tags", PLAIN, None),
+    "hashtags": ("hashtags", PLAIN, None),
+    "mentions": ("mentions", PLAIN, None),
+    "thumbnail_url": ("thumbnail_url", PLAIN, None),
+    "channel": ("channel", MODEL, YouTubeChannelRef),
+    "collaborators": ("collaborators", MODELS, YouTubeChannelRef),
+    "captions": ("captions", MODELS, YouTubeCaptionTrack),
+    "live": ("live", MODEL, YouTubeLiveDetails),
+}
+YouTubeChannelRef._fields = {
+    "channel_id": ("channel_id", PLAIN, None),
+    "handle": ("handle", PLAIN, None),
+    "name": ("name", PLAIN, None),
+    "avatar_url": ("avatar_url", PLAIN, None),
+}
+YouTubeCaptionTrack._fields = {
+    "language": ("language", PLAIN, None),
+    "name": ("name", PLAIN, None),
+    "is_auto_generated": ("is_auto_generated", PLAIN, None),
+}
+YouTubeLiveDetails._fields = {
+    "started_at": ("started_at", PLAIN, None),
+    "ended_at": ("ended_at", PLAIN, None),
+    "is_live_now": ("is_live_now", PLAIN, None),
+}
+YouTubeVideoItem._fields = {**YouTubeVideo._fields, **{"key": ("key", PLAIN, None)}}
+YouTubeListedPlaylist._fields = {
+    "playlist_id": ("playlist_id", PLAIN, None),
+    "url": ("url", PLAIN, None),
+    "title": ("title", PLAIN, None),
     "videos": ("videos", PLAIN, None),
     "thumbnail_url": ("thumbnail_url", PLAIN, None),
-    "url": ("url", PLAIN, None),
-    "key": ("key", PLAIN, None),
+    "channel": ("channel", MODEL, YouTubeChannelRef),
 }
-YouTubeTranscript._fields = {
+YouTubeListedPlaylistItem._fields = {**YouTubeListedPlaylist._fields, **{"key": ("key", PLAIN, None)}}
+YouTubeComment._fields = {
+    "comment_id": ("comment_id", PLAIN, None),
+    "text": ("text", PLAIN, None),
+    "published_text": ("published_text", PLAIN, None),
+    "published_by": ("published_by", PLAIN, None),
+    "likes": ("likes", PLAIN, None),
+    "likes_rounded": ("likes_rounded", PLAIN, None),
+    "author": ("author", MODEL, YouTubeCommentAuthor),
+    "is_pinned": ("is_pinned", PLAIN, None),
+    "replies": ("replies", PLAIN, None),
+    "replies_token": ("replies_token", PLAIN, None),
+}
+YouTubeCommentAuthor._fields = {
+    "channel_id": ("channel_id", PLAIN, None),
+    "handle": ("handle", PLAIN, None),
+    "avatar_url": ("avatar_url", PLAIN, None),
+    "is_verified": ("is_verified", PLAIN, None),
+    "is_creator": ("is_creator", PLAIN, None),
+}
+YouTubeCommentItem._fields = {**YouTubeComment._fields, **{"key": ("key", PLAIN, None)}}
+YouTubeVideoTranscript._fields = {
     "video_id": ("video_id", PLAIN, None),
     "language": ("language", PLAIN, None),
     "language_name": ("language_name", PLAIN, None),
+    "is_auto_generated": ("is_auto_generated", PLAIN, None),
     "text": ("text", PLAIN, None),
-    "segments": ("segments", MODELS, YouTubeTranscriptSegmentsItem),
+    "word_count": ("word_count", PLAIN, None),
+    "segments": ("segments", MODELS, YouTubeTranscriptSegment),
     "segments_complete": ("segments_complete", PLAIN, None),
 }
-YouTubeTranscriptSegmentsItem._fields = {
+YouTubeTranscriptSegment._fields = {
     "start_ms": ("start_ms", PLAIN, None),
     "duration_ms": ("duration_ms", PLAIN, None),
     "text": ("text", PLAIN, None),
 }
-YouTubeSponsors._fields = {
+YouTubeVideoSponsors._fields = {
     "video_id": ("video_id", PLAIN, None),
-    "is_paid_partnership": ("is_paid_partnership", PLAIN, None),
-    "sponsors": ("sponsors", MODELS, YouTubeSponsorsSponsorsItem),
+    "paid_promotion": ("paid_promotion", PLAIN, None),
+    "sponsors": ("sponsors", MODELS, YouTubeSponsorMention),
 }
-YouTubeSponsorsSponsorsItem._fields = {
+YouTubeSponsorMention._fields = {
     "name": ("name", PLAIN, None),
     "confidence": ("confidence", PLAIN, None),
     "evidence": ("evidence", PLAIN, None),
     "source": ("source", PLAIN, None),
 }
+MetaAdvertiser._fields = {
+    "page_id": ("page_id", PLAIN, None),
+    "name": ("name", PLAIN, None),
+    "username": ("username", PLAIN, None),
+    "url": ("url", PLAIN, None),
+    "avatar_url": ("avatar_url", PLAIN, None),
+    "category": ("category", PLAIN, None),
+    "likes": ("likes", PLAIN, None),
+    "is_verified": ("is_verified", PLAIN, None),
+    "instagram": ("instagram", MODEL, MetaAdvertiserInstagram),
+    "is_deleted": ("is_deleted", PLAIN, None),
+    "ads_tallied": ("ads_tallied", PLAIN, None),
+    "active_ads_tallied": ("active_ads_tallied", PLAIN, None),
+    "ads_counted": ("ads_counted", PLAIN, None),
+    "active_ads_counted": ("active_ads_counted", PLAIN, None),
+    "ads_counted_at": ("ads_counted_at", PLAIN, None),
+    "last_crawled_at": ("last_crawled_at", PLAIN, None),
+}
+MetaAdvertiserInstagram._fields = {
+    "username": ("username", PLAIN, None),
+    "followers_count": ("followers", PLAIN, None),
+    "is_verified": ("is_verified", PLAIN, None),
+}
+MetaAd._fields = {
+    "ad_archive_id": ("ad_archive_id", PLAIN, None),
+    "url": ("url", PLAIN, None),
+    "advertiser": ("advertiser", MODEL, MetaAdPage),
+    "posted_as": ("posted_as", MODEL, MetaAdPage),
+    "partner": ("partner", MODEL, MetaAdPage),
+    "is_active": ("is_active", PLAIN, None),
+    "started_at": ("started_at", PLAIN, None),
+    "ended_at": ("ended_at", PLAIN, None),
+    "days_active": ("days_active", PLAIN, None),
+    "display_format": ("display_format", PLAIN, None),
+    "body": ("body", PLAIN, None),
+    "title": ("title", PLAIN, None),
+    "link_url": ("link_url", PLAIN, None),
+    "link_domain": ("link_domain", PLAIN, None),
+    "link_caption": ("link_caption", PLAIN, None),
+    "link_description": ("link_description", PLAIN, None),
+    "call_to_action": ("call_to_action", PLAIN, None),
+    "call_to_action_type": ("call_to_action_type", PLAIN, None),
+    "platforms": ("platforms", PLAIN, None),
+    "categories": ("categories", PLAIN, None),
+    "countries": ("countries", PLAIN, None),
+    "collation_id": ("collation_id", PLAIN, None),
+    "collation_count": ("collation_count", PLAIN, None),
+    "paid_for_by": ("paid_for_by", PLAIN, None),
+    "disclaimer": ("disclaimer", MODEL, MetaAdDisclaimer),
+    "spend": ("spend", PLAIN, None),
+    "currency": ("currency", PLAIN, None),
+    "impressions": ("impressions", PLAIN, None),
+    "reach": ("reach", PLAIN, None),
+    "gated_type": ("gated_type", PLAIN, None),
+    "digitally_created": ("digitally_created", PLAIN, None),
+    "creatives": ("creatives", MODELS, MetaAdCreative),
+}
+MetaAdPage._fields = {
+    "page_id": ("page_id", PLAIN, None),
+    "name": ("name", PLAIN, None),
+    "username": ("username", PLAIN, None),
+    "url": ("url", PLAIN, None),
+    "avatar_url": ("avatar_url", PLAIN, None),
+    "category": ("category", PLAIN, None),
+    "likes": ("likes", PLAIN, None),
+    "is_deleted": ("is_deleted", PLAIN, None),
+}
+MetaAdDisclaimer._fields = {
+    "phone": ("phone", PLAIN, None),
+    "email": ("email", PLAIN, None),
+    "website": ("website", PLAIN, None),
+    "address": ("address", PLAIN, None),
+    "confirmed_by": ("confirmed_by", PLAIN, None),
+    "submitted_on": ("submitted_on", PLAIN, None),
+}
+MetaAdCreative._fields = {
+    "kind": ("kind", PLAIN, None),
+    "image_url": ("image_url", PLAIN, None),
+    "video_url": ("video_url", PLAIN, None),
+    "preview_image_url": ("preview_image_url", PLAIN, None),
+    "title": ("title", PLAIN, None),
+    "body": ("body", PLAIN, None),
+    "link_url": ("link_url", PLAIN, None),
+    "link_description": ("link_description", PLAIN, None),
+    "call_to_action": ("call_to_action", PLAIN, None),
+    "call_to_action_type": ("call_to_action_type", PLAIN, None),
+}
+MetaAdItem._fields = {**MetaAd._fields, **{"key": ("key", PLAIN, None)}}
 LinkedInMember._fields = {
     "id": ("id", PLAIN, None),
     "urn": ("urn", PLAIN, None),
@@ -2489,6 +4054,7 @@ LinkedInJobCompany._fields = {
     "handle": ("handle", PLAIN, None),
     "name": ("name", PLAIN, None),
 }
+LinkedInListedJobPostingItem._fields = {**LinkedInListedJobPosting._fields, **{"key": ("key", PLAIN, None)}}
 LinkedInOpenJobs._fields = {
     "company_id": ("company_id", PLAIN, None),
     "count": ("count", PLAIN, None),
@@ -2543,6 +4109,16 @@ LinkedInAdTargeting._fields = {
 }
 LinkedInAdSegments._fields = {"includes": ("includes", PLAIN, None), "excludes": ("excludes", PLAIN, None)}
 LinkedInAdTargetingUse._fields = {"targeted": ("targeted", PLAIN, None), "excluded": ("excluded", PLAIN, None)}
+LinkedInAdLibraryAdItem._fields = {**LinkedInAdLibraryAd._fields, **{"key": ("key", PLAIN, None)}}
+LinkedInCompanyPerson._fields = {
+    "handle": ("handle", PLAIN, None),
+    "url": ("url", PLAIN, None),
+    "name": ("name", PLAIN, None),
+    "headline": ("headline", PLAIN, None),
+    "location": ("location", PLAIN, None),
+    "match": ("match", PLAIN, None),
+}
+LinkedInCompanyPersonItem._fields = {**LinkedInCompanyPerson._fields, **{"key": ("key", PLAIN, None)}}
 LinkedInPost._fields = {
     "id": ("id", PLAIN, None),
     "urn": ("urn", PLAIN, None),
@@ -2616,285 +4192,416 @@ LinkedInJobPosting._fields = {
     "closed": ("closed", PLAIN, None),
     "closed_seen_at": ("closed_seen_at", PLAIN, None),
 }
-Profile._renamed = {"followers": "followers_count", "following": "following_count", "posts": "posts_count"}
-Post._renamed = {"comments": "comments_count"}
-Location._renamed = {"posts": "posts_count"}
+XiaohongshuCreator._fields = {
+    "user_id": ("user_id", PLAIN, None),
+    "red_id": ("red_id", PLAIN, None),
+    "url": ("url", PLAIN, None),
+    "nickname": ("nickname", PLAIN, None),
+    "bio": ("bio", PLAIN, None),
+    "avatar_url": ("avatar_url", PLAIN, None),
+    "gender": ("gender", PLAIN, None),
+    "ip_location": ("ip_location", PLAIN, None),
+    "location": ("location", PLAIN, None),
+    "professions": ("professions", PLAIN, None),
+    "info_tags": ("info_tags", PLAIN, None),
+    "official_verify_type": ("official_verify_type", PLAIN, None),
+    "followers_count": ("followers", PLAIN, None),
+    "following_count": ("following", PLAIN, None),
+    "rounded_counts": ("rounded_counts", PLAIN, None),
+    "likes_received": ("likes_received", PLAIN, None),
+    "collects_received": ("collects_received", PLAIN, None),
+    "notes_posted": ("notes_posted", PLAIN, None),
+    "collections_public": ("collections_public", PLAIN, None),
+    "recent_notes": ("recent_notes", MODELS, XiaohongshuProfileNote),
+    "from_creator_page": ("from_creator_page", PLAIN, None),
+    "first_seen_at": ("first_seen_at", PLAIN, None),
+    "last_seen_at": ("last_seen_at", PLAIN, None),
+}
+XiaohongshuProfileNote._fields = {
+    "type": ("type", PLAIN, None),
+    "display_title": ("display_title", PLAIN, None),
+    "display_title_en": ("display_title_en", PLAIN, None),
+    "likes": ("likes", PLAIN, None),
+    "likes_rounded": ("likes_rounded", PLAIN, None),
+    "cover": ("cover", MODEL, XiaohongshuCover),
+    "posted_at": ("posted_at", PLAIN, None),
+    "is_pinned": ("is_pinned", PLAIN, None),
+}
+XiaohongshuCover._fields = {
+    "url": ("url", PLAIN, None),
+    "width": ("width", PLAIN, None),
+    "height": ("height", PLAIN, None),
+}
+XiaohongshuNote._fields = {
+    "id": ("id", PLAIN, None),
+    "url": ("url", PLAIN, None),
+    "type": ("type", PLAIN, None),
+    "title": ("title", PLAIN, None),
+    "text": ("text", PLAIN, None),
+    "posted_at": ("posted_at", PLAIN, None),
+    "updated_at": ("updated_at", PLAIN, None),
+    "ip_location": ("ip_location", PLAIN, None),
+    "likes": ("likes", PLAIN, None),
+    "collects": ("collects", PLAIN, None),
+    "comments_count": ("comments", PLAIN, None),
+    "shares": ("shares", PLAIN, None),
+    "rounded_counts": ("rounded_counts", PLAIN, None),
+    "topics": ("topics", MODELS, XiaohongshuTopic),
+    "mentions": ("mentions", MODELS, XiaohongshuMention),
+    "cover_url": ("cover_url", PLAIN, None),
+    "images": ("images", MODELS, XiaohongshuImage),
+    "video": ("video", MODEL, XiaohongshuVideo),
+    "translation": ("translation", MODEL, XiaohongshuNoteTranslation),
+    "author": ("author", MODEL, XiaohongshuNoteAuthor),
+    "is_partial": ("is_partial", PLAIN, None),
+    "first_seen_at": ("first_seen_at", PLAIN, None),
+    "last_seen_at": ("last_seen_at", PLAIN, None),
+}
+XiaohongshuTopic._fields = {"id": ("id", PLAIN, None), "name": ("name", PLAIN, None)}
+XiaohongshuMention._fields = {"user_id": ("user_id", PLAIN, None), "nickname": ("nickname", PLAIN, None)}
+XiaohongshuImage._fields = {
+    "url": ("url", PLAIN, None),
+    "width": ("width", PLAIN, None),
+    "height": ("height", PLAIN, None),
+    "live_photo_url": ("live_photo_url", PLAIN, None),
+}
+XiaohongshuVideo._fields = {
+    "url": ("url", PLAIN, None),
+    "width": ("width", PLAIN, None),
+    "height": ("height", PLAIN, None),
+    "duration_s": ("duration_s", PLAIN, None),
+}
+XiaohongshuNoteTranslation._fields = {
+    "language": ("language", PLAIN, None),
+    "title_en": ("title_en", PLAIN, None),
+    "text_en": ("text_en", PLAIN, None),
+}
+XiaohongshuNoteAuthor._fields = {
+    "user_id": ("user_id", PLAIN, None),
+    "nickname": ("nickname", PLAIN, None),
+    "avatar_url": ("avatar_url", PLAIN, None),
+}
+XiaohongshuComment._fields = {
+    "id": ("id", PLAIN, None),
+    "text": ("text", PLAIN, None),
+    "text_en": ("text_en", PLAIN, None),
+    "language": ("language", PLAIN, None),
+    "posted_at": ("posted_at", PLAIN, None),
+    "likes": ("likes", PLAIN, None),
+    "likes_rounded": ("likes_rounded", PLAIN, None),
+    "replies": ("replies", PLAIN, None),
+    "replies_rounded": ("replies_rounded", PLAIN, None),
+    "images": ("images", MODELS, XiaohongshuCommentImage),
+    "author": ("author", MODEL, XiaohongshuNoteAuthor),
+    "mentions": ("mentions", MODELS, XiaohongshuMention),
+    "by_note_author": ("by_note_author", PLAIN, None),
+    "is_pinned": ("is_pinned", PLAIN, None),
+    "first_replies": ("first_replies", MODELS, XiaohongshuReply),
+}
+XiaohongshuCommentImage._fields = {
+    "url": ("url", PLAIN, None),
+    "width": ("width", PLAIN, None),
+    "height": ("height", PLAIN, None),
+}
+XiaohongshuReply._fields = {
+    "id": ("id", PLAIN, None),
+    "text": ("text", PLAIN, None),
+    "text_en": ("text_en", PLAIN, None),
+    "language": ("language", PLAIN, None),
+    "posted_at": ("posted_at", PLAIN, None),
+    "likes": ("likes", PLAIN, None),
+    "likes_rounded": ("likes_rounded", PLAIN, None),
+    "images": ("images", MODELS, XiaohongshuCommentImage),
+    "author": ("author", MODEL, XiaohongshuNoteAuthor),
+    "reply_to": ("reply_to", MODEL, XiaohongshuNoteAuthor),
+    "mentions": ("mentions", MODELS, XiaohongshuMention),
+    "by_note_author": ("by_note_author", PLAIN, None),
+}
+XiaohongshuCommentItem._fields = {**XiaohongshuComment._fields, **{"key": ("key", PLAIN, None)}}
+InstagramProfile._renamed = {"followers": "followers_count", "following": "following_count", "posts": "posts_count"}
+InstagramPost._renamed = {"comments": "comments_count"}
+InstagramPostOwner._renamed = {"followers": "followers_count"}
+TikTokCreator._renamed = {"followers": "followers_count", "following": "following_count"}
+TikTokVideo._renamed = {"comments": "comments_count"}
+TikTokVideoAuthor._renamed = {"followers": "followers_count", "following": "following_count"}
+TikTokListedAccount._renamed = {"followers": "followers_count", "following": "following_count"}
+YouTubeVideo._renamed = {"comments": "comments_count"}
+MetaAdvertiserInstagram._renamed = {"followers": "followers_count"}
 LinkedInMember._renamed = {"followers": "followers_count"}
 LinkedInCompany._renamed = {"followers": "followers_count"}
 LinkedInCompanyPagePost._renamed = {"comments": "comments_count"}
 LinkedInPost._renamed = {"comments": "comments_count"}
 LinkedInPostCompanyAuthor._renamed = {"followers": "followers_count"}
+XiaohongshuCreator._renamed = {"followers": "followers_count", "following": "following_count"}
+XiaohongshuNote._renamed = {"comments": "comments_count"}
 InstagramCreatorMixedResponse._fields = {
     "meta": ("meta", MODEL, V2Meta),
     "errors": ("errors", MODELS, V2PartError),
-    "crawl_jobs": ("jobs", MODELS, V2Job),
+    "crawl_jobs": ("jobs", MODELS, V2JobItem),
 }
 InstagramCreatorMixedResponse._parts = {
-    "account": ("account", MODEL, Profile, False),
-    "posts": ("posts", MODEL, Post, True),
-    "followers": ("followers", MODEL, Account, True),
-    "following": ("following", MODEL, Account, True),
+    "account": ("account", MODEL, InstagramProfile, False),
+    "posts": ("posts", MODEL, InstagramPostItem, True),
+    "followers": ("followers", MODEL, InstagramAccountItem, True),
+    "following": ("following", MODEL, InstagramAccountItem, True),
     "email": ("email", MODEL, ContactFindResult, False),
     "ai": ("ai", MODEL, EnrichmentResponseData, False),
-    "similar": ("similar", MODELS, Account, False),
-    "tagged": ("tagged", MODEL, Post, True),
-    "highlights": ("highlights", MODELS, Highlight, False),
-    "about": ("about", MODEL, About, False),
+    "similar": ("similar", MODELS, InstagramAccount, False),
+    "tagged": ("tagged", MODEL, InstagramPostItem, True),
+    "highlights": ("highlights", MODELS, InstagramHighlight, False),
+    "about": ("about", MODEL, InstagramAbout, False),
 }
 InstagramCreatorResponse._fields = {
     "meta": ("meta", MODEL, V2Meta),
     "errors": ("errors", MODELS, V2PartError),
-    "crawl_jobs": ("jobs", MODELS, V2Job),
+    "crawl_jobs": ("jobs", MODELS, V2JobItem),
 }
 InstagramCreatorResponse._parts = {
-    "account": ("account", MODEL, Profile, False),
-    "posts": ("posts", MODEL, Post, True),
-    "followers": ("followers", MODEL, Account, True),
-    "following": ("following", MODEL, Account, True),
+    "account": ("account", MODEL, InstagramProfile, False),
+    "posts": ("posts", MODEL, InstagramPostItem, True),
+    "followers": ("followers", MODEL, InstagramAccountItem, True),
+    "following": ("following", MODEL, InstagramAccountItem, True),
     "email": ("email", MODEL, ContactFindResult, False),
     "ai": ("ai", MODEL, EnrichmentResponseData, False),
-    "similar": ("similar", MODELS, Account, False),
-    "tagged": ("tagged", MODEL, Post, True),
-    "highlights": ("highlights", MODELS, Highlight, False),
-    "about": ("about", MODEL, About, False),
+    "similar": ("similar", MODELS, InstagramAccount, False),
+    "tagged": ("tagged", MODEL, InstagramPostItem, True),
+    "highlights": ("highlights", MODELS, InstagramHighlight, False),
+    "about": ("about", MODEL, InstagramAbout, False),
 }
 InstagramCreatorRawResponse._fields = {
     "meta": ("meta", MODEL, V2Meta),
     "errors": ("errors", MODELS, V2PartError),
-    "crawl_jobs": ("jobs", MODELS, V2Job),
+    "crawl_jobs": ("jobs", MODELS, V2JobItem),
 }
 InstagramCreatorRawResponse._parts = {
-    "account": ("account", MODEL, Profile, False),
-    "posts": ("posts", MODEL, Post, True),
-    "followers": ("followers", MODEL, Account, True),
-    "following": ("following", MODEL, Account, True),
+    "account": ("account", MODEL, InstagramProfile, False),
+    "posts": ("posts", MODEL, InstagramPostItem, True),
+    "followers": ("followers", MODEL, InstagramAccountItem, True),
+    "following": ("following", MODEL, InstagramAccountItem, True),
     "email": ("email", MODEL, ContactFindResult, False),
     "ai": ("ai", MODEL, EnrichmentResponseData, False),
-    "similar": ("similar", MODELS, Account, False),
-    "tagged": ("tagged", MODEL, Post, True),
-    "highlights": ("highlights", MODELS, Highlight, False),
-    "about": ("about", MODEL, About, False),
+    "similar": ("similar", MODELS, InstagramAccount, False),
+    "tagged": ("tagged", MODEL, InstagramPostItem, True),
+    "highlights": ("highlights", MODELS, InstagramHighlight, False),
+    "about": ("about", MODEL, InstagramAbout, False),
 }
 InstagramPostMixedResponse._fields = {
     "meta": ("meta", MODEL, V2Meta),
     "errors": ("errors", MODELS, V2PartError),
-    "crawl_jobs": ("jobs", MODELS, V2Job),
+    "crawl_jobs": ("jobs", MODELS, V2JobItem),
 }
 InstagramPostMixedResponse._parts = {
-    "post": ("post", MODEL, Post, False),
-    "comments": ("comments", MODEL, Comment, True),
-    "likers": ("likers", MODELS, Account, False),
+    "post": ("post", MODEL, InstagramPost, False),
+    "comments": ("comments", MODEL, InstagramCommentItem, True),
+    "likers": ("likers", MODELS, InstagramAccount, False),
 }
 InstagramPostResponse._fields = {
     "meta": ("meta", MODEL, V2Meta),
     "errors": ("errors", MODELS, V2PartError),
-    "crawl_jobs": ("jobs", MODELS, V2Job),
+    "crawl_jobs": ("jobs", MODELS, V2JobItem),
 }
 InstagramPostResponse._parts = {
-    "post": ("post", MODEL, Post, False),
-    "comments": ("comments", MODEL, Comment, True),
-    "likers": ("likers", MODELS, Account, False),
+    "post": ("post", MODEL, InstagramPost, False),
+    "comments": ("comments", MODEL, InstagramCommentItem, True),
+    "likers": ("likers", MODELS, InstagramAccount, False),
 }
 InstagramPostRawResponse._fields = {
     "meta": ("meta", MODEL, V2Meta),
     "errors": ("errors", MODELS, V2PartError),
-    "crawl_jobs": ("jobs", MODELS, V2Job),
+    "crawl_jobs": ("jobs", MODELS, V2JobItem),
 }
 InstagramPostRawResponse._parts = {
-    "post": ("post", MODEL, Post, False),
-    "comments": ("comments", MODEL, Comment, True),
-    "likers": ("likers", MODELS, Account, False),
+    "post": ("post", MODEL, InstagramPost, False),
+    "comments": ("comments", MODEL, InstagramCommentItem, True),
+    "likers": ("likers", MODELS, InstagramAccount, False),
 }
 TikTokCreatorMixedResponse._fields = {
     "meta": ("meta", MODEL, V2Meta),
     "errors": ("errors", MODELS, V2PartError),
-    "crawl_jobs": ("jobs", MODELS, V2Job),
+    "crawl_jobs": ("jobs", MODELS, V2JobItem),
 }
 TikTokCreatorMixedResponse._parts = {
-    "account": ("account", MODEL, Profile, False),
-    "posts": ("posts", MODEL, Post, True),
-    "followers": ("followers", MODEL, Account, True),
-    "following": ("following", MODEL, Account, True),
+    "account": ("account", MODEL, TikTokCreator, False),
+    "posts": ("posts", MODEL, TikTokVideoItem, True),
+    "followers": ("followers", MODEL, TikTokListedAccountItem, True),
+    "following": ("following", MODEL, TikTokListedAccountItem, True),
     "email": ("email", MODEL, ContactFindResult, False),
-    "playlists": ("playlists", MODELS, Playlist, False),
+    "playlists": ("playlists", MODELS, TikTokPlaylist, False),
 }
 TikTokCreatorResponse._fields = {
     "meta": ("meta", MODEL, V2Meta),
     "errors": ("errors", MODELS, V2PartError),
-    "crawl_jobs": ("jobs", MODELS, V2Job),
+    "crawl_jobs": ("jobs", MODELS, V2JobItem),
 }
 TikTokCreatorResponse._parts = {
-    "account": ("account", MODEL, Profile, False),
-    "posts": ("posts", MODEL, Post, True),
-    "followers": ("followers", MODEL, Account, True),
-    "following": ("following", MODEL, Account, True),
+    "account": ("account", MODEL, TikTokCreator, False),
+    "posts": ("posts", MODEL, TikTokVideoItem, True),
+    "followers": ("followers", MODEL, TikTokListedAccountItem, True),
+    "following": ("following", MODEL, TikTokListedAccountItem, True),
     "email": ("email", MODEL, ContactFindResult, False),
-    "playlists": ("playlists", MODELS, Playlist, False),
+    "playlists": ("playlists", MODELS, TikTokPlaylist, False),
 }
 TikTokCreatorRawResponse._fields = {
     "meta": ("meta", MODEL, V2Meta),
     "errors": ("errors", MODELS, V2PartError),
-    "crawl_jobs": ("jobs", MODELS, V2Job),
+    "crawl_jobs": ("jobs", MODELS, V2JobItem),
 }
 TikTokCreatorRawResponse._parts = {
-    "account": ("account", MODEL, Profile, False),
-    "posts": ("posts", MODEL, Post, True),
-    "followers": ("followers", MODEL, Account, True),
-    "following": ("following", MODEL, Account, True),
+    "account": ("account", MODEL, TikTokCreator, False),
+    "posts": ("posts", MODEL, TikTokVideoItem, True),
+    "followers": ("followers", MODEL, TikTokListedAccountItem, True),
+    "following": ("following", MODEL, TikTokListedAccountItem, True),
     "email": ("email", MODEL, ContactFindResult, False),
-    "playlists": ("playlists", MODELS, Playlist, False),
+    "playlists": ("playlists", MODELS, TikTokPlaylist, False),
 }
 TikTokPostMixedResponse._fields = {
     "meta": ("meta", MODEL, V2Meta),
     "errors": ("errors", MODELS, V2PartError),
-    "crawl_jobs": ("jobs", MODELS, V2Job),
+    "crawl_jobs": ("jobs", MODELS, V2JobItem),
 }
 TikTokPostMixedResponse._parts = {
-    "post": ("post", MODEL, Post, False),
-    "comments": ("comments", MODEL, Comment, True),
-    "transcript": ("transcript", MODEL, Transcript, False),
-    "related": ("related", MODELS, Post, False),
+    "post": ("post", MODEL, TikTokVideo, False),
+    "comments": ("comments", MODEL, TikTokCommentItem, True),
+    "transcript": ("transcript", MODEL, TikTokTranscript, False),
+    "related": ("related", MODELS, TikTokVideo, False),
 }
 TikTokPostResponse._fields = {
     "meta": ("meta", MODEL, V2Meta),
     "errors": ("errors", MODELS, V2PartError),
-    "crawl_jobs": ("jobs", MODELS, V2Job),
+    "crawl_jobs": ("jobs", MODELS, V2JobItem),
 }
 TikTokPostResponse._parts = {
-    "post": ("post", MODEL, Post, False),
-    "comments": ("comments", MODEL, Comment, True),
-    "transcript": ("transcript", MODEL, Transcript, False),
-    "related": ("related", MODELS, Post, False),
+    "post": ("post", MODEL, TikTokVideo, False),
+    "comments": ("comments", MODEL, TikTokCommentItem, True),
+    "transcript": ("transcript", MODEL, TikTokTranscript, False),
+    "related": ("related", MODELS, TikTokVideo, False),
 }
 TikTokPostRawResponse._fields = {
     "meta": ("meta", MODEL, V2Meta),
     "errors": ("errors", MODELS, V2PartError),
-    "crawl_jobs": ("jobs", MODELS, V2Job),
+    "crawl_jobs": ("jobs", MODELS, V2JobItem),
 }
 TikTokPostRawResponse._parts = {
-    "post": ("post", MODEL, Post, False),
-    "comments": ("comments", MODEL, Comment, True),
-    "transcript": ("transcript", MODEL, Transcript, False),
-    "related": ("related", MODELS, Post, False),
+    "post": ("post", MODEL, TikTokVideo, False),
+    "comments": ("comments", MODEL, TikTokCommentItem, True),
+    "transcript": ("transcript", MODEL, TikTokTranscript, False),
+    "related": ("related", MODELS, TikTokVideo, False),
 }
 YouTubeCreatorMixedResponse._fields = {
     "meta": ("meta", MODEL, V2Meta),
     "errors": ("errors", MODELS, V2PartError),
-    "crawl_jobs": ("jobs", MODELS, V2Job),
+    "crawl_jobs": ("jobs", MODELS, V2JobItem),
 }
 YouTubeCreatorMixedResponse._parts = {
-    "account": ("account", MODEL, Profile, False),
-    "posts": ("posts", MODEL, Post, True),
-    "shorts": ("shorts", MODEL, Post, True),
-    "lives": ("lives", MODEL, Post, True),
+    "account": ("account", MODEL, YouTubeChannel, False),
+    "posts": ("posts", MODEL, YouTubeVideoItem, True),
+    "shorts": ("shorts", MODEL, YouTubeVideoItem, True),
+    "lives": ("lives", MODEL, YouTubeVideoItem, True),
     "email": ("email", MODEL, ContactFindResult, False),
-    "playlists": ("playlists", MODEL, YouTubePlaylist, True),
+    "playlists": ("playlists", MODEL, YouTubeListedPlaylistItem, True),
 }
 YouTubeCreatorResponse._fields = {
     "meta": ("meta", MODEL, V2Meta),
     "errors": ("errors", MODELS, V2PartError),
-    "crawl_jobs": ("jobs", MODELS, V2Job),
+    "crawl_jobs": ("jobs", MODELS, V2JobItem),
 }
 YouTubeCreatorResponse._parts = {
-    "account": ("account", MODEL, Profile, False),
-    "posts": ("posts", MODEL, Post, True),
-    "shorts": ("shorts", MODEL, Post, True),
-    "lives": ("lives", MODEL, Post, True),
+    "account": ("account", MODEL, YouTubeChannel, False),
+    "posts": ("posts", MODEL, YouTubeVideoItem, True),
+    "shorts": ("shorts", MODEL, YouTubeVideoItem, True),
+    "lives": ("lives", MODEL, YouTubeVideoItem, True),
     "email": ("email", MODEL, ContactFindResult, False),
-    "playlists": ("playlists", MODEL, YouTubePlaylist, True),
+    "playlists": ("playlists", MODEL, YouTubeListedPlaylistItem, True),
 }
 YouTubeCreatorRawResponse._fields = {
     "meta": ("meta", MODEL, V2Meta),
     "errors": ("errors", MODELS, V2PartError),
-    "crawl_jobs": ("jobs", MODELS, V2Job),
+    "crawl_jobs": ("jobs", MODELS, V2JobItem),
 }
 YouTubeCreatorRawResponse._parts = {
-    "account": ("account", MODEL, Profile, False),
-    "posts": ("posts", MODEL, Post, True),
-    "shorts": ("shorts", MODEL, Post, True),
-    "lives": ("lives", MODEL, Post, True),
+    "account": ("account", MODEL, YouTubeChannel, False),
+    "posts": ("posts", MODEL, YouTubeVideoItem, True),
+    "shorts": ("shorts", MODEL, YouTubeVideoItem, True),
+    "lives": ("lives", MODEL, YouTubeVideoItem, True),
     "email": ("email", MODEL, ContactFindResult, False),
-    "playlists": ("playlists", MODEL, YouTubePlaylist, True),
+    "playlists": ("playlists", MODEL, YouTubeListedPlaylistItem, True),
 }
 YouTubePostMixedResponse._fields = {
     "meta": ("meta", MODEL, V2Meta),
     "errors": ("errors", MODELS, V2PartError),
-    "crawl_jobs": ("jobs", MODELS, V2Job),
+    "crawl_jobs": ("jobs", MODELS, V2JobItem),
 }
 YouTubePostMixedResponse._parts = {
-    "post": ("post", MODEL, Post, False),
-    "comments": ("comments", MODEL, Comment, True),
-    "transcript": ("transcript", MODEL, YouTubeTranscript, False),
-    "sponsors": ("sponsors", MODEL, YouTubeSponsors, False),
+    "post": ("post", MODEL, YouTubeVideo, False),
+    "comments": ("comments", MODEL, YouTubeCommentItem, True),
+    "transcript": ("transcript", MODEL, YouTubeVideoTranscript, False),
+    "sponsors": ("sponsors", MODEL, YouTubeVideoSponsors, False),
 }
 YouTubePostResponse._fields = {
     "meta": ("meta", MODEL, V2Meta),
     "errors": ("errors", MODELS, V2PartError),
-    "crawl_jobs": ("jobs", MODELS, V2Job),
+    "crawl_jobs": ("jobs", MODELS, V2JobItem),
 }
 YouTubePostResponse._parts = {
-    "post": ("post", MODEL, Post, False),
-    "comments": ("comments", MODEL, Comment, True),
-    "transcript": ("transcript", MODEL, YouTubeTranscript, False),
-    "sponsors": ("sponsors", MODEL, YouTubeSponsors, False),
+    "post": ("post", MODEL, YouTubeVideo, False),
+    "comments": ("comments", MODEL, YouTubeCommentItem, True),
+    "transcript": ("transcript", MODEL, YouTubeVideoTranscript, False),
+    "sponsors": ("sponsors", MODEL, YouTubeVideoSponsors, False),
 }
 YouTubePostRawResponse._fields = {
     "meta": ("meta", MODEL, V2Meta),
     "errors": ("errors", MODELS, V2PartError),
-    "crawl_jobs": ("jobs", MODELS, V2Job),
+    "crawl_jobs": ("jobs", MODELS, V2JobItem),
 }
 YouTubePostRawResponse._parts = {
-    "post": ("post", MODEL, Post, False),
-    "comments": ("comments", MODEL, Comment, True),
-    "transcript": ("transcript", MODEL, YouTubeTranscript, False),
-    "sponsors": ("sponsors", MODEL, YouTubeSponsors, False),
+    "post": ("post", MODEL, YouTubeVideo, False),
+    "comments": ("comments", MODEL, YouTubeCommentItem, True),
+    "transcript": ("transcript", MODEL, YouTubeVideoTranscript, False),
+    "sponsors": ("sponsors", MODEL, YouTubeVideoSponsors, False),
 }
 MetaAdsAdvertiserMixedResponse._fields = {
     "meta": ("meta", MODEL, V2Meta),
     "errors": ("errors", MODELS, V2PartError),
-    "crawl_jobs": ("jobs", MODELS, V2Job),
+    "crawl_jobs": ("jobs", MODELS, V2JobItem),
 }
 MetaAdsAdvertiserMixedResponse._parts = {
-    "advertiser": ("advertiser", MODEL, Account, False),
-    "ads": ("ads", MODEL, Post, True),
+    "advertiser": ("advertiser", MODEL, MetaAdvertiser, False),
+    "ads": ("ads", MODEL, MetaAdItem, True),
 }
 MetaAdsAdvertiserResponse._fields = {
     "meta": ("meta", MODEL, V2Meta),
     "errors": ("errors", MODELS, V2PartError),
-    "crawl_jobs": ("jobs", MODELS, V2Job),
+    "crawl_jobs": ("jobs", MODELS, V2JobItem),
 }
 MetaAdsAdvertiserResponse._parts = {
-    "advertiser": ("advertiser", MODEL, Account, False),
-    "ads": ("ads", MODEL, Post, True),
+    "advertiser": ("advertiser", MODEL, MetaAdvertiser, False),
+    "ads": ("ads", MODEL, MetaAdItem, True),
 }
 MetaAdsAdvertiserRawResponse._fields = {
     "meta": ("meta", MODEL, V2Meta),
     "errors": ("errors", MODELS, V2PartError),
-    "crawl_jobs": ("jobs", MODELS, V2Job),
+    "crawl_jobs": ("jobs", MODELS, V2JobItem),
 }
 MetaAdsAdvertiserRawResponse._parts = {
-    "advertiser": ("advertiser", MODEL, Account, False),
-    "ads": ("ads", MODEL, Post, True),
+    "advertiser": ("advertiser", MODEL, MetaAdvertiser, False),
+    "ads": ("ads", MODEL, MetaAdItem, True),
 }
-MetaAdsAdMixedResponse._fields = {"meta": ("meta", MODEL, V2Meta), "errors": ("errors", MODELS, V2PartError)}
-MetaAdsAdMixedResponse._parts = {"ad": ("ad", MODEL, Post, False)}
 MetaAdsAdResponse._fields = {"meta": ("meta", MODEL, V2Meta), "errors": ("errors", MODELS, V2PartError)}
-MetaAdsAdResponse._parts = {"ad": ("ad", MODEL, Post, False)}
-MetaAdsAdRawResponse._fields = {"meta": ("meta", MODEL, V2Meta), "errors": ("errors", MODELS, V2PartError)}
-MetaAdsAdRawResponse._parts = {"ad": ("ad", MODEL, Post, False)}
+MetaAdsAdResponse._parts = {"ad": ("ad", MODEL, MetaAd, False)}
 LinkedInPersonResponse._fields = {"meta": ("meta", MODEL, V2Meta), "errors": ("errors", MODELS, V2PartError)}
 LinkedInPersonResponse._parts = {"profile": ("profile", MODEL, LinkedInMember, False)}
 LinkedInCompanyResponse._fields = {
     "meta": ("meta", MODEL, V2Meta),
     "errors": ("errors", MODELS, V2PartError),
-    "crawl_jobs": ("jobs", MODELS, V2Job),
+    "crawl_jobs": ("jobs", MODELS, V2JobItem),
 }
 LinkedInCompanyResponse._parts = {
     "account": ("account", MODEL, LinkedInCompany, False),
     "posts": ("posts", MODEL, LinkedInCompanyFeed, False),
-    "jobs": ("jobs", MODEL, LinkedInListedJobPosting, True),
+    "jobs": ("jobs", MODEL, LinkedInListedJobPostingItem, True),
     "job_count": ("job_count", MODEL, LinkedInOpenJobs, False),
-    "ads": ("ads", MODEL, LinkedInAdLibraryAd, True),
+    "ads": ("ads", MODEL, LinkedInAdLibraryAdItem, True),
+    "people": ("people", MODEL, LinkedInCompanyPersonItem, True),
 }
 LinkedInPostResponse._fields = {"meta": ("meta", MODEL, V2Meta), "errors": ("errors", MODELS, V2PartError)}
 LinkedInPostResponse._parts = {
@@ -2904,9 +4611,16 @@ LinkedInPostResponse._parts = {
 LinkedInJobResponse._fields = {"meta": ("meta", MODEL, V2Meta), "errors": ("errors", MODELS, V2PartError)}
 LinkedInJobResponse._parts = {"job": ("job", MODEL, LinkedInJobPosting, False)}
 XiaohongshuCreatorResponse._fields = {"meta": ("meta", MODEL, V2Meta), "errors": ("errors", MODELS, V2PartError)}
-XiaohongshuCreatorResponse._parts = {"account": ("account", MODEL, Profile, False)}
-XiaohongshuNoteResponse._fields = {"meta": ("meta", MODEL, V2Meta), "errors": ("errors", MODELS, V2PartError)}
-XiaohongshuNoteResponse._parts = {"note": ("note", MODEL, Post, False)}
+XiaohongshuCreatorResponse._parts = {"account": ("account", MODEL, XiaohongshuCreator, False)}
+XiaohongshuNoteResponse._fields = {
+    "meta": ("meta", MODEL, V2Meta),
+    "errors": ("errors", MODELS, V2PartError),
+    "crawl_jobs": ("jobs", MODELS, V2JobItem),
+}
+XiaohongshuNoteResponse._parts = {
+    "note": ("note", MODEL, XiaohongshuNote, False),
+    "comments": ("comments", MODEL, XiaohongshuCommentItem, True),
+}
 
 
 _INSTAGRAM_CREATOR: Subject[InstagramCreatorResponse] = Subject(
@@ -2915,6 +4629,7 @@ _INSTAGRAM_CREATOR: Subject[InstagramCreatorResponse] = Subject(
     (
         "handle",
         "url",
+        "user_id",
     ),
     (
         Part("account", raw=True, cached=True, settings=("post_count",)),
@@ -2949,6 +4664,7 @@ _INSTAGRAM_POST: Subject[InstagramPostResponse] = Subject(
     (
         "url",
         "shortcode",
+        "media_id",
     ),
     (
         Part("post", cached=True),
@@ -2970,6 +4686,7 @@ _TIK_TOK_CREATOR: Subject[TikTokCreatorResponse] = Subject(
         "handle",
         "url",
         "sec_uid",
+        "user_id",
     ),
     (
         Part("account", cached=True),
@@ -3021,6 +4738,7 @@ _YOU_TUBE_CREATOR: Subject[YouTubeCreatorResponse] = Subject(
     (
         "handle",
         "url",
+        "channel_id",
     ),
     (
         Part("account", raw=True, cached=True),
@@ -3070,8 +4788,10 @@ _META_ADS_ADVERTISER: Subject[MetaAdsAdvertiserResponse] = Subject(
     "/v2/meta_ads/advertiser",
     MetaAdsAdvertiserResponse,
     (
-        "name_or_page",
+        "name",
         "url",
+        "handle",
+        "page_id",
     ),
     (
         Part("advertiser", cached=True),
@@ -3091,11 +4811,10 @@ _META_ADS_AD: Subject[MetaAdsAdResponse] = Subject(
     (
         "id",
         "url",
+        "ad_archive_id",
     ),
-    (Part("ad", raw=True, cached=True),),
+    (Part("ad", cached=True),),
     ("ad",),
-    raw_answer=MetaAdsAdRawResponse,
-    mixed_answer=MetaAdsAdMixedResponse,
 )
 
 _LINKED_IN_PERSON: Subject[LinkedInPersonResponse] = Subject(
@@ -3122,6 +4841,7 @@ _LINKED_IN_COMPANY: Subject[LinkedInCompanyResponse] = Subject(
         Part("jobs", paged=True, cached=True),
         Part("job_count", cached=True),
         Part("ads", paged=True, cached=True),
+        Part("people", paged=True, cached=True),
     ),
     (
         "account",
@@ -3160,6 +4880,7 @@ _XIAOHONGSHU_CREATOR: Subject[XiaohongshuCreatorResponse] = Subject(
     (
         "user_id",
         "url",
+        "handle",
     ),
     (Part("account", cached=True),),
     ("account",),
@@ -3172,8 +4893,14 @@ _XIAOHONGSHU_NOTE: Subject[XiaohongshuNoteResponse] = Subject(
         "note_id",
         "url",
     ),
-    (Part("note", cached=True),),
-    ("note",),
+    (
+        Part("note", cached=True),
+        Part("comments", paged=True, cached=True),
+    ),
+    (
+        "note",
+        "comments",
+    ),
 )
 
 
@@ -3225,6 +4952,7 @@ class Instagram:
         handle: Optional[str] = None,
         *,
         url: Optional[str] = None,
+        user_id: Optional[str] = None,
         account: Union[bool, Literal["post_count"], None] = None,
         posts: Union[bool, int, None] = None,
         followers: Union[bool, int, None] = None,
@@ -3263,6 +4991,7 @@ class Instagram:
         handle: Optional[str] = None,
         *,
         url: Optional[str] = None,
+        user_id: Optional[str] = None,
         account: Union[bool, Literal["post_count"], None] = None,
         posts: Union[bool, int, None] = None,
         followers: Union[bool, int, None] = None,
@@ -3301,6 +5030,7 @@ class Instagram:
         handle: Optional[str] = None,
         *,
         url: Optional[str] = None,
+        user_id: Optional[str] = None,
         account: Union[bool, Literal["post_count"], None] = None,
         posts: Union[bool, int, None] = None,
         followers: Union[bool, int, None] = None,
@@ -3342,6 +5072,7 @@ class Instagram:
         handle: Optional[str] = None,
         *,
         url: Optional[str] = None,
+        user_id: Optional[str] = None,
         account: Union[bool, Literal["post_count"], None] = None,
         posts: Union[bool, int, None] = None,
         followers: Union[bool, int, None] = None,
@@ -3382,26 +5113,27 @@ class Instagram:
 
         One Instagram account: pick its details, posts, followers, email, AI profile and more.
 
-        A list part takes a count, such as `posts:200`, and `email:thorough` also reads linked accounts and guessed sites, within about 30 s. `account` answers `posts` null, and `account:post_count` reads the post count too, at its own price.
+        A list part takes a count, such as `posts:200`, and `email:thorough` also reads linked accounts and guessed sites, within about 30 s. `account` answers `posts` null, and `account:post_count` reads the post count too, at its own price. `ai:columns` adds `columns` to the AI profile, one value per creator column such as account kind, is_creator, country, professions and content formats, at the same price.
 
         Name the parts you want as arguments, such as `posts=20`; with none named, the call reads the default parts (account, posts). `include=` takes the same parts as the API's comma list instead.
 
         Args:
             handle: The account's username, the name in its profile link. Type `natgeo`, `@natgeo` or paste `https://www.instagram.com/natgeo/`.
             url: A link instead of `handle`, read the same way.
+            user_id: The account's numeric id
             account: Account details: Name, bio, followers, following, links, category and flags. $0.0005. Takes `account:raw`. Default. True reads it; "post_count" sets how.
-            posts: Posts: The latest posts and reels, newest first, with their counts. $0.17 per 1,000 distinct posts. With no count it reads 20 posts (about 17 s); a call answers up to 297 (about 75 s) and runs a larger count as a job. Takes `posts_since` and `posts_until`. Takes `posts:raw`. Default. True reads its default count, a number reads that many.
+            posts: Posts: The latest posts and reels, newest first, with their counts. $0.166666 per 1,000 distinct posts. With no count it reads 20 posts (about 17 s); a call answers up to 297 (about 75 s) and runs a larger count as a job. Takes `posts_since` and `posts_until`. Takes `posts:raw`. Default. True reads its default count, a number reads that many.
             followers: Followers: The accounts that follow it. Instagram lists about 50 followers of a large account and all of a smaller one. $0.50 per 1,000 distinct followers. With no count it reads 50 followers (about 38 s); a call answers up to 483 (about 288 s) and runs a larger count as a job. On a small list, a later page can repeat accounts an earlier page returned. A /v1 call bills every row it returns, repeats included. A v2 call with a count returns and bills each account once, also in the job that reads on after the call. Takes `followers:raw`. True reads its default count, a number reads that many.
             following: Following: The accounts it follows. $0.25 per 1,000 distinct accounts. With no count it reads 50 accounts (about 25 s); a call answers up to 1,081 (about 288 s) and runs a larger count as a job. On a small list, a later page can repeat accounts an earlier page returned. A /v1 call bills every row it returns, repeats included. A v2 call with a count returns and bills each account once, also in the job that reads on after the call. Takes `following:raw`. True reads its default count, a number reads that many.
             email: Email: The best business email we find for the account, from its bio, links and sibling accounts. An answer with no email is not billed. $0.0200. True reads it; "fast" or "thorough" sets how.
             ai: AI profile: Niche, audience, brand fit and a summary, read from cache or made fresh. $0.0500. True reads it.
             similar: Similar accounts: The accounts Instagram suggests next to this one. $0.0001. Takes `similar:raw`. True reads it.
-            tagged: Tagged posts: The posts other accounts tagged it in. $0.72 per 10,000 distinct posts. With no count it reads 20 posts (about 11 s); a call answers up to 693 (about 173 s) and runs a larger count as a job. Takes `tagged:raw`. True reads its default count, a number reads that many.
+            tagged: Tagged posts: The posts other accounts tagged it in. $0.071428 per 1,000 distinct posts. With no count it reads 20 posts (about 11 s); a call answers up to 693 (about 173 s) and runs a larger count as a job. Takes `tagged:raw`. True reads its default count, a number reads that many.
             highlights: Story highlights: The account's story highlights. $0.0001. Takes `highlights:raw`. True reads it.
             about: About this account: Join date, country and former usernames. $0.0100. Takes `about:raw`. True reads it.
             raw: True, or a list of parts, to read those parts as the platform sent them.
-            cached: How old a saved read may be. `live` always reads live, `auto` (default) answers a read saved in the last 24 hours and reads live past that, `cache_only` answers saved reads only. It applies to every part except a raw part, which reads live, and the AI profile, which keeps its own saved profile; the email part keeps a find for 21 days under `auto`. `<part>@<cached>` in `include` sets one part apart, such as `posts@live`.
-            files: A comma list of files to save for the included parts: `profile_picture`, `thumbnail`, `image`, `video`. Each item links its saved files under `files`. Leave this parameter out to use the platform links instead.
+            cached: How old a saved read may be. `live` always reads live, `auto` (default) answers a read saved in the last 24 hours and reads live past that, `cache_only` answers saved reads only. Under `auto`, when the account part’s live read cannot finish, it answers the newest record we stored of any age, with that record’s `fetched_at`, the failure in `live_error` and our last store time in `stored_at`. It applies to every part, the AI profile too. A raw part answers the saved copy of what the network sent, under the same rule, and the email part keeps a find for 21 days under `auto`. `<part>@<cached>` in `include` sets one part apart, such as `posts@live`.
+            files: A comma list of files to save for the included parts: `profile_picture`, `thumbnail`, `image`, `video`. Each item links its saved files under `files`. Each saved file’s link stops working at the Unix time in its `e` parameter, so download the files you keep. Leave this parameter out to use the platform links instead.
             cursor: The `next_cursor` of an earlier answer, with `include` naming that one list.
             posts_since: Keep `posts` to items on or after this date: `2025-09-01` or an RFC3339 time with a zone. The read ends at the count or this date, whichever it reaches first.
             posts_until: Keep `posts` to items on or before this date; `2025-09-30` covers that whole day in UTC.
@@ -3410,7 +5142,7 @@ class Instagram:
         """
         return self._client._subject(
             _INSTAGRAM_CREATOR,
-            {"handle": handle, "url": url},
+            {"handle": handle, "url": url, "user_id": user_id},
             {
                 "account": account,
                 "posts": posts,
@@ -3442,6 +5174,7 @@ class Instagram:
         include: None = None,
         *,
         url: Optional[str] = None,
+        user_id: Optional[str] = None,
         posts: Union[bool, int, None] = None,
         followers: Union[bool, int, None] = None,
         following: Union[bool, int, None] = None,
@@ -3464,7 +5197,7 @@ class Instagram:
         ] = None,
         posts_since: Union[str, date, datetime, None] = None,
         posts_until: Union[str, date, datetime, None] = None,
-    ) -> Iterator[Union[Post, Account]]: ...
+    ) -> Iterator[Union[InstagramPostItem, InstagramAccountItem]]: ...
     @overload
     def creator_items(
         self,
@@ -3472,6 +5205,7 @@ class Instagram:
         include: None = None,
         *,
         url: Optional[str] = None,
+        user_id: Optional[str] = None,
         posts: Union[bool, int, None] = None,
         followers: Union[bool, int, None] = None,
         following: Union[bool, int, None] = None,
@@ -3502,6 +5236,7 @@ class Instagram:
         include: Optional[str] = None,
         *,
         url: Optional[str] = None,
+        user_id: Optional[str] = None,
         posts: Union[bool, int, None] = None,
         followers: Union[bool, int, None] = None,
         following: Union[bool, int, None] = None,
@@ -3524,13 +5259,14 @@ class Instagram:
         ] = None,
         posts_since: Union[str, date, datetime, None] = None,
         posts_until: Union[str, date, datetime, None] = None,
-    ) -> Iterator[Union[Union[Post, Account], Dict[str, Any]]]: ...
+    ) -> Iterator[Union[Union[InstagramPostItem, InstagramAccountItem], Dict[str, Any]]]: ...
     def creator_items(
         self,
         handle: Optional[str] = None,
         include: Optional[str] = None,
         *,
         url: Optional[str] = None,
+        user_id: Optional[str] = None,
         posts: Union[bool, int, None] = None,
         followers: Union[bool, int, None] = None,
         following: Union[bool, int, None] = None,
@@ -3553,11 +5289,11 @@ class Instagram:
         ] = None,
         posts_since: Union[str, date, datetime, None] = None,
         posts_until: Union[str, date, datetime, None] = None,
-    ) -> Iterator[Union[Union[Post, Account], Dict[str, Any]]]:
+    ) -> Iterator[Union[Union[InstagramPostItem, InstagramAccountItem], Dict[str, Any]]]:
         """Yield each item of one list part of `creator`, such as `creator_items(..., posts=200)` or the API's string `"posts:200"`, across as many calls as it needs, until the list ends. Stop the loop when you have enough. A count past what one call answers runs as a crawl job, which raises; read it with `jobs.results`."""
         return self._client._subject_items(
             _INSTAGRAM_CREATOR,
-            {"handle": handle, "url": url},
+            {"handle": handle, "url": url, "user_id": user_id},
             {"posts": posts, "followers": followers, "following": following, "tagged": tagged},
             {
                 "include": include,
@@ -3575,6 +5311,7 @@ class Instagram:
         url: Optional[str] = None,
         *,
         shortcode: Optional[str] = None,
+        media_id: Optional[str] = None,
         post: Optional[bool] = None,
         comments: Union[bool, int, None] = None,
         likers: Optional[bool] = None,
@@ -3599,6 +5336,7 @@ class Instagram:
         url: Optional[str] = None,
         *,
         shortcode: Optional[str] = None,
+        media_id: Optional[str] = None,
         post: Optional[bool] = None,
         comments: Union[bool, int, None] = None,
         likers: Optional[bool] = None,
@@ -3623,6 +5361,7 @@ class Instagram:
         url: Optional[str] = None,
         *,
         shortcode: Optional[str] = None,
+        media_id: Optional[str] = None,
         post: Optional[bool] = None,
         comments: Union[bool, int, None] = None,
         likers: Optional[bool] = None,
@@ -3646,6 +5385,7 @@ class Instagram:
         url: Optional[str] = None,
         *,
         shortcode: Optional[str] = None,
+        media_id: Optional[str] = None,
         post: Optional[bool] = None,
         comments: Union[bool, int, None] = None,
         likers: Optional[bool] = None,
@@ -3674,13 +5414,14 @@ class Instagram:
 
         Args:
             url: The post or reel to read. Paste its link, such as `https://www.instagram.com/reel/DWl4ib2DhCY/`, or type its shortcode `DWl4ib2DhCY`, the code after /p/ or /reel/.
-            shortcode: The post's shortcode, the code after /p/ or /reel/ in its link, such as `DWl4ib2DhCY`.
+            shortcode: Post shortcode, the X in instagram.com/p/X/
+            media_id: The post's numeric media id
             post: Post details: Caption, counts, media and author. $0.0009. Default. True reads it.
-            comments: Comments: Its comments. $0.38 per 100,000 distinct comments. With no count it reads 20 comments (about 7 s); a call answers up to 1,577 (about 289 s) and runs a larger count as a job. Takes `comments_since` and `comments_until`. Takes `comments:raw`. Default. True reads its default count, a number reads that many.
+            comments: Comments: Its comments. $0.03718 per 10,000 distinct comments. With no count it reads 20 comments (about 7 s); a call answers up to 1,577 (about 289 s) and runs a larger count as a job. Takes `comments_since` and `comments_until`. Takes `comments:raw`. Default. True reads its default count, a number reads that many.
             likers: Likers: The accounts that liked the post. $0.0100. Takes `likers:raw`. True reads it.
             raw: True, or a list of parts, to read those parts as the platform sent them.
-            cached: How old a saved read may be. `live` always reads live, `auto` (default) answers a read saved in the last 24 hours and reads live past that, `cache_only` answers saved reads only. It applies to every part except a raw part, which reads live, and the AI profile, which keeps its own saved profile; the email part keeps a find for 21 days under `auto`. `<part>@<cached>` in `include` sets one part apart, such as `posts@live`.
-            files: A comma list of files to save for the included parts: `thumbnail`, `image`, `video`. Each item links its saved files under `files`. Leave this parameter out to use the platform links instead.
+            cached: How old a saved read may be. `live` always reads live, `auto` (default) answers a read saved in the last 24 hours and reads live past that, `cache_only` answers saved reads only. Under `auto`, when the account part’s live read cannot finish, it answers the newest record we stored of any age, with that record’s `fetched_at`, the failure in `live_error` and our last store time in `stored_at`. It applies to every part, the AI profile too. A raw part answers the saved copy of what the network sent, under the same rule, and the email part keeps a find for 21 days under `auto`. `<part>@<cached>` in `include` sets one part apart, such as `posts@live`.
+            files: A comma list of files to save for the included parts: `thumbnail`, `image`, `video`. Each item links its saved files under `files`. Each saved file’s link stops working at the Unix time in its `e` parameter, so download the files you keep. Leave this parameter out to use the platform links instead.
             cursor: The `next_cursor` of an earlier answer, with `include` naming that one list.
             comments_since: Keep `comments` to items on or after this date: `2025-09-01` or an RFC3339 time with a zone. The read ends at the count or this date, whichever it reaches first.
             comments_until: Keep `comments` to items on or before this date; `2025-09-30` covers that whole day in UTC.
@@ -3689,7 +5430,7 @@ class Instagram:
         """
         return self._client._subject(
             _INSTAGRAM_POST,
-            {"url": url, "shortcode": shortcode},
+            {"url": url, "shortcode": shortcode, "media_id": media_id},
             {"post": post, "comments": comments, "likers": likers},
             {
                 "include": include,
@@ -3710,6 +5451,7 @@ class Instagram:
         include: None = None,
         *,
         shortcode: Optional[str] = None,
+        media_id: Optional[str] = None,
         comments: Union[bool, int, None] = None,
         raw: Literal[False, None] = None,
         cached: Union[
@@ -3722,7 +5464,7 @@ class Instagram:
         ] = None,
         comments_since: Union[str, date, datetime, None] = None,
         comments_until: Union[str, date, datetime, None] = None,
-    ) -> Iterator[Comment]: ...
+    ) -> Iterator[InstagramCommentItem]: ...
     @overload
     def post_items(
         self,
@@ -3730,6 +5472,7 @@ class Instagram:
         include: None = None,
         *,
         shortcode: Optional[str] = None,
+        media_id: Optional[str] = None,
         comments: Union[bool, int, None] = None,
         raw: Literal[True],
         cached: Union[
@@ -3750,6 +5493,7 @@ class Instagram:
         include: Optional[str] = None,
         *,
         shortcode: Optional[str] = None,
+        media_id: Optional[str] = None,
         comments: Union[bool, int, None] = None,
         raw: Union[bool, Sequence[Literal["comments"]], None] = None,
         cached: Union[
@@ -3762,13 +5506,14 @@ class Instagram:
         ] = None,
         comments_since: Union[str, date, datetime, None] = None,
         comments_until: Union[str, date, datetime, None] = None,
-    ) -> Iterator[Union[Comment, Dict[str, Any]]]: ...
+    ) -> Iterator[Union[InstagramCommentItem, Dict[str, Any]]]: ...
     def post_items(
         self,
         url: Optional[str] = None,
         include: Optional[str] = None,
         *,
         shortcode: Optional[str] = None,
+        media_id: Optional[str] = None,
         comments: Union[bool, int, None] = None,
         raw: Union[bool, Sequence[Literal["comments"]], None] = None,
         cached: Union[
@@ -3781,11 +5526,11 @@ class Instagram:
         ] = None,
         comments_since: Union[str, date, datetime, None] = None,
         comments_until: Union[str, date, datetime, None] = None,
-    ) -> Iterator[Union[Comment, Dict[str, Any]]]:
+    ) -> Iterator[Union[InstagramCommentItem, Dict[str, Any]]]:
         """Yield each item of one list part of `post`, such as `post_items(..., comments=200)` or the API's string `"comments:200"`, across as many calls as it needs, until the list ends. Stop the loop when you have enough. A count past what one call answers runs as a crawl job, which raises; read it with `jobs.results`."""
         return self._client._subject_items(
             _INSTAGRAM_POST,
-            {"url": url, "shortcode": shortcode},
+            {"url": url, "shortcode": shortcode, "media_id": media_id},
             {"comments": comments},
             {
                 "include": include,
@@ -3809,6 +5554,7 @@ class TikTok:
         *,
         url: Optional[str] = None,
         sec_uid: Optional[str] = None,
+        user_id: Optional[str] = None,
         account: Optional[bool] = None,
         posts: Union[bool, int, None] = None,
         followers: Union[bool, int, None] = None,
@@ -3842,6 +5588,7 @@ class TikTok:
         *,
         url: Optional[str] = None,
         sec_uid: Optional[str] = None,
+        user_id: Optional[str] = None,
         account: Optional[bool] = None,
         posts: Union[bool, int, None] = None,
         followers: Union[bool, int, None] = None,
@@ -3875,6 +5622,7 @@ class TikTok:
         *,
         url: Optional[str] = None,
         sec_uid: Optional[str] = None,
+        user_id: Optional[str] = None,
         account: Optional[bool] = None,
         posts: Union[bool, int, None] = None,
         followers: Union[bool, int, None] = None,
@@ -3907,6 +5655,7 @@ class TikTok:
         *,
         url: Optional[str] = None,
         sec_uid: Optional[str] = None,
+        user_id: Optional[str] = None,
         account: Optional[bool] = None,
         posts: Union[bool, int, None] = None,
         followers: Union[bool, int, None] = None,
@@ -3944,16 +5693,17 @@ class TikTok:
         Args:
             handle: The account's username, the name in its profile link. Type `haileybieber`, `@haileybieber` or paste `https://www.tiktok.com/@haileybieber`.
             url: A link instead of `handle`, read the same way.
-            sec_uid: The account's secUid, as an earlier answer gives it in `extra.sec_uid`. It reads the account from our store, so an account we never read answers 404 `not_stored`.
+            sec_uid: A TikTok secUid, read from our store: 404 not_stored for an account we never read.
+            user_id: A TikTok account's numeric user id, an answer's data.id, read from our store: 404 not_stored for an account we never read.
             account: Account details: Followers, likes, videos count, bio, links and flags. $0.0005. Default. True reads it.
-            posts: Videos: The latest videos, newest first, with their counts. $0.17 per 10,000 distinct videos. With no count it reads 20 videos (about 9 s); a call answers up to 1,190 (about 278 s) and runs a larger count as a job. Takes `posts_since` and `posts_until`. Takes `posts:raw`. Default. True reads its default count, a number reads that many.
-            followers: Followers: The accounts that follow it. $0.30 per 100,000 distinct followers. With no count it reads 50 followers (about 5 s); a call answers up to 4,020 (about 290 s) and runs a larger count as a job. Takes `followers:raw`. True reads its default count, a number reads that many.
-            following: Following: The accounts it follows. $0.39 per 100,000 distinct accounts. With no count it reads 50 accounts (about 21 s); a call answers up to 840 (about 286 s) and runs a larger count as a job. Takes `following:raw`. True reads its default count, a number reads that many.
+            posts: Videos: The latest videos, newest first, with their counts. $0.016692 per 1,000 distinct videos. With no count it reads 20 videos (about 9 s); a call answers up to 1,190 (about 278 s) and runs a larger count as a job. Takes `posts_since` and `posts_until`. Takes `posts:raw`. Default. True reads its default count, a number reads that many.
+            followers: Followers: The accounts that follow it. $0.02916 per 10,000 distinct followers. With no count it reads 50 followers (about 5 s); a call answers up to 4,020 (about 290 s) and runs a larger count as a job. Takes `followers:raw`. True reads its default count, a number reads that many.
+            following: Following: The accounts it follows. $0.03888 per 10,000 distinct accounts. With no count it reads 50 accounts (about 21 s); a call answers up to 840 (about 286 s) and runs a larger count as a job. Takes `following:raw`. True reads its default count, a number reads that many.
             email: Email: The best business email we find for the account, from its bio, links and sibling accounts. An answer with no email is not billed. $0.0200. True reads it; "fast" or "thorough" sets how.
             playlists: Playlists: The account's playlists, with each one's video count. $0.0001. Takes `playlists:raw`. True reads it.
             raw: True, or a list of parts, to read those parts as the platform sent them.
-            cached: How old a saved read may be. `live` always reads live, `auto` (default) answers a read saved in the last 24 hours and reads live past that, `cache_only` answers saved reads only. It applies to every part except a raw part, which reads live, and the AI profile, which keeps its own saved profile; the email part keeps a find for 21 days under `auto`. `<part>@<cached>` in `include` sets one part apart, such as `posts@live`.
-            files: A comma list of files to save for the included parts: `profile_picture`, `thumbnail`, `video`. Each item links its saved files under `files`. Leave this parameter out to use the platform links instead.
+            cached: How old a saved read may be. `live` always reads live, `auto` (default) answers a read saved in the last 24 hours and reads live past that, `cache_only` answers saved reads only. Under `auto`, when the account part’s live read cannot finish, it answers the newest record we stored of any age, with that record’s `fetched_at`, the failure in `live_error` and our last store time in `stored_at`. It applies to every part, the AI profile too. A raw part answers the saved copy of what the network sent, under the same rule, and the email part keeps a find for 21 days under `auto`. `<part>@<cached>` in `include` sets one part apart, such as `posts@live`.
+            files: A comma list of files to save for the included parts: `profile_picture`, `thumbnail`, `video`. Each item links its saved files under `files`. Each saved file’s link stops working at the Unix time in its `e` parameter, so download the files you keep. Leave this parameter out to use the platform links instead.
             cursor: The `next_cursor` of an earlier answer, with `include` naming that one list.
             posts_since: Keep `posts` to items on or after this date: `2025-09-01` or an RFC3339 time with a zone. The read ends at the count or this date, whichever it reaches first.
             posts_until: Keep `posts` to items on or before this date; `2025-09-30` covers that whole day in UTC.
@@ -3962,7 +5712,7 @@ class TikTok:
         """
         return self._client._subject(
             _TIK_TOK_CREATOR,
-            {"handle": handle, "url": url, "sec_uid": sec_uid},
+            {"handle": handle, "url": url, "sec_uid": sec_uid, "user_id": user_id},
             {
                 "account": account,
                 "posts": posts,
@@ -3991,6 +5741,7 @@ class TikTok:
         *,
         url: Optional[str] = None,
         sec_uid: Optional[str] = None,
+        user_id: Optional[str] = None,
         posts: Union[bool, int, None] = None,
         followers: Union[bool, int, None] = None,
         following: Union[bool, int, None] = None,
@@ -4010,7 +5761,7 @@ class TikTok:
         ] = None,
         posts_since: Union[str, date, datetime, None] = None,
         posts_until: Union[str, date, datetime, None] = None,
-    ) -> Iterator[Union[Post, Account]]: ...
+    ) -> Iterator[Union[TikTokVideoItem, TikTokListedAccountItem]]: ...
     @overload
     def creator_items(
         self,
@@ -4019,6 +5770,7 @@ class TikTok:
         *,
         url: Optional[str] = None,
         sec_uid: Optional[str] = None,
+        user_id: Optional[str] = None,
         posts: Union[bool, int, None] = None,
         followers: Union[bool, int, None] = None,
         following: Union[bool, int, None] = None,
@@ -4047,6 +5799,7 @@ class TikTok:
         *,
         url: Optional[str] = None,
         sec_uid: Optional[str] = None,
+        user_id: Optional[str] = None,
         posts: Union[bool, int, None] = None,
         followers: Union[bool, int, None] = None,
         following: Union[bool, int, None] = None,
@@ -4066,7 +5819,7 @@ class TikTok:
         ] = None,
         posts_since: Union[str, date, datetime, None] = None,
         posts_until: Union[str, date, datetime, None] = None,
-    ) -> Iterator[Union[Union[Post, Account], Dict[str, Any]]]: ...
+    ) -> Iterator[Union[Union[TikTokVideoItem, TikTokListedAccountItem], Dict[str, Any]]]: ...
     def creator_items(
         self,
         handle: Optional[str] = None,
@@ -4074,6 +5827,7 @@ class TikTok:
         *,
         url: Optional[str] = None,
         sec_uid: Optional[str] = None,
+        user_id: Optional[str] = None,
         posts: Union[bool, int, None] = None,
         followers: Union[bool, int, None] = None,
         following: Union[bool, int, None] = None,
@@ -4093,11 +5847,11 @@ class TikTok:
         ] = None,
         posts_since: Union[str, date, datetime, None] = None,
         posts_until: Union[str, date, datetime, None] = None,
-    ) -> Iterator[Union[Union[Post, Account], Dict[str, Any]]]:
+    ) -> Iterator[Union[Union[TikTokVideoItem, TikTokListedAccountItem], Dict[str, Any]]]:
         """Yield each item of one list part of `creator`, such as `creator_items(..., posts=200)` or the API's string `"posts:200"`, across as many calls as it needs, until the list ends. Stop the loop when you have enough. A count past what one call answers runs as a crawl job, which raises; read it with `jobs.results`."""
         return self._client._subject_items(
             _TIK_TOK_CREATOR,
-            {"handle": handle, "url": url, "sec_uid": sec_uid},
+            {"handle": handle, "url": url, "sec_uid": sec_uid, "user_id": user_id},
             {"posts": posts, "followers": followers, "following": following},
             {
                 "include": include,
@@ -4202,14 +5956,14 @@ class TikTok:
 
         Args:
             url: The video's full link, such as `https://www.tiktok.com/@mrbeast/video/7707741942771191054`. The link names the author the read needs, so open a `vm.tiktok.com` share link in a browser and paste the address it lands on.
-            video_id: The video's id, the number at the end of its link, such as `7707741942771191054`. The read finds its author in our store or on the video's page.
+            video_id: A TikTok video id; a live read finds its author in our store or on the video's page.
             post: Video details: Caption, counts, sound and author. $0.0007. Default. True reads it.
-            comments: Comments: Its comments. $0.57 per 100,000 distinct comments. With no count it reads 20 comments (about 7 s); a call answers up to 1,248 (about 289 s) and runs a larger count as a job. Takes `comments:raw`. Default. True reads its default count, a number reads that many.
+            comments: Comments: Its comments. $0.05637 per 10,000 distinct comments. With no count it reads 20 comments (about 7 s); a call answers up to 1,248 (about 289 s) and runs a larger count as a job. Takes `comments:raw`. Default. True reads its default count, a number reads that many.
             transcript: Transcript: The video's caption track as text, when TikTok has one. $0.0006. True reads it.
             related: Related videos: The videos TikTok shows next to this one. $0.0003. Takes `related:raw`. True reads it.
             raw: True, or a list of parts, to read those parts as the platform sent them.
-            cached: How old a saved read may be. `live` always reads live, `auto` (default) answers a read saved in the last 24 hours and reads live past that, `cache_only` answers saved reads only. It applies to every part except a raw part, which reads live, and the AI profile, which keeps its own saved profile; the email part keeps a find for 21 days under `auto`. `<part>@<cached>` in `include` sets one part apart, such as `posts@live`.
-            files: A comma list of files to save for the included parts: `thumbnail`, `video`. Each item links its saved files under `files`. Leave this parameter out to use the platform links instead.
+            cached: How old a saved read may be. `live` always reads live, `auto` (default) answers a read saved in the last 24 hours and reads live past that, `cache_only` answers saved reads only. Under `auto`, when the account part’s live read cannot finish, it answers the newest record we stored of any age, with that record’s `fetched_at`, the failure in `live_error` and our last store time in `stored_at`. It applies to every part, the AI profile too. A raw part answers the saved copy of what the network sent, under the same rule, and the email part keeps a find for 21 days under `auto`. `<part>@<cached>` in `include` sets one part apart, such as `posts@live`.
+            files: A comma list of files to save for the included parts: `thumbnail`, `video`. Each item links its saved files under `files`. Each saved file’s link stops working at the Unix time in its `e` parameter, so download the files you keep. Leave this parameter out to use the platform links instead.
             cursor: The `next_cursor` of an earlier answer, with `include` naming that one list.
             callback_url: An HTTPS URL that gets one POST when a crawl job this call started ends, with the job and its cost. It applies to each list whose rest runs as a job; a call that starts none ignores it. Send the POST’s Authorization in the `Callback-Authorization` header.
             include: The API's comma list of parts, such as "account,posts:20". Not with part arguments.
@@ -4243,7 +5997,7 @@ class TikTok:
             None,
         ] = None,
         files: Union[Literal["thumbnail", "video"], Sequence[Literal["thumbnail", "video"]], None] = None,
-    ) -> Iterator[Comment]: ...
+    ) -> Iterator[TikTokCommentItem]: ...
     @overload
     def post_items(
         self,
@@ -4275,7 +6029,7 @@ class TikTok:
             None,
         ] = None,
         files: Union[Literal["thumbnail", "video"], Sequence[Literal["thumbnail", "video"]], None] = None,
-    ) -> Iterator[Union[Comment, Dict[str, Any]]]: ...
+    ) -> Iterator[Union[TikTokCommentItem, Dict[str, Any]]]: ...
     def post_items(
         self,
         url: Optional[str] = None,
@@ -4290,7 +6044,7 @@ class TikTok:
             None,
         ] = None,
         files: Union[Literal["thumbnail", "video"], Sequence[Literal["thumbnail", "video"]], None] = None,
-    ) -> Iterator[Union[Comment, Dict[str, Any]]]:
+    ) -> Iterator[Union[TikTokCommentItem, Dict[str, Any]]]:
         """Yield each item of one list part of `post`, such as `post_items(..., comments=200)` or the API's string `"comments:200"`, across as many calls as it needs, until the list ends. Stop the loop when you have enough. A count past what one call answers runs as a crawl job, which raises; read it with `jobs.results`."""
         return self._client._subject_items(
             _TIK_TOK_POST,
@@ -4310,6 +6064,7 @@ class YouTube:
         handle: Optional[str] = None,
         *,
         url: Optional[str] = None,
+        channel_id: Optional[str] = None,
         account: Optional[bool] = None,
         posts: Union[bool, int, None] = None,
         shorts: Union[bool, int, None] = None,
@@ -4340,6 +6095,7 @@ class YouTube:
         handle: Optional[str] = None,
         *,
         url: Optional[str] = None,
+        channel_id: Optional[str] = None,
         account: Optional[bool] = None,
         posts: Union[bool, int, None] = None,
         shorts: Union[bool, int, None] = None,
@@ -4370,6 +6126,7 @@ class YouTube:
         handle: Optional[str] = None,
         *,
         url: Optional[str] = None,
+        channel_id: Optional[str] = None,
         account: Optional[bool] = None,
         posts: Union[bool, int, None] = None,
         shorts: Union[bool, int, None] = None,
@@ -4399,6 +6156,7 @@ class YouTube:
         handle: Optional[str] = None,
         *,
         url: Optional[str] = None,
+        channel_id: Optional[str] = None,
         account: Optional[bool] = None,
         posts: Union[bool, int, None] = None,
         shorts: Union[bool, int, None] = None,
@@ -4434,22 +6192,23 @@ class YouTube:
         Args:
             handle: The channel to read: its @handle, such as `@KathleenLights`, its link, such as `https://www.youtube.com/@KathleenLights`, or its channel id, which starts with `UC`.
             url: A link instead of `handle`, read the same way.
+            channel_id: A channel's UC id.
             account: Channel details: Subscribers, views, description and links. $0.0013. Takes `account:raw`. Default. True reads it.
-            posts: Videos: The latest videos, newest first, with their counts. $0.32 per 10,000 distinct videos. With no count it reads 20 videos (about 6 s); a call answers up to 1,440 (about 288 s) and runs a larger count as a job. Takes `posts:raw`. Default. True reads its default count, a number reads that many.
-            shorts: Shorts: The latest Shorts, newest first. $0.30 per 10,000 distinct Shorts. With no count it reads 20 Shorts (about 20 s); a call answers up to 672 (about 274 s) and runs a larger count as a job. Takes `shorts:raw`. True reads its default count, a number reads that many.
-            lives: Live streams: The latest live streams, newest first. $0.32 per 10,000 distinct streams. With no count it reads 20 streams (about 9 s); a call answers up to 858 (about 288 s) and runs a larger count as a job. Takes `lives:raw`. True reads its default count, a number reads that many.
+            posts: Videos: The latest videos, newest first, with their counts. $0.031565 per 1,000 distinct videos. With no count it reads 20 videos (about 6 s); a call answers up to 1,440 (about 288 s) and runs a larger count as a job. Takes `posts:raw`. Default. True reads its default count, a number reads that many.
+            shorts: Shorts: The latest Shorts, newest first. $0.029602 per 1,000 distinct Shorts. With no count it reads 20 Shorts (about 20 s); a call answers up to 672 (about 274 s) and runs a larger count as a job. Takes `shorts:raw`. True reads its default count, a number reads that many.
+            lives: Live streams: The latest live streams, newest first. $0.031634 per 1,000 distinct streams. With no count it reads 20 streams (about 9 s); a call answers up to 858 (about 288 s) and runs a larger count as a job. Takes `lives:raw`. True reads its default count, a number reads that many.
             email: Email: The best business email we find for the account, from its bio, links and sibling accounts. An answer with no email is not billed. $0.0200. True reads it; "fast" or "thorough" sets how.
-            playlists: Playlists: The channel's playlists. $0.27 per 10,000 distinct playlists. With no count it reads 20 playlists (about 7 s); a call answers up to 1,350 (about 289 s) and runs a larger count as a job. Takes `playlists:raw`. True reads its default count, a number reads that many.
+            playlists: Playlists: The channel's playlists. $0.026392 per 1,000 distinct playlists. With no count it reads 20 playlists (about 7 s); a call answers up to 1,350 (about 289 s) and runs a larger count as a job. Takes `playlists:raw`. True reads its default count, a number reads that many.
             raw: True, or a list of parts, to read those parts as the platform sent them.
-            cached: How old a saved read may be. `live` always reads live, `auto` (default) answers a read saved in the last 24 hours and reads live past that, `cache_only` answers saved reads only. It applies to every part except a raw part, which reads live, and the AI profile, which keeps its own saved profile; the email part keeps a find for 21 days under `auto`. `<part>@<cached>` in `include` sets one part apart, such as `posts@live`.
-            files: A comma list of files to save for the included parts: `profile_picture`, `thumbnail`, `video`. Each item links its saved files under `files`. Leave this parameter out to use the platform links instead.
+            cached: How old a saved read may be. `live` always reads live, `auto` (default) answers a read saved in the last 24 hours and reads live past that, `cache_only` answers saved reads only. Under `auto`, when the account part’s live read cannot finish, it answers the newest record we stored of any age, with that record’s `fetched_at`, the failure in `live_error` and our last store time in `stored_at`. It applies to every part, the AI profile too. A raw part answers the saved copy of what the network sent, under the same rule, and the email part keeps a find for 21 days under `auto`. `<part>@<cached>` in `include` sets one part apart, such as `posts@live`.
+            files: A comma list of files to save for the included parts: `profile_picture`, `thumbnail`, `video`. Each item links its saved files under `files`. Each saved file’s link stops working at the Unix time in its `e` parameter, so download the files you keep. Leave this parameter out to use the platform links instead.
             cursor: The `next_cursor` of an earlier answer, with `include` naming that one list.
             callback_url: An HTTPS URL that gets one POST when a crawl job this call started ends, with the job and its cost. It applies to each list whose rest runs as a job; a call that starts none ignores it. Send the POST’s Authorization in the `Callback-Authorization` header.
             include: The API's comma list of parts, such as "account,posts:20". Not with part arguments.
         """
         return self._client._subject(
             _YOU_TUBE_CREATOR,
-            {"handle": handle, "url": url},
+            {"handle": handle, "url": url, "channel_id": channel_id},
             {
                 "account": account,
                 "posts": posts,
@@ -4475,6 +6234,7 @@ class YouTube:
         include: None = None,
         *,
         url: Optional[str] = None,
+        channel_id: Optional[str] = None,
         posts: Union[bool, int, None] = None,
         shorts: Union[bool, int, None] = None,
         lives: Union[bool, int, None] = None,
@@ -4493,7 +6253,7 @@ class YouTube:
             Sequence[Literal["profile_picture", "thumbnail", "video"]],
             None,
         ] = None,
-    ) -> Iterator[Union[Post, YouTubePlaylist]]: ...
+    ) -> Iterator[Union[YouTubeVideoItem, YouTubeListedPlaylistItem]]: ...
     @overload
     def creator_items(
         self,
@@ -4501,6 +6261,7 @@ class YouTube:
         include: None = None,
         *,
         url: Optional[str] = None,
+        channel_id: Optional[str] = None,
         posts: Union[bool, int, None] = None,
         shorts: Union[bool, int, None] = None,
         lives: Union[bool, int, None] = None,
@@ -4527,6 +6288,7 @@ class YouTube:
         include: Optional[str] = None,
         *,
         url: Optional[str] = None,
+        channel_id: Optional[str] = None,
         posts: Union[bool, int, None] = None,
         shorts: Union[bool, int, None] = None,
         lives: Union[bool, int, None] = None,
@@ -4545,13 +6307,14 @@ class YouTube:
             Sequence[Literal["profile_picture", "thumbnail", "video"]],
             None,
         ] = None,
-    ) -> Iterator[Union[Union[Post, YouTubePlaylist], Dict[str, Any]]]: ...
+    ) -> Iterator[Union[Union[YouTubeVideoItem, YouTubeListedPlaylistItem], Dict[str, Any]]]: ...
     def creator_items(
         self,
         handle: Optional[str] = None,
         include: Optional[str] = None,
         *,
         url: Optional[str] = None,
+        channel_id: Optional[str] = None,
         posts: Union[bool, int, None] = None,
         shorts: Union[bool, int, None] = None,
         lives: Union[bool, int, None] = None,
@@ -4570,11 +6333,11 @@ class YouTube:
             Sequence[Literal["profile_picture", "thumbnail", "video"]],
             None,
         ] = None,
-    ) -> Iterator[Union[Union[Post, YouTubePlaylist], Dict[str, Any]]]:
+    ) -> Iterator[Union[Union[YouTubeVideoItem, YouTubeListedPlaylistItem], Dict[str, Any]]]:
         """Yield each item of one list part of `creator`, such as `creator_items(..., posts=200)` or the API's string `"posts:200"`, across as many calls as it needs, until the list ends. Stop the loop when you have enough. A count past what one call answers runs as a crawl job, which raises; read it with `jobs.results`."""
         return self._client._subject_items(
             _YOU_TUBE_CREATOR,
-            {"handle": handle, "url": url},
+            {"handle": handle, "url": url, "channel_id": channel_id},
             {"posts": posts, "shorts": shorts, "lives": lives, "playlists": playlists},
             {"include": include, "raw": raw, "cached": cached, "files": files},
         )
@@ -4672,14 +6435,14 @@ class YouTube:
 
         Args:
             url: The video to read: its link, such as `https://www.youtube.com/watch?v=6C-xmYnZ_Rc` or a Shorts or youtu.be link, or its 11-character id, the part after `v=`.
-            video_id: The video's 11-character id, the part after `v=` in its link, such as `6C-xmYnZ_Rc`.
+            video_id: An 11-character video id. A video link still reads here, and belongs in url.
             post: Video details: Date, counts, description and duration. $0.0013. Takes `post:raw`. Default. True reads it.
-            comments: Comments: Its top comments. $0.46 per 10,000 distinct comments. With no count it reads 20 comments (about 8 s); a call answers up to 760 (about 284 s) and runs a larger count as a job. Takes `comments:raw`. Default. True reads its default count, a number reads that many.
-            transcript: Transcript: The video's caption track as text, when YouTube has one. $0.0009. Takes `transcript:raw`. True reads it.
+            comments: Comments: Its top comments. $0.045686 per 1,000 distinct comments. With no count it reads 20 comments (about 8 s); a call answers up to 760 (about 284 s) and runs a larger count as a job. Takes `comments:raw`. Default. True reads its default count, a number reads that many.
+            transcript: Transcript: The video's caption track as text, in English or, with no English track, the video's own language. $0.0009. Takes `transcript:raw`. True reads it.
             sponsors: Sponsors: The brands the video promotes, read from its description and captions. $0.0010. Takes `sponsors:raw`. True reads it.
             raw: True, or a list of parts, to read those parts as the platform sent them.
-            cached: How old a saved read may be. `live` always reads live, `auto` (default) answers a read saved in the last 24 hours and reads live past that, `cache_only` answers saved reads only. It applies to every part except a raw part, which reads live, and the AI profile, which keeps its own saved profile; the email part keeps a find for 21 days under `auto`. `<part>@<cached>` in `include` sets one part apart, such as `posts@live`.
-            files: A comma list of files to save for the included parts: `thumbnail`, `video`. Each item links its saved files under `files`. Leave this parameter out to use the platform links instead.
+            cached: How old a saved read may be. `live` always reads live, `auto` (default) answers a read saved in the last 24 hours and reads live past that, `cache_only` answers saved reads only. Under `auto`, when the account part’s live read cannot finish, it answers the newest record we stored of any age, with that record’s `fetched_at`, the failure in `live_error` and our last store time in `stored_at`. It applies to every part, the AI profile too. A raw part answers the saved copy of what the network sent, under the same rule, and the email part keeps a find for 21 days under `auto`. `<part>@<cached>` in `include` sets one part apart, such as `posts@live`.
+            files: A comma list of files to save for the included parts: `thumbnail`, `video`. Each item links its saved files under `files`. Each saved file’s link stops working at the Unix time in its `e` parameter, so download the files you keep. Leave this parameter out to use the platform links instead.
             cursor: The `next_cursor` of an earlier answer, with `include` naming that one list.
             callback_url: An HTTPS URL that gets one POST when a crawl job this call started ends, with the job and its cost. It applies to each list whose rest runs as a job; a call that starts none ignores it. Send the POST’s Authorization in the `Callback-Authorization` header.
             include: The API's comma list of parts, such as "account,posts:20". Not with part arguments.
@@ -4713,7 +6476,7 @@ class YouTube:
             None,
         ] = None,
         files: Union[Literal["thumbnail", "video"], Sequence[Literal["thumbnail", "video"]], None] = None,
-    ) -> Iterator[Comment]: ...
+    ) -> Iterator[YouTubeCommentItem]: ...
     @overload
     def post_items(
         self,
@@ -4745,7 +6508,7 @@ class YouTube:
             None,
         ] = None,
         files: Union[Literal["thumbnail", "video"], Sequence[Literal["thumbnail", "video"]], None] = None,
-    ) -> Iterator[Union[Comment, Dict[str, Any]]]: ...
+    ) -> Iterator[Union[YouTubeCommentItem, Dict[str, Any]]]: ...
     def post_items(
         self,
         url: Optional[str] = None,
@@ -4760,7 +6523,7 @@ class YouTube:
             None,
         ] = None,
         files: Union[Literal["thumbnail", "video"], Sequence[Literal["thumbnail", "video"]], None] = None,
-    ) -> Iterator[Union[Comment, Dict[str, Any]]]:
+    ) -> Iterator[Union[YouTubeCommentItem, Dict[str, Any]]]:
         """Yield each item of one list part of `post`, such as `post_items(..., comments=200)` or the API's string `"comments:200"`, across as many calls as it needs, until the list ends. Stop the loop when you have enough. A count past what one call answers runs as a crawl job, which raises; read it with `jobs.results`."""
         return self._client._subject_items(
             _YOU_TUBE_POST,
@@ -4777,9 +6540,11 @@ class MetaAds:
     @overload
     def advertiser(
         self,
-        name_or_page: Optional[str] = None,
+        name: Optional[str] = None,
         *,
         url: Optional[str] = None,
+        handle: Optional[str] = None,
+        page_id: Optional[str] = None,
         advertiser: Optional[bool] = None,
         ads: Union[bool, int, None] = None,
         raw: Literal[False, None] = None,
@@ -4795,9 +6560,11 @@ class MetaAds:
     @overload
     def advertiser(
         self,
-        name_or_page: Optional[str] = None,
+        name: Optional[str] = None,
         *,
         url: Optional[str] = None,
+        handle: Optional[str] = None,
+        page_id: Optional[str] = None,
         advertiser: Optional[bool] = None,
         ads: Union[bool, int, None] = None,
         raw: Literal[True],
@@ -4813,9 +6580,11 @@ class MetaAds:
     @overload
     def advertiser(
         self,
-        name_or_page: Optional[str] = None,
+        name: Optional[str] = None,
         *,
         url: Optional[str] = None,
+        handle: Optional[str] = None,
+        page_id: Optional[str] = None,
         advertiser: Optional[bool] = None,
         ads: Union[bool, int, None] = None,
         raw: Union[bool, Sequence[Literal["ads"]], None] = None,
@@ -4830,9 +6599,11 @@ class MetaAds:
     ) -> MetaAdsAdvertiserMixedResponse: ...
     def advertiser(
         self,
-        name_or_page: Optional[str] = None,
+        name: Optional[str] = None,
         *,
         url: Optional[str] = None,
+        handle: Optional[str] = None,
+        page_id: Optional[str] = None,
         advertiser: Optional[bool] = None,
         ads: Union[bool, int, None] = None,
         raw: Union[bool, Sequence[Literal["ads"]], None] = None,
@@ -4854,19 +6625,21 @@ class MetaAds:
         Name the parts you want as arguments, such as `posts=20`; with none named, the call reads the default parts (advertiser, ads). `include=` takes the same parts as the API's comma list instead.
 
         Args:
-            name_or_page: The advertiser's brand name, such as `Nike`, its Facebook Page id `15087023444`, or its Ad Library link. A name reads the Page the Ad Library suggests first.
-            url: A link instead of `name_or_page`, read the same way.
+            name: The advertiser's brand name, such as `Nike`, its Facebook Page id `15087023444`, or its Ad Library link. A name reads the Page the Ad Library suggests first.
+            url: A link instead of `name`, read the same way.
+            handle: The advertiser's Page vanity name, as in facebook.com/nike; one read of the Page on facebook.com finds its Page id.
+            page_id: The advertiser's numeric Facebook Page id, as search_companies answers it in id.
             advertiser: Advertiser details: The Page the Ad Library matches best: name, category, Page likes and Page id. $0.0009. Default. True reads it.
-            ads: Their ads: The advertiser's ads, in the Ad Library's order. $0.16 per 1,000 distinct ads. With no count it reads 20 ads (about 16 s); a call answers up to 380 (about 286 s) and runs a larger count as a job. Takes `ads:raw`. Default. True reads its default count, a number reads that many.
+            ads: Their ads: The advertiser's ads, in the Ad Library's order. $0.156062 per 1,000 distinct ads. With no count it reads 20 ads (about 16 s); a call answers up to 380 (about 286 s) and runs a larger count as a job. Takes `ads:raw`. Default. True reads its default count, a number reads that many.
             raw: True, or a list of parts, to read those parts as the platform sent them.
-            cached: How old a saved read may be. `live` always reads live, `auto` (default) answers a read saved in the last 24 hours and reads live past that, `cache_only` answers saved reads only. It applies to every part except a raw part, which reads live, and the AI profile, which keeps its own saved profile; the email part keeps a find for 21 days under `auto`. `<part>@<cached>` in `include` sets one part apart, such as `posts@live`.
+            cached: How old a saved read may be. `live` always reads live, `auto` (default) answers a read saved in the last 24 hours and reads live past that, `cache_only` answers saved reads only. Under `auto`, when the account part’s live read cannot finish, it answers the newest record we stored of any age, with that record’s `fetched_at`, the failure in `live_error` and our last store time in `stored_at`. It applies to every part, the AI profile too. A raw part answers the saved copy of what the network sent, under the same rule, and the email part keeps a find for 21 days under `auto`. `<part>@<cached>` in `include` sets one part apart, such as `posts@live`.
             cursor: The `next_cursor` of an earlier answer, with `include` naming that one list.
             callback_url: An HTTPS URL that gets one POST when a crawl job this call started ends, with the job and its cost. It applies to each list whose rest runs as a job; a call that starts none ignores it. Send the POST’s Authorization in the `Callback-Authorization` header.
             include: The API's comma list of parts, such as "account,posts:20". Not with part arguments.
         """
         return self._client._subject(
             _META_ADS_ADVERTISER,
-            {"name_or_page": name_or_page, "url": url},
+            {"name": name, "url": url, "handle": handle, "page_id": page_id},
             {"advertiser": advertiser, "ads": ads},
             {"include": include, "raw": raw, "cached": cached, "cursor": cursor, "callback_url": callback_url},
         )
@@ -4874,10 +6647,12 @@ class MetaAds:
     @overload
     def advertiser_items(
         self,
-        name_or_page: Optional[str] = None,
+        name: Optional[str] = None,
         include: None = None,
         *,
         url: Optional[str] = None,
+        handle: Optional[str] = None,
+        page_id: Optional[str] = None,
         ads: Union[bool, int, None] = None,
         raw: Literal[False, None] = None,
         cached: Union[
@@ -4885,14 +6660,16 @@ class MetaAds:
             Mapping[Literal["advertiser", "ads"], Literal["live", "auto", "cache_only"]],
             None,
         ] = None,
-    ) -> Iterator[Post]: ...
+    ) -> Iterator[MetaAdItem]: ...
     @overload
     def advertiser_items(
         self,
-        name_or_page: Optional[str] = None,
+        name: Optional[str] = None,
         include: None = None,
         *,
         url: Optional[str] = None,
+        handle: Optional[str] = None,
+        page_id: Optional[str] = None,
         ads: Union[bool, int, None] = None,
         raw: Literal[True],
         cached: Union[
@@ -4904,10 +6681,12 @@ class MetaAds:
     @overload
     def advertiser_items(
         self,
-        name_or_page: Optional[str] = None,
+        name: Optional[str] = None,
         include: Optional[str] = None,
         *,
         url: Optional[str] = None,
+        handle: Optional[str] = None,
+        page_id: Optional[str] = None,
         ads: Union[bool, int, None] = None,
         raw: Union[bool, Sequence[Literal["ads"]], None] = None,
         cached: Union[
@@ -4915,13 +6694,15 @@ class MetaAds:
             Mapping[Literal["advertiser", "ads"], Literal["live", "auto", "cache_only"]],
             None,
         ] = None,
-    ) -> Iterator[Union[Post, Dict[str, Any]]]: ...
+    ) -> Iterator[Union[MetaAdItem, Dict[str, Any]]]: ...
     def advertiser_items(
         self,
-        name_or_page: Optional[str] = None,
+        name: Optional[str] = None,
         include: Optional[str] = None,
         *,
         url: Optional[str] = None,
+        handle: Optional[str] = None,
+        page_id: Optional[str] = None,
         ads: Union[bool, int, None] = None,
         raw: Union[bool, Sequence[Literal["ads"]], None] = None,
         cached: Union[
@@ -4929,82 +6710,46 @@ class MetaAds:
             Mapping[Literal["advertiser", "ads"], Literal["live", "auto", "cache_only"]],
             None,
         ] = None,
-    ) -> Iterator[Union[Post, Dict[str, Any]]]:
+    ) -> Iterator[Union[MetaAdItem, Dict[str, Any]]]:
         """Yield each item of one list part of `advertiser`, such as `advertiser_items(..., ads=200)` or the API's string `"ads:200"`, across as many calls as it needs, until the list ends. Stop the loop when you have enough. A count past what one call answers runs as a crawl job, which raises; read it with `jobs.results`."""
         return self._client._subject_items(
             _META_ADS_ADVERTISER,
-            {"name_or_page": name_or_page, "url": url},
+            {"name": name, "url": url, "handle": handle, "page_id": page_id},
             {"ads": ads},
             {"include": include, "raw": raw, "cached": cached},
         )
 
-    @overload
     def ad(
         self,
         id: Optional[str] = None,
         *,
         url: Optional[str] = None,
+        ad_archive_id: Optional[str] = None,
         ad: Optional[bool] = None,
-        raw: Literal[False, None] = None,
-        cached: Union[
-            Literal["live", "auto", "cache_only"], Mapping[Literal["ad"], Literal["live", "auto", "cache_only"]], None
-        ] = None,
-        include: None = None,
-    ) -> MetaAdsAdResponse: ...
-    @overload
-    def ad(
-        self,
-        id: Optional[str] = None,
-        *,
-        url: Optional[str] = None,
-        ad: Optional[bool] = None,
-        raw: Literal[True],
-        cached: Union[
-            Literal["live", "auto", "cache_only"], Mapping[Literal["ad"], Literal["live", "auto", "cache_only"]], None
-        ] = None,
-        include: None = None,
-    ) -> MetaAdsAdRawResponse: ...
-    @overload
-    def ad(
-        self,
-        id: Optional[str] = None,
-        *,
-        url: Optional[str] = None,
-        ad: Optional[bool] = None,
-        raw: Union[bool, Sequence[Literal["ad"]], None] = None,
         cached: Union[
             Literal["live", "auto", "cache_only"], Mapping[Literal["ad"], Literal["live", "auto", "cache_only"]], None
         ] = None,
         include: Optional[str] = None,
-    ) -> MetaAdsAdMixedResponse: ...
-    def ad(
-        self,
-        id: Optional[str] = None,
-        *,
-        url: Optional[str] = None,
-        ad: Optional[bool] = None,
-        raw: Union[bool, Sequence[Literal["ad"]], None] = None,
-        cached: Union[
-            Literal["live", "auto", "cache_only"], Mapping[Literal["ad"], Literal["live", "auto", "cache_only"]], None
-        ] = None,
-        include: Optional[str] = None,
-    ) -> MetaAdsAdMixedResponse:
+    ) -> MetaAdsAdResponse:
         """Ad
 
-        One ad: copy, creatives, run dates, call to action, platforms and countries.
+        One ad: copy, creatives, run dates, call to action, platforms and, for a political ad, its spend.
 
         Name the parts you want as arguments, such as `posts=20`; with none named, the call reads the default parts (ad). `include=` takes the same parts as the API's comma list instead.
 
         Args:
-            id: The ad's Ad Library link, such as `https://www.facebook.com/ads/library/?id=1618764609500191`, or the number at its end. Every ad in a Meta Ads answer carries it as `id`.
+            id: The ad's Ad Library link, such as `https://www.facebook.com/ads/library/?id=1016451784037642`, or the number at its end. Every ad in a Meta Ads answer carries it as `ad_archive_id`.
             url: A link instead of `id`, read the same way.
-            ad: Ad details: Copy, creatives, run dates, call to action, platforms and countries. $0.0022. Takes `ad:raw`. Default. True reads it.
-            raw: True, or a list of parts, to read those parts as the platform sent them.
-            cached: How old a saved read may be. `live` always reads live, `auto` (default) answers a read saved in the last 24 hours and reads live past that, `cache_only` answers saved reads only. It applies to every part except a raw part, which reads live, and the AI profile, which keeps its own saved profile; the email part keeps a find for 21 days under `auto`. `<part>@<cached>` in `include` sets one part apart, such as `posts@live`.
+            ad_archive_id: The ad's numeric Ad Library id.
+            ad: Ad details: Copy, creatives, run dates, call to action, platforms and, for a political ad, its spend and disclaimer. $0.0022. Default. True reads it.
+            cached: How old a saved read may be. `live` always reads live, `auto` (default) answers a read saved in the last 24 hours and reads live past that, `cache_only` answers saved reads only. Under `auto`, when the account part’s live read cannot finish, it answers the newest record we stored of any age, with that record’s `fetched_at`, the failure in `live_error` and our last store time in `stored_at`. It applies to every part, the AI profile too. A raw part answers the saved copy of what the network sent, under the same rule, and the email part keeps a find for 21 days under `auto`. `<part>@<cached>` in `include` sets one part apart, such as `posts@live`.
             include: The API's comma list of parts, such as "account,posts:20". Not with part arguments.
         """
         return self._client._subject(
-            _META_ADS_AD, {"id": id, "url": url}, {"ad": ad}, {"include": include, "raw": raw, "cached": cached}
+            _META_ADS_AD,
+            {"id": id, "url": url, "ad_archive_id": ad_archive_id},
+            {"ad": ad},
+            {"include": include, "cached": cached},
         )
 
 
@@ -5035,7 +6780,7 @@ class LinkedIn:
             handle: The person's LinkedIn name from their profile link, such as `williamhgates` from linkedin.com/in/williamhgates, or the whole link.
             url: A link instead of `handle`, read the same way.
             profile: Profile: Name, headline, location, about, followers, connections and current company. $0.0005. Default. True reads it.
-            cached: How old a saved read may be. `live` always reads live, `auto` (default) answers a read saved in the last 24 hours and reads live past that, `cache_only` answers saved reads only. It applies to every part except a raw part, which reads live, and the AI profile, which keeps its own saved profile; the email part keeps a find for 21 days under `auto`. `<part>@<cached>` in `include` sets one part apart, such as `posts@live`.
+            cached: How old a saved read may be. `live` always reads live, `auto` (default) answers a read saved in the last 24 hours and reads live past that, `cache_only` answers saved reads only. Under `auto`, when the account part’s live read cannot finish, it answers the newest record we stored of any age, with that record’s `fetched_at`, the failure in `live_error` and our last store time in `stored_at`. It applies to every part, the AI profile too. A raw part answers the saved copy of what the network sent, under the same rule, and the email part keeps a find for 21 days under `auto`. `<part>@<cached>` in `include` sets one part apart, such as `posts@live`.
             include: The API's comma list of parts, such as "account,posts:20". Not with part arguments.
         """
         return self._client._subject(
@@ -5055,9 +6800,12 @@ class LinkedIn:
         jobs: Union[bool, int, None] = None,
         job_count: Optional[bool] = None,
         ads: Union[bool, int, None] = None,
+        people: Union[bool, int, None] = None,
         cached: Union[
             Literal["live", "auto", "cache_only"],
-            Mapping[Literal["account", "posts", "jobs", "job_count", "ads"], Literal["live", "auto", "cache_only"]],
+            Mapping[
+                Literal["account", "posts", "jobs", "job_count", "ads", "people"], Literal["live", "auto", "cache_only"]
+            ],
             None,
         ] = None,
         cursor: Optional[str] = None,
@@ -5066,7 +6814,7 @@ class LinkedIn:
     ) -> LinkedInCompanyResponse:
         """Company
 
-        One LinkedIn company: pick its details, posts, jobs and ads.
+        One LinkedIn company: pick its details, posts, jobs, ads and people.
 
         A list part takes a count, such as `jobs:200`.
 
@@ -5077,10 +6825,11 @@ class LinkedIn:
             url: A link instead of `handle`, read the same way.
             account: Company details: Name, about, industry, headquarters, website, followers, size, type and specialties. $0.0003. Default. True reads it.
             posts: Posts and stats: Every post the public page shows, newest first, with posting cadence, engagement and format figures. $0.0003. Default. True reads it.
-            jobs: Open jobs: The jobs the company has open, newest search first. $0.17 per 10,000 distinct jobs. With no count it reads 20 jobs (about 15 s); a call answers up to 390 (about 287 s) and runs a larger count as a job. True reads its default count, a number reads that many.
+            jobs: Open jobs: The jobs the company has open, newest search first. $0.016359 per 1,000 distinct jobs. With no count it reads 20 jobs (about 15 s); a call answers up to 390 (about 287 s) and runs a larger count as a job. True reads its default count, a number reads that many.
             job_count: Open job count: How many jobs the company has open worldwide; `count_at_least` is true when LinkedIn shows only a floor, such as 1,000+. $0.0003. True reads it.
-            ads: Ads: The company's ads in the LinkedIn Ad Library. $0.11 per 1,000 distinct ads. With no count it reads 20 ads (about 30 s); a call answers up to 216 (about 263 s) and runs a larger count as a job. True reads its default count, a number reads that many.
-            cached: How old a saved read may be. `live` always reads live, `auto` (default) answers a read saved in the last 24 hours and reads live past that, `cache_only` answers saved reads only. It applies to every part except a raw part, which reads live, and the AI profile, which keeps its own saved profile; the email part keeps a find for 21 days under `auto`. `<part>@<cached>` in `include` sets one part apart, such as `posts@live`.
+            ads: Ads: The company's ads in the LinkedIn Ad Library. $0.103573 per 1,000 distinct ads. With no count it reads 20 ads (about 30 s); a call answers up to 216 (about 263 s) and runs a larger count as a job. True reads its default count, a number reads that many.
+            people: People: People who work at the company, with no LinkedIn login. The first page is the people the company page names, and later pages come from web search, so `match` says how sure each row is and `total` is LinkedIn's stated count, not the rows returned. $0.448748 per 1,000 distinct people. With no count it reads 20 people (about 176 s); a call answers up to 90 (about 263 s) and runs a larger count as a job. True reads its default count, a number reads that many.
+            cached: How old a saved read may be. `live` always reads live, `auto` (default) answers a read saved in the last 24 hours and reads live past that, `cache_only` answers saved reads only. Under `auto`, when the account part’s live read cannot finish, it answers the newest record we stored of any age, with that record’s `fetched_at`, the failure in `live_error` and our last store time in `stored_at`. It applies to every part, the AI profile too. A raw part answers the saved copy of what the network sent, under the same rule, and the email part keeps a find for 21 days under `auto`. `<part>@<cached>` in `include` sets one part apart, such as `posts@live`.
             cursor: The `next_cursor` of an earlier answer, with `include` naming that one list.
             callback_url: An HTTPS URL that gets one POST when a crawl job this call started ends, with the job and its cost. It applies to each list whose rest runs as a job; a call that starts none ignores it. Send the POST’s Authorization in the `Callback-Authorization` header.
             include: The API's comma list of parts, such as "account,posts:20". Not with part arguments.
@@ -5088,7 +6837,7 @@ class LinkedIn:
         return self._client._subject(
             _LINKED_IN_COMPANY,
             {"handle": handle, "url": url},
-            {"account": account, "posts": posts, "jobs": jobs, "job_count": job_count, "ads": ads},
+            {"account": account, "posts": posts, "jobs": jobs, "job_count": job_count, "ads": ads, "people": people},
             {"include": include, "cached": cached, "cursor": cursor, "callback_url": callback_url},
         )
 
@@ -5100,17 +6849,20 @@ class LinkedIn:
         url: Optional[str] = None,
         jobs: Union[bool, int, None] = None,
         ads: Union[bool, int, None] = None,
+        people: Union[bool, int, None] = None,
         cached: Union[
             Literal["live", "auto", "cache_only"],
-            Mapping[Literal["account", "posts", "jobs", "job_count", "ads"], Literal["live", "auto", "cache_only"]],
+            Mapping[
+                Literal["account", "posts", "jobs", "job_count", "ads", "people"], Literal["live", "auto", "cache_only"]
+            ],
             None,
         ] = None,
-    ) -> Iterator[Union[LinkedInListedJobPosting, LinkedInAdLibraryAd]]:
+    ) -> Iterator[Union[LinkedInListedJobPostingItem, LinkedInAdLibraryAdItem, LinkedInCompanyPersonItem]]:
         """Yield each item of one list part of `company`, such as `company_items(..., jobs=200)` or the API's string `"jobs:200"`, across as many calls as it needs, until the list ends. Stop the loop when you have enough. A count past what one call answers runs as a crawl job, which raises; read it with `jobs.results`."""
         return self._client._subject_items(
             _LINKED_IN_COMPANY,
             {"handle": handle, "url": url},
-            {"jobs": jobs, "ads": ads},
+            {"jobs": jobs, "ads": ads, "people": people},
             {"include": include, "cached": cached},
         )
 
@@ -5136,10 +6888,10 @@ class LinkedIn:
 
         Args:
             url: The post's link from its Copy link to post menu or the address bar, such as https://www.linkedin.com/posts/openai_openai-bio-bug-bounty-activity-7481413628601229312-Lbc7. The long number in the link works alone too.
-            id: The post's activity id, the long number in its link, such as `7481413628601229312`.
+            id: The post's activity ID.
             post: Post details: Text, date, author, reactions, comment count and the first comments. $0.0006. Default. True reads it.
             author: Author profile: The company or member profile that published the post. $0.0003. True reads it.
-            cached: How old a saved read may be. `live` always reads live, `auto` (default) answers a read saved in the last 24 hours and reads live past that, `cache_only` answers saved reads only. It applies to every part except a raw part, which reads live, and the AI profile, which keeps its own saved profile; the email part keeps a find for 21 days under `auto`. `<part>@<cached>` in `include` sets one part apart, such as `posts@live`.
+            cached: How old a saved read may be. `live` always reads live, `auto` (default) answers a read saved in the last 24 hours and reads live past that, `cache_only` answers saved reads only. Under `auto`, when the account part’s live read cannot finish, it answers the newest record we stored of any age, with that record’s `fetched_at`, the failure in `live_error` and our last store time in `stored_at`. It applies to every part, the AI profile too. A raw part answers the saved copy of what the network sent, under the same rule, and the email part keeps a find for 21 days under `auto`. `<part>@<cached>` in `include` sets one part apart, such as `posts@live`.
             include: The API's comma list of parts, such as "account,posts:20". Not with part arguments.
         """
         return self._client._subject(
@@ -5170,7 +6922,7 @@ class LinkedIn:
             id: The job's link, such as https://www.linkedin.com/jobs/view/4426792692/, or the number at its end, `4426792692`.
             url: A link instead of `id`, read the same way.
             job: Job details: Title, description, criteria, applicants and company. A closed job answers with `closed` true. $0.0003. Default. True reads it.
-            cached: How old a saved read may be. `live` always reads live, `auto` (default) answers a read saved in the last 24 hours and reads live past that, `cache_only` answers saved reads only. It applies to every part except a raw part, which reads live, and the AI profile, which keeps its own saved profile; the email part keeps a find for 21 days under `auto`. `<part>@<cached>` in `include` sets one part apart, such as `posts@live`.
+            cached: How old a saved read may be. `live` always reads live, `auto` (default) answers a read saved in the last 24 hours and reads live past that, `cache_only` answers saved reads only. Under `auto`, when the account part’s live read cannot finish, it answers the newest record we stored of any age, with that record’s `fetched_at`, the failure in `live_error` and our last store time in `stored_at`. It applies to every part, the AI profile too. A raw part answers the saved copy of what the network sent, under the same rule, and the email part keeps a find for 21 days under `auto`. `<part>@<cached>` in `include` sets one part apart, such as `posts@live`.
             include: The API's comma list of parts, such as "account,posts:20". Not with part arguments.
         """
         return self._client._subject(
@@ -5187,6 +6939,7 @@ class Xiaohongshu:
         user_id: Optional[str] = None,
         *,
         url: Optional[str] = None,
+        handle: Optional[str] = None,
         account: Optional[bool] = None,
         cached: Union[
             Literal["live", "auto", "cache_only"],
@@ -5204,13 +6957,14 @@ class Xiaohongshu:
         Args:
             user_id: The creator's 24-hex user id or `https://www.xiaohongshu.com/user/profile/<id>` link, on rednote.com too.
             url: A link instead of `user_id`, read the same way.
+            handle: The red id a creator page shows (小红书号), with or without @. It resolves from creators this crawler stored, and one it never read answers 404 not_stored.
             account: Profile: Name, bio, avatar, follower and following counts, likes and saves, IP location, profession tags and the covers of the latest notes. $0.0007. Default. True reads it.
-            cached: How old a saved read may be. `live` always reads live, `auto` (default) answers a read saved in the last 24 hours and reads live past that, `cache_only` answers saved reads only. It applies to every part except a raw part, which reads live, and the AI profile, which keeps its own saved profile; the email part keeps a find for 21 days under `auto`. `<part>@<cached>` in `include` sets one part apart, such as `posts@live`.
+            cached: How old a saved read may be. `live` always reads live, `auto` (default) answers a read saved in the last 24 hours and reads live past that, `cache_only` answers saved reads only. Under `auto`, when the account part’s live read cannot finish, it answers the newest record we stored of any age, with that record’s `fetched_at`, the failure in `live_error` and our last store time in `stored_at`. It applies to every part, the AI profile too. A raw part answers the saved copy of what the network sent, under the same rule, and the email part keeps a find for 21 days under `auto`. `<part>@<cached>` in `include` sets one part apart, such as `posts@live`.
             include: The API's comma list of parts, such as "account,posts:20". Not with part arguments.
         """
         return self._client._subject(
             _XIAOHONGSHU_CREATOR,
-            {"user_id": user_id, "url": url},
+            {"user_id": user_id, "url": url, "handle": handle},
             {"account": account},
             {"include": include, "cached": cached},
         )
@@ -5221,26 +6975,60 @@ class Xiaohongshu:
         *,
         url: Optional[str] = None,
         note: Optional[bool] = None,
+        comments: Union[bool, int, None] = None,
         cached: Union[
-            Literal["live", "auto", "cache_only"], Mapping[Literal["note"], Literal["live", "auto", "cache_only"]], None
+            Literal["live", "auto", "cache_only"],
+            Mapping[Literal["note", "comments"], Literal["live", "auto", "cache_only"]],
+            None,
         ] = None,
+        cursor: Optional[str] = None,
+        callback_url: Optional[str] = None,
         include: Optional[str] = None,
     ) -> XiaohongshuNoteResponse:
         """Note
 
-        One Xiaohongshu note: its text, counts, media and author.
+        One Xiaohongshu note: its text, counts, media, author and first page of comments.
 
-        Name the parts you want as arguments, such as `posts=20`; with none named, the call reads the default parts (note). `include=` takes the same parts as the API's comma list instead.
+        A list part takes a count, such as `comments:200`.
+
+        Name the parts you want as arguments, such as `posts=20`; with none named, the call reads the default parts (note, comments). `include=` takes the same parts as the API's comma list instead.
 
         Args:
             note_id: A note id or `https://www.xiaohongshu.com/explore/<id>` link from a recent explore answer, on rednote.com too. Xiaohongshu serves a note only with the token its explore feed gave out, so another note answers 400 and costs nothing.
             url: A link instead of `note_id`, read the same way.
-            note: Note details: Title, text, posted time, like, comment, save and share counts, tags, images or video and author. $0.0007. Default. True reads it.
-            cached: How old a saved read may be. `live` always reads live, `auto` (default) answers a read saved in the last 24 hours and reads live past that, `cache_only` answers saved reads only. It applies to every part except a raw part, which reads live, and the AI profile, which keeps its own saved profile; the email part keeps a find for 21 days under `auto`. `<part>@<cached>` in `include` sets one part apart, such as `posts@live`.
+            note: Note details: Title, text, English translation, posted and updated time, like, comment, save and share counts, topics, mentions, images or video and author. $0.0007. Default. True reads it.
+            comments: Comments: The note's first page of comments, about 10, each with its text, English translation, likes, time, pictures, author and first replies. A logged-out reader gets this first page only. $0.09675 per 10,000 distinct comments. With no count it reads 20 comments (about 6 s); a call answers up to 1,030 (about 289 s) and runs a larger count as a job. Default. True reads its default count, a number reads that many.
+            cached: How old a saved read may be. `live` always reads live, `auto` (default) answers a read saved in the last 24 hours and reads live past that, `cache_only` answers saved reads only. Under `auto`, when the account part’s live read cannot finish, it answers the newest record we stored of any age, with that record’s `fetched_at`, the failure in `live_error` and our last store time in `stored_at`. It applies to every part, the AI profile too. A raw part answers the saved copy of what the network sent, under the same rule, and the email part keeps a find for 21 days under `auto`. `<part>@<cached>` in `include` sets one part apart, such as `posts@live`.
+            cursor: The `next_cursor` of an earlier answer, with `include` naming that one list.
+            callback_url: An HTTPS URL that gets one POST when a crawl job this call started ends, with the job and its cost. It applies to each list whose rest runs as a job; a call that starts none ignores it. Send the POST’s Authorization in the `Callback-Authorization` header.
             include: The API's comma list of parts, such as "account,posts:20". Not with part arguments.
         """
         return self._client._subject(
-            _XIAOHONGSHU_NOTE, {"note_id": note_id, "url": url}, {"note": note}, {"include": include, "cached": cached}
+            _XIAOHONGSHU_NOTE,
+            {"note_id": note_id, "url": url},
+            {"note": note, "comments": comments},
+            {"include": include, "cached": cached, "cursor": cursor, "callback_url": callback_url},
+        )
+
+    def note_items(
+        self,
+        note_id: Optional[str] = None,
+        include: Optional[str] = None,
+        *,
+        url: Optional[str] = None,
+        comments: Union[bool, int, None] = None,
+        cached: Union[
+            Literal["live", "auto", "cache_only"],
+            Mapping[Literal["note", "comments"], Literal["live", "auto", "cache_only"]],
+            None,
+        ] = None,
+    ) -> Iterator[XiaohongshuCommentItem]:
+        """Yield each item of one list part of `note`, such as `note_items(..., comments=200)` or the API's string `"comments:200"`, across as many calls as it needs, until the list ends. Stop the loop when you have enough. A count past what one call answers runs as a crawl job, which raises; read it with `jobs.results`."""
+        return self._client._subject_items(
+            _XIAOHONGSHU_NOTE,
+            {"note_id": note_id, "url": url},
+            {"comments": comments},
+            {"include": include, "cached": cached},
         )
 
 
