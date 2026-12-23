@@ -53,6 +53,7 @@ __all__ = [
     "InstagramPostOwner",
     "InstagramPostRawResponse",
     "InstagramPostResponse",
+    "InstagramPostViews",
     "InstagramProfile",
     "InstagramSharedPost",
     "InstagramStory",
@@ -189,9 +190,9 @@ class JobResponseData(Model):
     asked: Optional[int]
     """The items the job asked for, as `asked` on a v2 list part, so an `item_count` below it means the list came back short. Null until the job first reads, and when it named no count, such as a read back to a date."""
     error: Optional[str]
-    """Null unless failed. A failed target carries its own code; incomplete_result appears only when it has none and pages of the result are missing. profile_not_found, post_not_found, upstream_not_found or not_found: the target does not exist or is not visible; a web page that answered 404 or 410 reads not_found, as a sync call answers it. account_unavailable: the account exists, but the platform does not show it to the public (private, restricted, or hidden by Instagram), the same code a sync call answers; results answer 403. Retrying will not change the result until the account changes. not_cached: cached=cache_only found no saved read. incomplete_result: pages of the result are missing; results answer 502. target_tls_failed, target_refused, target_unreachable or target_unavailable: the target site of a web job failed the read, the same code a sync call answers; results answer 424. post_gated: Instagram shows the post only to signed-in readers, and none of our readers could open it, the same code a sync call answers; results answer 424. note_not_in_feed: Xiaohongshu opens a note only after an Explore feed answer listed it, so take the note from a recent Explore feed answer, the same code a sync call answers; results answer 400. scrape_blocked: the platform blocked the read, the same code a sync call answers; retry later with a new job. capacity_exhausted: no logged-in reader was free, and source_paused: the source is paused, the same codes a sync call answers; results answer 503; retry later with a new job. temporarily_unavailable: the target could not be read for now (a spent wait or a failed proxy transport); results answer 503; retry later with a new job. result_item_too_large: one result unit exceeds the delivery budget. result_snapshot_missing or result_snapshot_corrupt: the crawler could not serve the retained result of a paid job, and its charge is refunded; if the crawler serves it again, a later results read returns it and charges the job again. crawler_submit_400, crawler_submit_404 or crawler_submit_422: the crawl service refused the job request. crawler_job_failed: any other failure; the same job is not expected to succeed if resubmitted. cancelled: the job was cancelled with POST /v1/jobs/{job_id}/cancel. A job cancelled or failed while it ran bills the distinct items results_url answered while it ran, and nothing more. To keep its items, read results_url with partial reads before you cancel; once it stops, results_url answers its error. result_snapshot_missing and result_snapshot_corrupt follow a charge, and that charge is refunded."""
+    """Null unless failed. A failed target carries its own code; incomplete_result appears only when it has none and pages of the result are missing. profile_not_found, post_not_found, upstream_not_found or not_found: the target does not exist or is not visible. A web page that answered 404 or 410 reads not_found, as a sync call answers it. account_unavailable: the account exists, but the platform does not show it to the public (private, restricted or hidden), the same code a sync call answers; results answer 403. Retrying will not change the result until the account changes. not_cached: cached=cache_only found no saved read. incomplete_result: pages of the result are missing; results answer 502. target_tls_failed, target_refused, target_unreachable or target_unavailable: the target site of a web job failed the read, the same code a sync call answers; results answer 424. post_gated: Instagram shows the post only to signed-in readers, the same code a sync call answers; results answer 424. note_not_in_feed: Xiaohongshu opens a note only after an Explore feed answer listed it, so take the note from a recent Explore feed answer, the same code a sync call answers; results answer 400. scrape_blocked: the platform blocked the read, the same code a sync call answers; retry later with a new job. capacity_exhausted: the read could not run, and source_paused: the source is paused, the same codes a sync call answers; results answer 503; retry later with a new job. temporarily_unavailable: the target could not be read for now; results answer 503; retry later with a new job. result_item_too_large: one result is too large for the selected mode. result_snapshot_missing or result_snapshot_corrupt: the retained result of a paid job is unavailable, and its charge is refunded; if it becomes available again, a later results read returns it and charges the job again. crawler_submit_400, crawler_submit_404 or crawler_submit_422: the job request was refused before any read. crawler_job_failed: any other failure; the same job is not expected to succeed if resubmitted. cancelled: the job was cancelled with POST /v1/jobs/{job_id}/cancel. A job cancelled or failed while it ran bills the distinct items results_url answered while it ran, and nothing more. To keep its items, read results_url with partial reads before you cancel; once it stops, results_url answers its error. result_snapshot_missing and result_snapshot_corrupt follow a charge, and that charge is refunded."""
     retry_at: Optional[str]
-    """Null unless the job failed temporarily_unavailable because a crawl route was closed for every caller. Then it is when the route opens again, and the response carries the same time as a Retry-After header in seconds. Submit a new job after it."""
+    """Null unless the job failed temporarily_unavailable because the read was closed for every caller. Then it is when the read opens again, and the response carries the same time as a Retry-After header in seconds. Submit a new job after it."""
     total: int
     """Targets in the job. A POST /v1/crawl/web-scraping-api?mode=job call with a targets list has up to 200; every other job has one."""
     done_count: int
@@ -248,7 +249,7 @@ class JobResultsResponseDataResultsItem(Model):
     error: Optional[str]
     """Set only on a failed target: what failed, in words."""
     stop_reason: Optional[str]
-    """Why this target’s read stopped, as a one-page answer names it. `wait_budget`: the target waited 24 h in all for a free reader or a pause, so it ended with the pages it read, and `next_cursor` reads on."""
+    """Why this target’s read stopped, as a one-page answer names it. `wait_budget`: the target waited 24 h in all, so it ended with the pages it read, and `next_cursor` reads on."""
     next_cursor: Optional[str]
     """Where this target's read stopped, such as a list blocked after the pages it read. Send it as `cursor` on a new call for the same target to read on from there. Null once the list ended."""
     items_: Optional[List[Dict[str, Any]]]
@@ -272,9 +273,9 @@ class JobResultsAcceptedData(Model):
     asked: Optional[int]
     """The items the job asked for, as `asked` on a v2 list part, so an `item_count` below it means the list came back short. Null until the job first reads, and when it named no count, such as a read back to a date."""
     error: Optional[str]
-    """Null unless failed. A failed target carries its own code; incomplete_result appears only when it has none and pages of the result are missing. profile_not_found, post_not_found, upstream_not_found or not_found: the target does not exist or is not visible; a web page that answered 404 or 410 reads not_found, as a sync call answers it. account_unavailable: the account exists, but the platform does not show it to the public (private, restricted, or hidden by Instagram), the same code a sync call answers; results answer 403. Retrying will not change the result until the account changes. not_cached: cached=cache_only found no saved read. incomplete_result: pages of the result are missing; results answer 502. target_tls_failed, target_refused, target_unreachable or target_unavailable: the target site of a web job failed the read, the same code a sync call answers; results answer 424. post_gated: Instagram shows the post only to signed-in readers, and none of our readers could open it, the same code a sync call answers; results answer 424. note_not_in_feed: Xiaohongshu opens a note only after an Explore feed answer listed it, so take the note from a recent Explore feed answer, the same code a sync call answers; results answer 400. scrape_blocked: the platform blocked the read, the same code a sync call answers; retry later with a new job. capacity_exhausted: no logged-in reader was free, and source_paused: the source is paused, the same codes a sync call answers; results answer 503; retry later with a new job. temporarily_unavailable: the target could not be read for now (a spent wait or a failed proxy transport); results answer 503; retry later with a new job. result_item_too_large: one result unit exceeds the delivery budget. result_snapshot_missing or result_snapshot_corrupt: the crawler could not serve the retained result of a paid job, and its charge is refunded; if the crawler serves it again, a later results read returns it and charges the job again. crawler_submit_400, crawler_submit_404 or crawler_submit_422: the crawl service refused the job request. crawler_job_failed: any other failure; the same job is not expected to succeed if resubmitted. cancelled: the job was cancelled with POST /v1/jobs/{job_id}/cancel. A job cancelled or failed while it ran bills the distinct items results_url answered while it ran, and nothing more. To keep its items, read results_url with partial reads before you cancel; once it stops, results_url answers its error. result_snapshot_missing and result_snapshot_corrupt follow a charge, and that charge is refunded."""
+    """Null unless failed. A failed target carries its own code; incomplete_result appears only when it has none and pages of the result are missing. profile_not_found, post_not_found, upstream_not_found or not_found: the target does not exist or is not visible. A web page that answered 404 or 410 reads not_found, as a sync call answers it. account_unavailable: the account exists, but the platform does not show it to the public (private, restricted or hidden), the same code a sync call answers; results answer 403. Retrying will not change the result until the account changes. not_cached: cached=cache_only found no saved read. incomplete_result: pages of the result are missing; results answer 502. target_tls_failed, target_refused, target_unreachable or target_unavailable: the target site of a web job failed the read, the same code a sync call answers; results answer 424. post_gated: Instagram shows the post only to signed-in readers, the same code a sync call answers; results answer 424. note_not_in_feed: Xiaohongshu opens a note only after an Explore feed answer listed it, so take the note from a recent Explore feed answer, the same code a sync call answers; results answer 400. scrape_blocked: the platform blocked the read, the same code a sync call answers; retry later with a new job. capacity_exhausted: the read could not run, and source_paused: the source is paused, the same codes a sync call answers; results answer 503; retry later with a new job. temporarily_unavailable: the target could not be read for now; results answer 503; retry later with a new job. result_item_too_large: one result is too large for the selected mode. result_snapshot_missing or result_snapshot_corrupt: the retained result of a paid job is unavailable, and its charge is refunded; if it becomes available again, a later results read returns it and charges the job again. crawler_submit_400, crawler_submit_404 or crawler_submit_422: the job request was refused before any read. crawler_job_failed: any other failure; the same job is not expected to succeed if resubmitted. cancelled: the job was cancelled with POST /v1/jobs/{job_id}/cancel. A job cancelled or failed while it ran bills the distinct items results_url answered while it ran, and nothing more. To keep its items, read results_url with partial reads before you cancel; once it stops, results_url answers its error. result_snapshot_missing and result_snapshot_corrupt follow a charge, and that charge is refunded."""
     retry_at: Optional[str]
-    """Null unless the job failed temporarily_unavailable because a crawl route was closed for every caller. Then it is when the route opens again, and the response carries the same time as a Retry-After header in seconds. Submit a new job after it."""
+    """Null unless the job failed temporarily_unavailable because the read was closed for every caller. Then it is when the read opens again, and the response carries the same time as a Retry-After header in seconds. Submit a new job after it."""
     total: int
     """Targets in the job. A POST /v1/crawl/web-scraping-api?mode=job call with a targets list has up to 200; every other job has one."""
     done_count: int
@@ -353,11 +354,11 @@ class V2MetaPartsItem(Model):
     raw: Optional[bool]
     """Present and true on a part read with `:raw`, whose `data` is the platform’s own answer."""
     items_: Optional[int]
-    """On a list part: the distinct items it answered, each once even when the platform repeated it."""
+    """On a list part: the distinct items it answered, each once even when the platform repeated it. Null on a part that reads one object, such as `account`."""
     asked: Optional[int]
     """On a list part: the items the call asked for, its count or the default; `items` below it means the list came back short."""
     stopped: Optional[Literal["count", "end", "since", "size", "blocked", "time", "private", "not_cached", "limit"]]
-    """Why a part stopped. On a list part, `count` read the count, `end` the list ended, `since` reached the part’s `<part>_since` date, `size` one more read would pass the 3 MB an answer holds, `blocked` the platform refused a later page, `time` the call’s wait ran out, `private` the account hides this list, so it answers no items and costs nothing, and `not_cached` a `cached=cache_only` read ran out of saved pages. After any of these but `count`, `end`, `since` and `private`, send `next_cursor` as `cursor` to read on; after `not_cached`, call without `cached=cache_only` to read it live. A part of any kind whose data is null with `time` was not reached before the call’s wait ran out; it costs nothing, so call again for it."""
+    """Why a part stopped, or null on a part that read its one object, such as `account`. On a list part, `count` read the count, `end` the list ended, `since` reached the part’s `<part>_since` date, `size` one more read would pass the 3 MB an answer holds, `blocked` the platform refused a later page, `time` the call’s wait ran out, `private` the account hides this list, so it answers no items and costs nothing, and `not_cached` a `cached=cache_only` read ran out of saved pages. After any of these but `count`, `end`, `since` and `private`, send `next_cursor` as `cursor` to read on; after `not_cached`, call without `cached=cache_only` to read it live. A part of any kind whose data is null with `time` was not reached before the call’s wait ran out; it costs nothing, so call again for it."""
     job: Optional[V2Job]
 
 
@@ -458,6 +459,8 @@ class InstagramPost(Model):
     comments_count: Optional[int]
     """JSON key `comments`; the `comments` list is the answer's own `comments` part."""
     views: Optional[int]
+    views_read_at: Optional[str]
+    counts_read_at: Optional[str]
     shares: Optional[int]
     reposts: Optional[int]
     facebook_likes: Optional[int]
@@ -585,7 +588,7 @@ class ContactFindResult(Model):
     reason: Optional[Literal["account_not_found", "nothing_reachable"]]
     """Only with `unknown_subject`: `account_not_found` when the platform has no such account, `nothing_reachable` when nothing that names the subject could be read."""
     best_email: Optional[str]
-    """The first active contactable address. For a company asked about people or a role, this is the requested person's verified address, from `emails` or `candidates`, and the eligible inbox on the company site only when no requested person has one. For a company alone it is that inbox. A `valid` candidate still bills when `best_email` is null."""
+    """The first active contactable address. For a company asked about people or a role, this is the requested person's address from `emails` or `candidates`, and a desk inbox the company's pages show, such as `sales@`, only when no requested person has one. For a company alone it is that desk inbox. Either way the domain's mail server accepted the address. An address a page printed that no mailbox check accepted is never `best_email`. A `valid` candidate still bills when `best_email` is null."""
     subject: Optional[ContactFindResultSubject]
     """Who the answer is about."""
     emails: Optional[List[ContactFindResultEmailsItem]]
@@ -645,7 +648,7 @@ class ContactFindResultSubjectPrimary(Model):
     ]
     """Its network."""
     handle: Optional[str]
-    """Its handle."""
+    """Its handle, or the YouTube channel id when the call asked by one."""
 
 
 class ContactFindResultEmailsItem(Model):
@@ -689,7 +692,7 @@ class ContactFindResultEmailsItem(Model):
     first_seen_at: Optional[str]
     """When the finder first saw the address."""
     last_seen_at: Optional[str]
-    """When the finder last saw the address."""
+    """When the finder last saw the address. A stored answer gives the stored row’s time, not the time of the call."""
     person: Optional[int]
     """Company answers: the index of the address’s person in `people`, or null for a desk address."""
     grade: Optional[Literal["valid"]]
@@ -700,8 +703,8 @@ class ContactFindResultEmailsItem(Model):
     """Company answers: `deliverable` means the mail server accepted this exact address."""
     basis: Optional[Literal["printed"]]
     """Company answers: `printed` means a page showed this verified address."""
-    kind: Optional[Literal["work", "personal"]]
-    """Company answers: `personal` for a free mail domain such as gmail.com or naver.com, else `work`."""
+    kind: Optional[Literal["work"]]
+    """Company answers: `work`, an address on the company’s own domain. A free mail `domain` such as gmail.com or naver.com answers 400 `invalid_request`."""
 
 
 class ContactFindResultEmailsItemEvidenceItem(Model):
@@ -760,7 +763,7 @@ class ContactFindResultEmailsItemVerification(Model):
     smtp: Optional[Literal["deliverable", "undeliverable", "risky", "unknown", "unchecked"]]
     """The last mailbox probe, or `unchecked` when none has run."""
     checked_at: Optional[str]
-    """When the checks last ran."""
+    """When the checks last ran. A stored answer gives the time of the stored check, not the time of the call."""
 
 
 class ContactFindResultWebsitesItem(Model):
@@ -878,20 +881,20 @@ class ContactFindResultRunStored(Model):
     """The answer the finder already held for the subject."""
 
     hit: Optional[bool]
-    """True when the answer came from the stored run and no page was fetched."""
+    """True when the answer came from a stored run, so this run fetched no page. With `cached` `auto`, a `domain` find answers from the stored run while one at the asked level or deeper is under 21 days old. A `cache_only` answer always has `hit` true, because a subject with no stored run answers 404 `not_cached`."""
     read_ms: Optional[int]
     """The time the stored read took, in milliseconds."""
     last_run_at: Optional[str]
-    """When the stored run ran."""
+    """When the stored run this answer reads from ran."""
     last_run_level: Optional[Literal["fast", "thorough"]]
-    """The level of the stored run."""
+    """The level of the stored run this answer reads from. A thorough answer reads from a stored thorough run, and a fast answer reads from a thorough run when that is the newest stored one."""
 
 
 class ContactFindResultRunPagesItem(Model):
     """One page."""
 
     url: Optional[str]
-    """The page."""
+    """The page, or a label for a profile read: `live profile read` for the subject’s own profile, `sibling <platform>:<handle>`, such as `sibling instagram:zachchoi`, for a linked account. A profile read’s `outcome` is `ok`, `blocked` or `timeout` with `status` null, or `error` with `status` 404 when the platform has no such account."""
     why: Optional[
         Literal[
             "own_profile",
@@ -948,11 +951,13 @@ class ContactFindResultRunSkippedItem(Model):
     """One step."""
 
     step: Optional[str]
-    """The step, such as `pages`."""
-    reason: Optional[Literal["budget", "not_needed", "blocked", "paused", "level"]]
-    """Why it was left out."""
+    """The step, such as `company_pages`, or a page the run did not read as its role and URL, such as `legal https://example.com/impressum`."""
+    reason: Optional[Literal["budget", "not_needed", "blocked", "paused", "level", "addresses_not_checked"]]
+    """Why it was left out, such as `not_needed` when the find could answer without it, or `addresses_not_checked` when the finder holds addresses that no mailbox check has judged. `count` says how many."""
     place: Optional[Literal["profile", "other_accounts", "bio_links", "own_site", "guessed_sites"]]
     """Where the step would have looked: their profile, their other social accounts, the links in their bio, their own website or websites the finder guessed. Null for a step of no place."""
+    count: Optional[int]
+    """Only with `addresses_not_checked`: how many addresses the finder holds at the domain that no mailbox check has judged, so the answer leaves them out."""
 
 
 class ContactFindResultCompany(Model):
@@ -1049,8 +1054,8 @@ class ContactFindResultCandidatesItem(Model):
     """`checked` means the mail server accepted the address."""
     pattern_source: Optional[Literal["site", "usual_form"]]
     """`site` when addresses on the company’s own pages showed the pattern. `usual_form` when no pattern was known and the finder asked the mail server about common forms, such as `first.last@`, `first@` and `flast@`."""
-    kind: Optional[Literal["work", "personal"]]
-    """`personal` for a free mail domain such as gmail.com or naver.com, else `work`."""
+    kind: Optional[Literal["work"]]
+    """`work`, an address on the company’s own domain. A free mail `domain` such as gmail.com or naver.com answers 400 `invalid_request`."""
 
 
 class EnrichmentResponseData(Model):
@@ -1474,6 +1479,13 @@ class InstagramAbout(Model):
     has_active_ads: Optional[bool]
 
 
+class InstagramPostViews(Model):
+    """Stored views"""
+
+    count: int
+    """The reel's view count as we last stored it. The part's `fetched_at` in `meta.parts` is when we read it, and it is missing when we kept the count with no read time."""
+
+
 class TikTokCreator(Model):
     """A TikTok account from its profile page."""
 
@@ -1755,11 +1767,14 @@ class YouTubeCaptionTrack(Model):
 
 
 class YouTubeLiveDetails(Model):
-    """When a live stream ran."""
+    """When a live stream ran. A listing (a channel's Live tab, a search) says only whether it is
+    on now, still to come or over, so its times are null; the video's own watch page gives them.
+    """
 
     started_at: Optional[str]
     ended_at: Optional[str]
     is_live_now: bool
+    is_upcoming: Optional[bool]
 
 
 class YouTubeListedPlaylist(Model):
@@ -1885,11 +1900,13 @@ class MetaAd(Model):
     days_active: Optional[int]
     display_format: Optional[str]
     body: Optional[str]
+    body_template: Optional[str]
     title: Optional[str]
     link_url: Optional[str]
     link_domain: Optional[str]
     link_caption: Optional[str]
     link_description: Optional[str]
+    link_description_template: Optional[str]
     call_to_action: Optional[str]
     call_to_action_type: Optional[str]
     platforms: List[str]
@@ -2133,6 +2150,8 @@ class LinkedInAdLibraryAd(Model):
     text: Optional[str]
     text_truncated: bool
     media_urls: List[str]
+    video_url: Optional[str]
+    image_urls: Optional[List[str]]
     destination_urls: List[str]
     started_on: Optional[str]
     ended_on: Optional[str]
@@ -2313,6 +2332,7 @@ class XiaohongshuCreator(Model):
     location: Optional[str]
     professions: Optional[List[str]]
     info_tags: Optional[List[str]]
+    is_verified: Optional[bool]
     official_verify_type: Optional[int]
     followers_count: Optional[int]
     """JSON key `followers`; the `followers` list is the answer's own `followers` part."""
@@ -2579,6 +2599,8 @@ class InstagramPostMixedResponse(Answer):
     """Comments: Its comments. $0.03718 per 10,000 distinct comments. With no count it reads 20 comments (about 7 s); a call answers up to 1,577 (about 289 s) and runs a larger count as a job. Takes `comments_since` and `comments_until`. Takes `comments:raw`. Default."""
     likers: Union[List[InstagramAccount], Dict[str, Any], None]
     """Likers: The accounts that liked the post. $0.0100. Takes `likers:raw`."""
+    views: Optional[InstagramPostViews]
+    """Stored views: A reel's view count as we last stored it, under `count`, with the time we read it as the part's `fetched_at` in `meta.parts`. A post we hold no view count for answers `not_cached` and is not billed. $0.0005."""
 
 
 class InstagramPostResponse(InstagramPostMixedResponse):
@@ -2595,6 +2617,8 @@ class InstagramPostResponse(InstagramPostMixedResponse):
     """Comments: Its comments. $0.03718 per 10,000 distinct comments. With no count it reads 20 comments (about 7 s); a call answers up to 1,577 (about 289 s) and runs a larger count as a job. Takes `comments_since` and `comments_until`. Takes `comments:raw`. Default."""
     likers: Optional[List[InstagramAccount]]
     """Likers: The accounts that liked the post. $0.0100. Takes `likers:raw`."""
+    views: Optional[InstagramPostViews]
+    """Stored views: A reel's view count as we last stored it, under `count`, with the time we read it as the part's `fetched_at` in `meta.parts`. A post we hold no view count for answers `not_cached` and is not billed. $0.0005."""
 
 
 class InstagramPostRawResponse(InstagramPostMixedResponse):
@@ -2611,6 +2635,8 @@ class InstagramPostRawResponse(InstagramPostMixedResponse):
     """Comments: Its comments. $0.03718 per 10,000 distinct comments. With no count it reads 20 comments (about 7 s); a call answers up to 1,577 (about 289 s) and runs a larger count as a job. Takes `comments_since` and `comments_until`. Takes `comments:raw`. Default."""
     likers: Optional[Dict[str, Any]]
     """Likers: The accounts that liked the post. $0.0100. Takes `likers:raw`."""
+    views: Optional[InstagramPostViews]
+    """Stored views: A reel's view count as we last stored it, under `count`, with the time we read it as the part's `fetched_at` in `meta.parts`. A post we hold no view count for answers `not_cached` and is not billed. $0.0005."""
 
 
 class TikTokCreatorMixedResponse(Answer):
@@ -3150,6 +3176,8 @@ InstagramPost._fields = {
     "likes_hidden": ("likes_hidden", PLAIN, None),
     "comments_count": ("comments", PLAIN, None),
     "views": ("views", PLAIN, None),
+    "views_read_at": ("views_read_at", PLAIN, None),
+    "counts_read_at": ("counts_read_at", PLAIN, None),
     "shares": ("shares", PLAIN, None),
     "reposts": ("reposts", PLAIN, None),
     "facebook_likes": ("facebook_likes", PLAIN, None),
@@ -3360,6 +3388,7 @@ ContactFindResultRunSkippedItem._fields = {
     "step": ("step", PLAIN, None),
     "reason": ("reason", PLAIN, None),
     "place": ("place", PLAIN, None),
+    "count": ("count", PLAIN, None),
 }
 ContactFindResultCompany._fields = {
     "name": ("name", PLAIN, None),
@@ -3515,6 +3544,7 @@ InstagramAbout._fields = {
     "shared_follower_profiles": ("shared_follower_profiles", PLAIN, None),
     "has_active_ads": ("has_active_ads", PLAIN, None),
 }
+InstagramPostViews._fields = {"count": ("count", PLAIN, None)}
 TikTokCreator._fields = {
     "id": ("id", PLAIN, None),
     "username": ("username", PLAIN, None),
@@ -3721,6 +3751,7 @@ YouTubeLiveDetails._fields = {
     "started_at": ("started_at", PLAIN, None),
     "ended_at": ("ended_at", PLAIN, None),
     "is_live_now": ("is_live_now", PLAIN, None),
+    "is_upcoming": ("is_upcoming", PLAIN, None),
 }
 YouTubeListedPlaylist._fields = {
     "playlist_id": ("playlist_id", PLAIN, None),
@@ -3811,11 +3842,13 @@ MetaAd._fields = {
     "days_active": ("days_active", PLAIN, None),
     "display_format": ("display_format", PLAIN, None),
     "body": ("body", PLAIN, None),
+    "body_template": ("body_template", PLAIN, None),
     "title": ("title", PLAIN, None),
     "link_url": ("link_url", PLAIN, None),
     "link_domain": ("link_domain", PLAIN, None),
     "link_caption": ("link_caption", PLAIN, None),
     "link_description": ("link_description", PLAIN, None),
+    "link_description_template": ("link_description_template", PLAIN, None),
     "call_to_action": ("call_to_action", PLAIN, None),
     "call_to_action_type": ("call_to_action_type", PLAIN, None),
     "platforms": ("platforms", PLAIN, None),
@@ -3990,6 +4023,8 @@ LinkedInAdLibraryAd._fields = {
     "text": ("text", PLAIN, None),
     "text_truncated": ("text_truncated", PLAIN, None),
     "media_urls": ("media_urls", PLAIN, None),
+    "video_url": ("video_url", PLAIN, None),
+    "image_urls": ("image_urls", PLAIN, None),
     "destination_urls": ("destination_urls", PLAIN, None),
     "started_on": ("started_on", PLAIN, None),
     "ended_on": ("ended_on", PLAIN, None),
@@ -4121,6 +4156,7 @@ XiaohongshuCreator._fields = {
     "location": ("location", PLAIN, None),
     "professions": ("professions", PLAIN, None),
     "info_tags": ("info_tags", PLAIN, None),
+    "is_verified": ("is_verified", PLAIN, None),
     "official_verify_type": ("official_verify_type", PLAIN, None),
     "followers_count": ("followers", PLAIN, None),
     "following_count": ("following", PLAIN, None),
@@ -4311,6 +4347,7 @@ InstagramPostMixedResponse._parts = {
     "post": ("post", MODEL, InstagramPost, False),
     "comments": ("comments", MODEL, InstagramComment, True),
     "likers": ("likers", MODELS, InstagramAccount, False),
+    "views": ("views", MODEL, InstagramPostViews, False),
 }
 InstagramPostResponse._fields = {
     "meta": ("meta", MODEL, V2Meta),
@@ -4321,6 +4358,7 @@ InstagramPostResponse._parts = {
     "post": ("post", MODEL, InstagramPost, False),
     "comments": ("comments", MODEL, InstagramComment, True),
     "likers": ("likers", MODELS, InstagramAccount, False),
+    "views": ("views", MODEL, InstagramPostViews, False),
 }
 InstagramPostRawResponse._fields = {
     "meta": ("meta", MODEL, V2Meta),
@@ -4331,6 +4369,7 @@ InstagramPostRawResponse._parts = {
     "post": ("post", MODEL, InstagramPost, False),
     "comments": ("comments", MODEL, InstagramComment, True),
     "likers": ("likers", MODELS, InstagramAccount, False),
+    "views": ("views", MODEL, InstagramPostViews, False),
 }
 TikTokCreatorMixedResponse._fields = {
     "meta": ("meta", MODEL, V2Meta),
@@ -4587,6 +4626,7 @@ _INSTAGRAM_POST: Subject[InstagramPostResponse] = Subject(
         Part("post", cached=True),
         Part("comments", paged=True, raw=True, cached=True, since="comments_since", until="comments_until"),
         Part("likers", raw=True, cached=True),
+        Part("views"),
     ),
     (
         "post",
@@ -4899,7 +4939,9 @@ class Instagram:
         cursor: Optional[str] = None,
         posts_since: Union[str, date, datetime, None] = None,
         posts_until: Union[str, date, datetime, None] = None,
+        posts_speed: Optional[Literal["fast"]] = None,
         callback_url: Optional[str] = None,
+        callback_authorization: Optional[str] = None,
         include: None = None,
     ) -> InstagramCreatorResponse: ...
     @overload
@@ -4938,7 +4980,9 @@ class Instagram:
         cursor: Optional[str] = None,
         posts_since: Union[str, date, datetime, None] = None,
         posts_until: Union[str, date, datetime, None] = None,
+        posts_speed: Optional[Literal["fast"]] = None,
         callback_url: Optional[str] = None,
+        callback_authorization: Optional[str] = None,
         include: None = None,
     ) -> InstagramCreatorRawResponse: ...
     @overload
@@ -4981,7 +5025,9 @@ class Instagram:
         cursor: Optional[str] = None,
         posts_since: Union[str, date, datetime, None] = None,
         posts_until: Union[str, date, datetime, None] = None,
+        posts_speed: Optional[Literal["fast"]] = None,
         callback_url: Optional[str] = None,
+        callback_authorization: Optional[str] = None,
         include: Optional[str] = None,
     ) -> InstagramCreatorMixedResponse: ...
     def creator(
@@ -5023,7 +5069,9 @@ class Instagram:
         cursor: Optional[str] = None,
         posts_since: Union[str, date, datetime, None] = None,
         posts_until: Union[str, date, datetime, None] = None,
+        posts_speed: Optional[Literal["fast"]] = None,
         callback_url: Optional[str] = None,
+        callback_authorization: Optional[str] = None,
         include: Optional[str] = None,
     ) -> InstagramCreatorMixedResponse:
         """Creator
@@ -5054,7 +5102,9 @@ class Instagram:
             cursor: The `next_cursor` of an earlier answer, with `include` naming that one list.
             posts_since: Keep `posts` to items on or after this date: `2025-09-01` or an RFC3339 time with a zone. The read ends at the count or this date, whichever it reaches first.
             posts_until: Keep `posts` to items on or before this date; `2025-09-30` covers that whole day in UTC.
+            posts_speed: How `posts` reads. `fast` reads page 1 logged out, in about 2 s. On that page `likes` and `comments` count Instagram alone, without Facebook crosspost counts, and these fields answer null: `facebook_likes`, `facebook_comments`, `shares`, `reposts`, `location`, `audio`, `alt_text`, `caption_edited`, `ai_label`, `video_duration`, `largest_video` and `paid_partners`. `views` and `is_pinned` stay. On pages after the first, `comments` is null and `posted_at` comes from the post’s media id. An account Instagram hides from logged-out visitors fails with 403. Left out, every field is read, and page 1 can wait longer when many calls run at once. The price is the same.
             callback_url: An HTTPS URL that gets one POST when a crawl job this call started ends, with the job and its cost. It applies to each list whose rest runs as a job; a call that starts none ignores it. Send the POST’s Authorization in the `Callback-Authorization` header.
+            callback_authorization: The `Authorization` header of the POST to `callback_url`, such as `Bearer <your secret>`. The client sends it in the `Callback-Authorization` header, never in the URL.
             include: The API's comma list of parts, such as "account,posts:20". Not with part arguments.
         """
         return self._client._subject(
@@ -5080,8 +5130,10 @@ class Instagram:
                 "cursor": cursor,
                 "posts_since": posts_since,
                 "posts_until": posts_until,
+                "posts_speed": posts_speed,
                 "callback_url": callback_url,
             },
+            {"Callback-Authorization": callback_authorization},
         )
 
     @overload
@@ -5114,6 +5166,7 @@ class Instagram:
         ] = None,
         posts_since: Union[str, date, datetime, None] = None,
         posts_until: Union[str, date, datetime, None] = None,
+        posts_speed: Optional[Literal["fast"]] = None,
     ) -> Iterator[Union[InstagramPost, InstagramAccount]]: ...
     @overload
     def creator_items(
@@ -5145,6 +5198,7 @@ class Instagram:
         ] = None,
         posts_since: Union[str, date, datetime, None] = None,
         posts_until: Union[str, date, datetime, None] = None,
+        posts_speed: Optional[Literal["fast"]] = None,
     ) -> Iterator[Dict[str, Any]]: ...
     @overload
     def creator_items(
@@ -5176,6 +5230,7 @@ class Instagram:
         ] = None,
         posts_since: Union[str, date, datetime, None] = None,
         posts_until: Union[str, date, datetime, None] = None,
+        posts_speed: Optional[Literal["fast"]] = None,
     ) -> Iterator[Union[Union[InstagramPost, InstagramAccount], Dict[str, Any]]]: ...
     def creator_items(
         self,
@@ -5206,6 +5261,7 @@ class Instagram:
         ] = None,
         posts_since: Union[str, date, datetime, None] = None,
         posts_until: Union[str, date, datetime, None] = None,
+        posts_speed: Optional[Literal["fast"]] = None,
     ) -> Iterator[Union[Union[InstagramPost, InstagramAccount], Dict[str, Any]]]:
         """Yield each item of one list part of `creator`, such as `creator_items(..., posts=200)` or the API's string `"posts:200"`, across as many calls as it needs, until the list ends. Stop the loop when you have enough. A count past what one call answers runs as a crawl job, which raises; read it with `jobs.results`."""
         return self._client._subject_items(
@@ -5219,6 +5275,7 @@ class Instagram:
                 "files": files,
                 "posts_since": posts_since,
                 "posts_until": posts_until,
+                "posts_speed": posts_speed,
             },
         )
 
@@ -5232,6 +5289,7 @@ class Instagram:
         post: Optional[bool] = None,
         comments: Union[bool, int, None] = None,
         likers: Optional[bool] = None,
+        views: Optional[bool] = None,
         raw: Literal[False, None] = None,
         cached: Union[
             Literal["live", "auto", "cache_only"],
@@ -5245,6 +5303,7 @@ class Instagram:
         comments_since: Union[str, date, datetime, None] = None,
         comments_until: Union[str, date, datetime, None] = None,
         callback_url: Optional[str] = None,
+        callback_authorization: Optional[str] = None,
         include: None = None,
     ) -> InstagramPostResponse: ...
     @overload
@@ -5257,6 +5316,7 @@ class Instagram:
         post: Optional[bool] = None,
         comments: Union[bool, int, None] = None,
         likers: Optional[bool] = None,
+        views: Optional[bool] = None,
         raw: Literal[True],
         cached: Union[
             Literal["live", "auto", "cache_only"],
@@ -5270,6 +5330,7 @@ class Instagram:
         comments_since: Union[str, date, datetime, None] = None,
         comments_until: Union[str, date, datetime, None] = None,
         callback_url: Optional[str] = None,
+        callback_authorization: Optional[str] = None,
         include: None = None,
     ) -> InstagramPostRawResponse: ...
     @overload
@@ -5282,6 +5343,7 @@ class Instagram:
         post: Optional[bool] = None,
         comments: Union[bool, int, None] = None,
         likers: Optional[bool] = None,
+        views: Optional[bool] = None,
         raw: Union[bool, Sequence[Literal["comments", "likers"]], None] = None,
         cached: Union[
             Literal["live", "auto", "cache_only"],
@@ -5295,6 +5357,7 @@ class Instagram:
         comments_since: Union[str, date, datetime, None] = None,
         comments_until: Union[str, date, datetime, None] = None,
         callback_url: Optional[str] = None,
+        callback_authorization: Optional[str] = None,
         include: Optional[str] = None,
     ) -> InstagramPostMixedResponse: ...
     def post(
@@ -5306,6 +5369,7 @@ class Instagram:
         post: Optional[bool] = None,
         comments: Union[bool, int, None] = None,
         likers: Optional[bool] = None,
+        views: Optional[bool] = None,
         raw: Union[bool, Sequence[Literal["comments", "likers"]], None] = None,
         cached: Union[
             Literal["live", "auto", "cache_only"],
@@ -5319,11 +5383,12 @@ class Instagram:
         comments_since: Union[str, date, datetime, None] = None,
         comments_until: Union[str, date, datetime, None] = None,
         callback_url: Optional[str] = None,
+        callback_authorization: Optional[str] = None,
         include: Optional[str] = None,
     ) -> InstagramPostMixedResponse:
         """Post
 
-        One post or reel: pick its details, comments and likers.
+        One post or reel: pick its details, comments, likers and stored views. In its details `views` is null, because the post's page shows no view count. The `views` part answers a reel's view count as we stored it and the time we read it. The first page of the creator's posts and reels (`/v2/raw/instagram/user_feed`) and the stored post (`/v2/stored/instagram/post`) also hold it. `is_pinned` is null, because the post's page does not say whether the post is pinned to the profile. `is_paid_partnership` is null, because the post's page carries no paid partnership label.
 
         A list part takes a count, such as `comments:200`.
 
@@ -5336,6 +5401,7 @@ class Instagram:
             post: Post details: Caption, counts, media and author. $0.0009. Default. True reads it.
             comments: Comments: Its comments. $0.03718 per 10,000 distinct comments. With no count it reads 20 comments (about 7 s); a call answers up to 1,577 (about 289 s) and runs a larger count as a job. Takes `comments_since` and `comments_until`. Takes `comments:raw`. Default. True reads its default count, a number reads that many.
             likers: Likers: The accounts that liked the post. $0.0100. Takes `likers:raw`. True reads it.
+            views: Stored views: A reel's view count as we last stored it, under `count`, with the time we read it as the part's `fetched_at` in `meta.parts`. A post we hold no view count for answers `not_cached` and is not billed. $0.0005. True reads it.
             raw: True, or a list of parts, to read those parts as the platform sent them.
             cached: How old a saved read may be. `live` always reads live, `auto` (default) answers a read saved in the last 24 hours and reads live past that, `cache_only` answers saved reads only. Under `auto`, when the account part’s live read cannot finish, it answers the newest record we stored of any age, with that record’s `fetched_at`, the failure in `live_error` and our last store time in `stored_at`. It applies to every part, the AI profile too. A raw part answers the saved copy of what the network sent, under the same rule, and the email part keeps a find for 21 days under `auto`. `<part>@<cached>` in `include` sets one part apart, such as `posts@live`.
             files: A comma list of files to save for the included parts: `thumbnail`, `image`, `video`. Each item links its saved files under `files`. Each saved file’s link stops working at the Unix time in its `e` parameter, so download the files you keep. Leave this parameter out to use the platform links instead.
@@ -5343,12 +5409,13 @@ class Instagram:
             comments_since: Keep `comments` to items on or after this date: `2025-09-01` or an RFC3339 time with a zone. The read ends at the count or this date, whichever it reaches first.
             comments_until: Keep `comments` to items on or before this date; `2025-09-30` covers that whole day in UTC.
             callback_url: An HTTPS URL that gets one POST when a crawl job this call started ends, with the job and its cost. It applies to each list whose rest runs as a job; a call that starts none ignores it. Send the POST’s Authorization in the `Callback-Authorization` header.
+            callback_authorization: The `Authorization` header of the POST to `callback_url`, such as `Bearer <your secret>`. The client sends it in the `Callback-Authorization` header, never in the URL.
             include: The API's comma list of parts, such as "account,posts:20". Not with part arguments.
         """
         return self._client._subject(
             _INSTAGRAM_POST,
             {"url": url, "shortcode": shortcode, "media_id": media_id},
-            {"post": post, "comments": comments, "likers": likers},
+            {"post": post, "comments": comments, "likers": likers, "views": views},
             {
                 "include": include,
                 "raw": raw,
@@ -5359,6 +5426,7 @@ class Instagram:
                 "comments_until": comments_until,
                 "callback_url": callback_url,
             },
+            {"Callback-Authorization": callback_authorization},
         )
 
     @overload
@@ -5496,6 +5564,7 @@ class TikTok:
         posts_since: Union[str, date, datetime, None] = None,
         posts_until: Union[str, date, datetime, None] = None,
         callback_url: Optional[str] = None,
+        callback_authorization: Optional[str] = None,
         include: None = None,
     ) -> TikTokCreatorResponse: ...
     @overload
@@ -5530,6 +5599,7 @@ class TikTok:
         posts_since: Union[str, date, datetime, None] = None,
         posts_until: Union[str, date, datetime, None] = None,
         callback_url: Optional[str] = None,
+        callback_authorization: Optional[str] = None,
         include: None = None,
     ) -> TikTokCreatorRawResponse: ...
     @overload
@@ -5564,6 +5634,7 @@ class TikTok:
         posts_since: Union[str, date, datetime, None] = None,
         posts_until: Union[str, date, datetime, None] = None,
         callback_url: Optional[str] = None,
+        callback_authorization: Optional[str] = None,
         include: Optional[str] = None,
     ) -> TikTokCreatorMixedResponse: ...
     def creator(
@@ -5597,6 +5668,7 @@ class TikTok:
         posts_since: Union[str, date, datetime, None] = None,
         posts_until: Union[str, date, datetime, None] = None,
         callback_url: Optional[str] = None,
+        callback_authorization: Optional[str] = None,
         include: Optional[str] = None,
     ) -> TikTokCreatorMixedResponse:
         """Creator
@@ -5625,6 +5697,7 @@ class TikTok:
             posts_since: Keep `posts` to items on or after this date: `2025-09-01` or an RFC3339 time with a zone. The read ends at the count or this date, whichever it reaches first.
             posts_until: Keep `posts` to items on or before this date; `2025-09-30` covers that whole day in UTC.
             callback_url: An HTTPS URL that gets one POST when a crawl job this call started ends, with the job and its cost. It applies to each list whose rest runs as a job; a call that starts none ignores it. Send the POST’s Authorization in the `Callback-Authorization` header.
+            callback_authorization: The `Authorization` header of the POST to `callback_url`, such as `Bearer <your secret>`. The client sends it in the `Callback-Authorization` header, never in the URL.
             include: The API's comma list of parts, such as "account,posts:20". Not with part arguments.
         """
         return self._client._subject(
@@ -5648,6 +5721,7 @@ class TikTok:
                 "posts_until": posts_until,
                 "callback_url": callback_url,
             },
+            {"Callback-Authorization": callback_authorization},
         )
 
     @overload
@@ -5799,6 +5873,7 @@ class TikTok:
         files: Union[Literal["thumbnail", "video"], Sequence[Literal["thumbnail", "video"]], None] = None,
         cursor: Optional[str] = None,
         callback_url: Optional[str] = None,
+        callback_authorization: Optional[str] = None,
         include: None = None,
     ) -> TikTokPostResponse: ...
     @overload
@@ -5820,6 +5895,7 @@ class TikTok:
         files: Union[Literal["thumbnail", "video"], Sequence[Literal["thumbnail", "video"]], None] = None,
         cursor: Optional[str] = None,
         callback_url: Optional[str] = None,
+        callback_authorization: Optional[str] = None,
         include: None = None,
     ) -> TikTokPostRawResponse: ...
     @overload
@@ -5841,6 +5917,7 @@ class TikTok:
         files: Union[Literal["thumbnail", "video"], Sequence[Literal["thumbnail", "video"]], None] = None,
         cursor: Optional[str] = None,
         callback_url: Optional[str] = None,
+        callback_authorization: Optional[str] = None,
         include: Optional[str] = None,
     ) -> TikTokPostMixedResponse: ...
     def post(
@@ -5861,6 +5938,7 @@ class TikTok:
         files: Union[Literal["thumbnail", "video"], Sequence[Literal["thumbnail", "video"]], None] = None,
         cursor: Optional[str] = None,
         callback_url: Optional[str] = None,
+        callback_authorization: Optional[str] = None,
         include: Optional[str] = None,
     ) -> TikTokPostMixedResponse:
         """Video
@@ -5883,6 +5961,7 @@ class TikTok:
             files: A comma list of files to save for the included parts: `thumbnail`, `video`. Each item links its saved files under `files`. Each saved file’s link stops working at the Unix time in its `e` parameter, so download the files you keep. Leave this parameter out to use the platform links instead.
             cursor: The `next_cursor` of an earlier answer, with `include` naming that one list.
             callback_url: An HTTPS URL that gets one POST when a crawl job this call started ends, with the job and its cost. It applies to each list whose rest runs as a job; a call that starts none ignores it. Send the POST’s Authorization in the `Callback-Authorization` header.
+            callback_authorization: The `Authorization` header of the POST to `callback_url`, such as `Bearer <your secret>`. The client sends it in the `Callback-Authorization` header, never in the URL.
             include: The API's comma list of parts, such as "account,posts:20". Not with part arguments.
         """
         return self._client._subject(
@@ -5897,6 +5976,7 @@ class TikTok:
                 "cursor": cursor,
                 "callback_url": callback_url,
             },
+            {"Callback-Authorization": callback_authorization},
         )
 
     @overload
@@ -6258,6 +6338,7 @@ class YouTube:
         cursor: Optional[str] = None,
         posts_since: Union[str, date, datetime, None] = None,
         callback_url: Optional[str] = None,
+        callback_authorization: Optional[str] = None,
         include: None = None,
     ) -> YouTubeCreatorResponse: ...
     @overload
@@ -6543,6 +6624,7 @@ class YouTube:
         cursor: Optional[str] = None,
         posts_since: Union[str, date, datetime, None] = None,
         callback_url: Optional[str] = None,
+        callback_authorization: Optional[str] = None,
         include: None = None,
     ) -> YouTubeCreatorRawResponse: ...
     @overload
@@ -6828,6 +6910,7 @@ class YouTube:
         cursor: Optional[str] = None,
         posts_since: Union[str, date, datetime, None] = None,
         callback_url: Optional[str] = None,
+        callback_authorization: Optional[str] = None,
         include: Optional[str] = None,
     ) -> YouTubeCreatorMixedResponse: ...
     def creator(
@@ -7112,6 +7195,7 @@ class YouTube:
         cursor: Optional[str] = None,
         posts_since: Union[str, date, datetime, None] = None,
         callback_url: Optional[str] = None,
+        callback_authorization: Optional[str] = None,
         include: Optional[str] = None,
     ) -> YouTubeCreatorMixedResponse:
         """Channel
@@ -7139,6 +7223,7 @@ class YouTube:
             cursor: The `next_cursor` of an earlier answer, with `include` naming that one list.
             posts_since: Keep `posts` to items on or after this date: `2025-09-01` or an RFC3339 time with a zone. The read ends at the count or this date, whichever it reaches first. Each item carries only an age label, such as "3 weeks ago". The read ends at the first page whose labels reach back past this date, and this list takes no until.
             callback_url: An HTTPS URL that gets one POST when a crawl job this call started ends, with the job and its cost. It applies to each list whose rest runs as a job; a call that starts none ignores it. Send the POST’s Authorization in the `Callback-Authorization` header.
+            callback_authorization: The `Authorization` header of the POST to `callback_url`, such as `Bearer <your secret>`. The client sends it in the `Callback-Authorization` header, never in the URL.
             include: The API's comma list of parts, such as "account,posts:20". Not with part arguments.
         """
         return self._client._subject(
@@ -7162,6 +7247,7 @@ class YouTube:
                 "posts_since": posts_since,
                 "callback_url": callback_url,
             },
+            {"Callback-Authorization": callback_authorization},
         )
 
     @overload
@@ -8574,6 +8660,7 @@ class YouTube:
         ] = None,
         cursor: Optional[str] = None,
         callback_url: Optional[str] = None,
+        callback_authorization: Optional[str] = None,
         include: None = None,
     ) -> YouTubePostResponse: ...
     @overload
@@ -8848,6 +8935,7 @@ class YouTube:
         ] = None,
         cursor: Optional[str] = None,
         callback_url: Optional[str] = None,
+        callback_authorization: Optional[str] = None,
         include: None = None,
     ) -> YouTubePostRawResponse: ...
     @overload
@@ -9122,6 +9210,7 @@ class YouTube:
         ] = None,
         cursor: Optional[str] = None,
         callback_url: Optional[str] = None,
+        callback_authorization: Optional[str] = None,
         include: Optional[str] = None,
     ) -> YouTubePostMixedResponse: ...
     def post(
@@ -9395,6 +9484,7 @@ class YouTube:
         ] = None,
         cursor: Optional[str] = None,
         callback_url: Optional[str] = None,
+        callback_authorization: Optional[str] = None,
         include: Optional[str] = None,
     ) -> YouTubePostMixedResponse:
         """Video
@@ -9418,6 +9508,7 @@ class YouTube:
             region: Read from an address in this country. Optional. A two-letter ISO 3166-1 code such as `US`, `GB` or `KR`, in any case. The call reads through a proxy address in that country, so it answers what a visitor there sees, such as a video shown only in some countries. Left out, the read leaves from any country. The price is the same.
             cursor: The `next_cursor` of an earlier answer, with `include` naming that one list.
             callback_url: An HTTPS URL that gets one POST when a crawl job this call started ends, with the job and its cost. It applies to each list whose rest runs as a job; a call that starts none ignores it. Send the POST’s Authorization in the `Callback-Authorization` header.
+            callback_authorization: The `Authorization` header of the POST to `callback_url`, such as `Bearer <your secret>`. The client sends it in the `Callback-Authorization` header, never in the URL.
             include: The API's comma list of parts, such as "account,posts:20". Not with part arguments.
         """
         return self._client._subject(
@@ -9433,6 +9524,7 @@ class YouTube:
                 "cursor": cursor,
                 "callback_url": callback_url,
             },
+            {"Callback-Authorization": callback_authorization},
         )
 
     @overload
@@ -10541,6 +10633,7 @@ class MetaAds:
         ] = None,
         cursor: Optional[str] = None,
         callback_url: Optional[str] = None,
+        callback_authorization: Optional[str] = None,
         include: None = None,
     ) -> MetaAdsAdvertiserResponse: ...
     @overload
@@ -10561,6 +10654,7 @@ class MetaAds:
         ] = None,
         cursor: Optional[str] = None,
         callback_url: Optional[str] = None,
+        callback_authorization: Optional[str] = None,
         include: None = None,
     ) -> MetaAdsAdvertiserRawResponse: ...
     @overload
@@ -10581,6 +10675,7 @@ class MetaAds:
         ] = None,
         cursor: Optional[str] = None,
         callback_url: Optional[str] = None,
+        callback_authorization: Optional[str] = None,
         include: Optional[str] = None,
     ) -> MetaAdsAdvertiserMixedResponse: ...
     def advertiser(
@@ -10600,6 +10695,7 @@ class MetaAds:
         ] = None,
         cursor: Optional[str] = None,
         callback_url: Optional[str] = None,
+        callback_authorization: Optional[str] = None,
         include: Optional[str] = None,
     ) -> MetaAdsAdvertiserMixedResponse:
         """Advertiser
@@ -10621,6 +10717,7 @@ class MetaAds:
             cached: How old a saved read may be. `live` always reads live, `auto` (default) answers a read saved in the last 24 hours and reads live past that, `cache_only` answers saved reads only. Under `auto`, when the account part’s live read cannot finish, it answers the newest record we stored of any age, with that record’s `fetched_at`, the failure in `live_error` and our last store time in `stored_at`. It applies to every part, the AI profile too. A raw part answers the saved copy of what the network sent, under the same rule, and the email part keeps a find for 21 days under `auto`. `<part>@<cached>` in `include` sets one part apart, such as `posts@live`.
             cursor: The `next_cursor` of an earlier answer, with `include` naming that one list.
             callback_url: An HTTPS URL that gets one POST when a crawl job this call started ends, with the job and its cost. It applies to each list whose rest runs as a job; a call that starts none ignores it. Send the POST’s Authorization in the `Callback-Authorization` header.
+            callback_authorization: The `Authorization` header of the POST to `callback_url`, such as `Bearer <your secret>`. The client sends it in the `Callback-Authorization` header, never in the URL.
             include: The API's comma list of parts, such as "account,posts:20". Not with part arguments.
         """
         return self._client._subject(
@@ -10628,6 +10725,7 @@ class MetaAds:
             {"name": name, "url": url, "handle": handle, "page_id": page_id},
             {"advertiser": advertiser, "ads": ads},
             {"include": include, "raw": raw, "cached": cached, "cursor": cursor, "callback_url": callback_url},
+            {"Callback-Authorization": callback_authorization},
         )
 
     @overload
@@ -10796,6 +10894,7 @@ class LinkedIn:
         ] = None,
         cursor: Optional[str] = None,
         callback_url: Optional[str] = None,
+        callback_authorization: Optional[str] = None,
         include: Optional[str] = None,
     ) -> LinkedInCompanyResponse:
         """Company
@@ -10818,6 +10917,7 @@ class LinkedIn:
             cached: How old a saved read may be. `live` always reads live, `auto` (default) answers a read saved in the last 24 hours and reads live past that, `cache_only` answers saved reads only. Under `auto`, when the account part’s live read cannot finish, it answers the newest record we stored of any age, with that record’s `fetched_at`, the failure in `live_error` and our last store time in `stored_at`. It applies to every part, the AI profile too. A raw part answers the saved copy of what the network sent, under the same rule, and the email part keeps a find for 21 days under `auto`. `<part>@<cached>` in `include` sets one part apart, such as `posts@live`.
             cursor: The `next_cursor` of an earlier answer, with `include` naming that one list.
             callback_url: An HTTPS URL that gets one POST when a crawl job this call started ends, with the job and its cost. It applies to each list whose rest runs as a job; a call that starts none ignores it. Send the POST’s Authorization in the `Callback-Authorization` header.
+            callback_authorization: The `Authorization` header of the POST to `callback_url`, such as `Bearer <your secret>`. The client sends it in the `Callback-Authorization` header, never in the URL.
             include: The API's comma list of parts, such as "account,posts:20". Not with part arguments.
         """
         return self._client._subject(
@@ -10825,6 +10925,7 @@ class LinkedIn:
             {"handle": handle, "url": url},
             {"account": account, "posts": posts, "jobs": jobs, "job_count": job_count, "ads": ads, "people": people},
             {"include": include, "cached": cached, "cursor": cursor, "callback_url": callback_url},
+            {"Callback-Authorization": callback_authorization},
         )
 
     def company_items(
@@ -10969,6 +11070,7 @@ class Xiaohongshu:
         ] = None,
         cursor: Optional[str] = None,
         callback_url: Optional[str] = None,
+        callback_authorization: Optional[str] = None,
         include: Optional[str] = None,
     ) -> XiaohongshuNoteResponse:
         """Note
@@ -10987,6 +11089,7 @@ class Xiaohongshu:
             cached: How old a saved read may be. `live` always reads live, `auto` (default) answers a read saved in the last 24 hours and reads live past that, `cache_only` answers saved reads only. Under `auto`, when the account part’s live read cannot finish, it answers the newest record we stored of any age, with that record’s `fetched_at`, the failure in `live_error` and our last store time in `stored_at`. It applies to every part, the AI profile too. A raw part answers the saved copy of what the network sent, under the same rule, and the email part keeps a find for 21 days under `auto`. `<part>@<cached>` in `include` sets one part apart, such as `posts@live`.
             cursor: The `next_cursor` of an earlier answer, with `include` naming that one list.
             callback_url: An HTTPS URL that gets one POST when a crawl job this call started ends, with the job and its cost. It applies to each list whose rest runs as a job; a call that starts none ignores it. Send the POST’s Authorization in the `Callback-Authorization` header.
+            callback_authorization: The `Authorization` header of the POST to `callback_url`, such as `Bearer <your secret>`. The client sends it in the `Callback-Authorization` header, never in the URL.
             include: The API's comma list of parts, such as "account,posts:20". Not with part arguments.
         """
         return self._client._subject(
@@ -10994,6 +11097,7 @@ class Xiaohongshu:
             {"note_id": note_id, "url": url},
             {"note": note, "comments": comments},
             {"include": include, "cached": cached, "cursor": cursor, "callback_url": callback_url},
+            {"Callback-Authorization": callback_authorization},
         )
 
     def note_items(

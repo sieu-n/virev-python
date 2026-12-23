@@ -63,7 +63,7 @@ def test_named_parts_send_the_include_string_they_stand_for(path: str, kwargs: D
 
 
 def test_the_owners_cell_in_both_forms_sends_one_query():
-    """#1128 p886: include="account,posts:20" as arguments."""
+    """include="account,posts:20" as arguments."""
     api, seen = recording()
     api.instagram.creator("romeestrijd", account=True, posts=20)
     api.instagram.creator(handle="romeestrijd", include="account,posts:20")
@@ -89,7 +89,7 @@ def test_settings_and_flags_combine_in_one_entry():
     api, seen = recording()
     api.instagram.creator("nike", posts=50, email="thorough", raw=["posts"], cached={"email": "live"})
     assert seen[0].url.params["include"] == "posts:50:raw,email:thorough@live"
-    # A raw part takes its own cached as its semantic form does (owner #1128 p890).
+    # A raw part takes its own cached as its semantic form does.
     api.instagram.creator("nike", posts=50, raw=["posts"], cached={"posts": "live"})
     assert seen[1].url.params["include"] == "posts:50:raw@live"
 
@@ -168,4 +168,33 @@ def test_every_subject_method_takes_its_parts_fields_and_options_by_name():
         wanted = set(fields) | {p["key"] for p in op["x-parts"]} | {p["name"] for p in op["parameters"]}
         if any(p.get("raw") for p in op["x-parts"]):
             wanted.add("raw")
+        if "Callback-Authorization" in op.get("x-headers", []):
+            wanted.add("callback_authorization")
         assert set(params) == wanted, path
+
+
+def test_callback_authorization_goes_in_a_header_of_the_call_and_its_next_page_never_in_a_url():
+    seen: List[httpx.Request] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen.append(request)
+        first = len(seen) == 1
+        posts = {"items": [{"id": "1"}], "next_cursor": "c1" if first else None, "has_more": first}
+        return httpx.Response(200, json={**EMPTY, "data": {"posts": posts}})
+
+    api = Virev(
+        api_key="kb_live_test",
+        base_url="https://api.test",
+        http_client=httpx.Client(transport=httpx.MockTransport(handler)),
+    )
+    hook: Dict[str, Any] = {"posts": 1, "callback_url": "https://example.com/hook"}
+    answer = api.instagram.creator("nike", **hook, callback_authorization="Bearer hook-secret")
+    assert answer.posts is not None
+    answer.posts.next_page()
+    assert [r.headers["callback-authorization"] for r in seen] == ["Bearer hook-secret"] * 2
+    assert [r.headers["authorization"] for r in seen] == ["Bearer kb_live_test"] * 2
+    assert all("secret" not in str(r.url) and "authorization" not in str(r.url).lower() for r in seen)
+
+    api.instagram.creator("nike", **hook)
+    assert seen[2].url == seen[0].url
+    assert set(seen[0].headers) - set(seen[2].headers) == {"callback-authorization"}

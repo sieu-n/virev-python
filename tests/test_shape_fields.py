@@ -1,9 +1,8 @@
 """Every model class the SDK publishes is a model of crawler-v3's own shape files, the ones api.virev.ai answers
-from (apps/api-portal/src/lib/crawler-copies/shapes/*.json), and reads only JSON keys that model has. 0.3.0 typed
-/v2 answers as the /v1 models (Profile, Post), so most typed attributes read None on the network-shaped answers
-(#1128 p888).
-SDK_TYPES=<folder that holds virev/> runs the check on another build, such as the published 0.3.0 wheel unpacked. The
-public repo has no shape files, so it skips there."""
+from (apps/api-portal/src/lib/crawler-copies/shapes/*.json), and reads only JSON keys that model has. An early build
+typed /v2 answers as the /v1 models (Profile, Post), so most typed attributes read None on the network-shaped answers.
+SDK_TYPES=<folder that holds virev/> runs the check on another build, such as a published wheel unpacked. The public
+repo has no shape files, so it skips there."""
 
 from __future__ import annotations
 
@@ -19,7 +18,8 @@ from generate import ANSWERS, SNAPSHOT
 
 ROOT = Path(__file__).resolve().parent.parent
 SHAPES = ROOT.parent.parent / "apps" / "api-portal" / "src" / "lib" / "crawler-copies" / "shapes"
-# The answer's own envelope and the two parts that are not a network's object: the email finder and the AI profile.
+# The answer's own envelope and the three parts that are not a network's object: the email finder, the AI profile and a
+# reel's stored view count.
 OWN_MODELS = (
     "ApiError",
     "ErrorEnvelope",
@@ -28,6 +28,7 @@ OWN_MODELS = (
     "V2Job",
     "ContactFindResult",
     "EnrichmentResponseData",
+    "InstagramPostViews",
 )
 # Each model class with the JSON keys its attributes read, from a fresh interpreter so SDK_TYPES can name another build.
 DUMP = """
@@ -124,7 +125,7 @@ def undeclared(value: Any, schema: Dict[str, Any], schemas: Dict[str, Any], at: 
 
 def test_every_field_of_a_recorded_answer_is_in_its_schema() -> None:
     """A field the API answers but the snapshot leaves out has no attribute in either SDK, such as `meta.parts[].source`
-    and a list's `total` before 0.4.0's snapshot named them."""
+    and a list's `total` before the snapshot named them."""
     snapshot = json.loads(SNAPSHOT.read_text())
     schemas = snapshot["components"]["schemas"]
     wrong = []

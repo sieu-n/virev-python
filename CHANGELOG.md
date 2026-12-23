@@ -1,5 +1,91 @@
 # Changelog
 
+## 0.6.0
+
+What changed in the calls' inputs and typed answers since 0.5.0, by endpoint.
+
+### Client
+
+- Reading the next page of one list no longer sends another list's options, such as `posts_since`, which the API answered with 400.
+
+### Every /v2 call
+
+- `meta.parts.items` can now be `null`.
+- `meta.parts.stopped` can now be `null`.
+
+### /v2/instagram/creator
+
+- The `posts_speed` input is new.
+- The `callback_authorization` input is new.
+- `posts.views_read_at` is new.
+- `posts.counts_read_at` is new.
+- `email.run.skipped.count` is new.
+- `tagged.views_read_at` is new.
+- `tagged.counts_read_at` is new.
+- `email.run.skipped.reason` can now be `addresses_not_checked`.
+- `email.emails.kind` is no longer `personal`.
+- `email.candidates.kind` is no longer `personal`.
+
+### /v2/instagram/post
+
+- The `callback_authorization` input is new.
+- `post.views_read_at` is new.
+- `post.counts_read_at` is new.
+- `views` is new.
+
+### /v2/linkedin/company
+
+- The `callback_authorization` input is new.
+- `ads.video_url` is new.
+- `ads.image_urls` is new.
+
+### /v2/meta_ads/ad
+
+- `ad.body_template` is new.
+- `ad.link_description_template` is new.
+
+### /v2/meta_ads/advertiser
+
+- The `callback_authorization` input is new.
+- `ads.body_template` is new.
+- `ads.link_description_template` is new.
+
+### /v2/tiktok/creator
+
+- The `callback_authorization` input is new.
+- `email.run.skipped.count` is new.
+- `email.run.skipped.reason` can now be `addresses_not_checked`.
+- `email.emails.kind` is no longer `personal`.
+- `email.candidates.kind` is no longer `personal`.
+
+### /v2/tiktok/post
+
+- The `callback_authorization` input is new.
+
+### /v2/xiaohongshu/creator
+
+- `account.is_verified` is new.
+
+### /v2/xiaohongshu/note
+
+- The `callback_authorization` input is new.
+
+### /v2/youtube/creator
+
+- The `callback_authorization` input is new.
+- `posts.live.is_upcoming` is new.
+- `shorts.live.is_upcoming` is new.
+- `lives.live.is_upcoming` is new.
+- `email.run.skipped.count` is new.
+- `email.run.skipped.reason` can now be `addresses_not_checked`.
+- `email.emails.kind` is no longer `personal`.
+- `email.candidates.kind` is no longer `personal`.
+
+### /v2/youtube/post
+
+- The `callback_authorization` input is new.
+- `post.live.is_upcoming` is new.
+
 ## 0.5.0
 
 List items no longer carry `key`, because api.virev.ai stopped sending it, so the list item classes such as InstagramPostItem are gone and each Page holds the network's model, such as InstagramPost. `youtube.creator()` takes `posts_since` and `region`, and `youtube.post()` takes `region`, an ISO country code. LinkedIn company posts gain `author` (LinkedInCompanyPagePostAuthor), `reposted_at` and `shown_as`, and their stats gain `own_posts` and `reposts`. Xiaohongshu creators gain `floor_counts`, and YouTube transcripts gain `captions`. `node scripts/repo/sdk-changelog.mjs 0.4.0` writes the list below from a diff of the 0.4.0 types and these.

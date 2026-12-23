@@ -107,9 +107,16 @@ class Virev(Resources):
         """Call any API path, such as a /v1 route, and return the parsed JSON answer."""
         return self._call(method, path, dict(params or {}), json)
 
-    def _call(self, method: str, path: str, params: Dict[str, Any], json: Any = None) -> Any:
+    def _call(
+        self,
+        method: str,
+        path: str,
+        params: Dict[str, Any],
+        json: Any = None,
+        headers: Optional[Mapping[str, str]] = None,
+    ) -> Any:
         query = {k: _wire(v) for k, v in params.items() if v is not None}
-        response = self._send(method, self.base_url + path, query, json)
+        response = self._send(method, self.base_url + path, query, json, headers or {})
         if response.is_success:
             return response.json()
         raise _error(response)
@@ -123,20 +130,26 @@ class Virev(Resources):
         ids: Mapping[str, Optional[str]],
         parts: Mapping[str, Any],
         options: Mapping[str, Any],
+        headers: Optional[Mapping[str, Optional[str]]] = None,
     ) -> A:
+        """One subject call. `headers` holds the arguments sent as a request header, never in the URL."""
         query = build_query(subject, ids, parts, options)
-        return self._answer(subject, query)
+        return self._answer(subject, query, {k: v for k, v in (headers or {}).items() if v is not None})
 
-    def _answer(self, subject: Subject[A], query: Dict[str, str]) -> A:
+    def _answer(self, subject: Subject[A], query: Dict[str, str], headers: Mapping[str, str]) -> A:
         def fetch(part: str, cursor: str) -> Optional[Page[Any]]:
             entries = [e for e in query.get("include", "").split(",") if e.split(":")[0].split("@")[0] == part]
-            again = {**query, "include": entries[0] if entries else part, "cursor": cursor}
-            answer = self._answer(subject, again)
+            # The API refuses another part's own option, such as posts_since or posts_speed, when include leaves that
+            # part out. A subject field can start with a part's name too, as note_id does on a note, and it stays.
+            others = tuple(f"{p.key}_" for p in subject.parts if p.key != part)
+            kept = {k: v for k, v in query.items() if k in subject.fields or not k.startswith(others)}
+            again = {**kept, "include": entries[0] if entries else part, "cursor": cursor}
+            answer = self._answer(subject, again, headers)
             _raise_if_job(answer, part)
             return getattr(answer, _attr(subject, part))
 
         cls = subject.answer_class(query.get("include", ""))
-        return cls(self._call("GET", subject.path, query), fetch)  # type: ignore[return-value]
+        return cls(self._call("GET", subject.path, query, headers=headers), fetch)  # type: ignore[return-value]
 
     def _subject_items(
         self,
@@ -152,17 +165,21 @@ class Virev(Resources):
             names = ", ".join(p.key for p in subject.parts if p.paged)
             raise TypeError(f"name exactly one list part to read item by item: {names}")
         part = lists[0].split(":")[0].split("@")[0]
-        answer = self._answer(subject, query)
+        answer = self._answer(subject, query, {})
         _raise_if_job(answer, part)
         page = getattr(answer, _attr(subject, part))
         if page is not None:
             yield from page.auto_paging_iter()
 
-    def _send(self, method: str, url: str, query: Dict[str, str], json: Any) -> httpx.Response:
+    def _send(
+        self, method: str, url: str, query: Dict[str, str], json: Any, headers: Mapping[str, str]
+    ) -> httpx.Response:
         attempt = 0
         while True:
             try:
-                response = self._http.request(method, url, params=query, json=json, headers=self._headers)
+                response = self._http.request(
+                    method, url, params=query, json=json, headers={**headers, **self._headers}
+                )
             except (httpx.ConnectError, httpx.ConnectTimeout):
                 if attempt >= self.max_retries:
                     raise

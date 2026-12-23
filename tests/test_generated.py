@@ -26,6 +26,16 @@ def test_every_generated_type_names_only_defined_types():
             typing.get_type_hints(value)
 
 
+def test_a_method_takes_callback_authorization_only_where_the_api_lists_its_header():
+    doc = json.loads(generate.SNAPSHOT.read_text())
+    creator = doc["paths"]["/v2/instagram/creator"]["get"]
+    doc["paths"] = {"/v2/instagram/creator": doc["paths"]["/v2/instagram/creator"]}
+    assert "callback_authorization" in generate.generate(doc)
+    del creator["x-headers"]
+    without = generate.generate(doc)
+    assert "callback_url" in without and "callback_authorization" not in without
+
+
 def test_every_typed_field_reads_a_key_of_its_schema():
     doc = json.loads(generate.SNAPSHOT.read_text())
     for name, schema in doc["components"]["schemas"].items():

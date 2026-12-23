@@ -59,25 +59,29 @@ def test_a_recorded_answer_of_every_subject_reads_as_typed_objects(name: str):
 
 
 def test_the_owners_answer_names_the_post_count_apart_from_the_posts():
-    """#1128 p886: 'posts': None in the printed account was the count, and the 20 posts sat in data.posts."""
-    fixture = FIXTURES["prod:/v2/instagram/creator"]
-    api, _ = replay(fixture["answer"])
+    """'posts': None in the printed account was the count, and the 20 posts sat in data.posts."""
+    body = json.loads(json.dumps(FIXTURES["prod:/v2/instagram/creator"]["answer"]))
+    # A stored profile read logged out holds no post count, so the case sets one.
+    saved = {**body["data"]["account"], "posts": 2819}
+    body["data"]["account"] = saved
+    api, _ = replay(body)
     answer = api.instagram.creator("romeestrijd", account=True, posts=20)
-    assert answer.account.followers_count == 7745687
+    assert answer.account.followers_count == saved["followers"] > 0
     assert answer.account.posts_count == 2819
-    assert answer.posts[0].caption == fixture["answer"]["data"]["posts"]["items"][0]["caption"]
+    assert answer.posts[0].caption == body["data"]["posts"]["items"][0]["caption"]
     assert answer.posts.has_more is True
     with pytest.raises(AttributeError, match="posts_count; the list itself is the answer's posts part"):
         _ = answer.account.posts
     shown = repr(answer)
-    assert "followers_count=7745687" in shown and "posts=Page(2 InstagramPosts" in shown and "None" not in shown
+    assert f"followers_count={saved['followers']}" in shown
+    assert "posts=Page(2 InstagramPosts" in shown and "None" not in shown
 
 
-def test_the_0_2_dict_reads_still_work():
+def test_reads_by_json_key_still_work():
     fixture = FIXTURES["prod:/v2/instagram/creator"]
     api, _ = replay(fixture["answer"])
     answer = api.instagram.creator("romeestrijd", include="account,posts:20")
-    assert answer["data"]["account"]["followers"] == 7745687
+    assert answer["data"]["account"]["followers"] == fixture["answer"]["data"]["account"]["followers"]
     assert answer["meta"]["cost"] == fixture["answer"]["meta"]["cost"]
     assert answer.get("errors", []) == []
     assert dict(answer) == fixture["answer"]
@@ -132,7 +136,7 @@ def _raw_ads(pages: List[Dict[str, Any]], cursor: Any) -> Dict[str, Any]:
 
 
 def test_a_list_part_read_raw_is_a_page_of_the_networks_own_pages_that_reads_on():
-    """p791: Meta Ads ads read raw was typed Page[Post] and held a plain dict."""
+    """Meta Ads ads read raw was typed Page[Post] and held a plain dict."""
     sent = _raw_ads([_ad_page("161966936869658", "1143404374711391"), _ad_page("3422506447952881")], "c1")
     api, seen = replay(sent, _raw_ads([_ad_page("1786898169218144")], None))
     answer = api.meta_ads.advertiser("15087023444", ads=30, raw=True)
@@ -179,6 +183,21 @@ def test_a_failed_part_is_none_and_named_in_errors():
     assert [(e.part, e.code) for e in answer.errors] == [("ai", "upstream_error")]
 
 
+def test_a_reels_stored_views_read_as_a_typed_count_and_a_post_with_none_names_the_miss():
+    meta = {"cost": "$0.0005", "request_id": "r", "cached": True, "parts": [{"part": "views", "cost": "$0.0005"}]}
+    miss = {"part": "views", "status": 404, "code": "not_cached", "message": "x"}
+    api, seen = replay(
+        {"data": {"views": {"count": 1234567}}, "meta": meta},
+        {"data": {"views": None}, "meta": {**meta, "cost": "$0", "parts": []}, "errors": [miss]},
+    )
+    reel = "https://www.instagram.com/reel/DWl4ib2DhCY/"
+    answer = api.instagram.post(reel, views=True)
+    assert isinstance(answer.views, types.InstagramPostViews) and answer.views.count == 1234567
+    assert seen[0].url.params["include"] == "views"
+    none = api.instagram.post(reel, views=True)
+    assert none.views is None and [(e.part, e.code) for e in none.errors] == [("views", "not_cached")]
+
+
 def page(items: List[int], cursor: Any, more: bool) -> Dict[str, Any]:
     return {
         "data": {"posts": {"items": [{"id": str(i)} for i in items], "next_cursor": cursor, "has_more": more}},
@@ -194,6 +213,26 @@ def test_a_page_reads_on_with_its_own_call_and_cursor():
     last = first.next_page()  # the replay answers its last page to every later call
     assert [p.id for p in last] == ["5"] and last.next_page() is None
     assert all(r.url.params["include"] == "posts:2" and r.url.params["posts_since"] == "2025-09-01" for r in seen)
+
+
+def test_a_lists_next_page_leaves_out_another_parts_options_and_keeps_its_own_and_the_subject():
+    def lists(**keys: Any) -> Dict[str, Any]:
+        body = {k: {"items": [{"id": "1"}], "next_cursor": c, "has_more": c is not None} for k, c in keys.items()}
+        return {"data": body, "meta": {"cost": "$0", "request_id": "r", "cached": False, "parts": []}}
+
+    api, seen = replay(lists(posts="p1", followers="f1"), lists(followers=None), lists(posts=None))
+    own = {"posts_since": "2025-01-01", "posts_speed": "fast"}
+    answer = api.instagram.creator("nike", posts=20, followers=50, files="thumbnail", **own)
+    answer.followers.next_page()
+    answer.posts.next_page()
+    every = {"handle": "nike", "files": "thumbnail"}
+    assert dict(seen[0].url.params) == {**every, **own, "include": "posts:20,followers:50"}
+    assert dict(seen[1].url.params) == {**every, "include": "followers:50", "cursor": "f1"}
+    assert dict(seen[2].url.params) == {**every, **own, "include": "posts:20", "cursor": "p1"}
+
+    api, seen = replay(lists(comments="c1"), lists(comments=None))
+    api.xiaohongshu.note(note_id="n1", note=True, comments=20).comments.next_page()
+    assert dict(seen[1].url.params) == {"note_id": "n1", "include": "comments:20", "cursor": "c1"}
 
 
 def test_items_yield_typed_items_across_calls_in_both_forms():
@@ -228,4 +267,4 @@ def test_a_model_pickles_and_compares_by_its_json():
     api, _ = replay(fixture["answer"])
     account = api.instagram.creator("romeestrijd").account
     again = pickle.loads(pickle.dumps(account))
-    assert again == account and again.followers_count == 7745687
+    assert again == account and again.followers_count == account.followers_count

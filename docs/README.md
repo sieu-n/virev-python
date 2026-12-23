@@ -1,6 +1,6 @@
 # Virev Python SDK docs
 
-One page per platform or tool of the Virev Social Data API, generated from the API's OpenAPI document. `pip install virev` installs the SDK, and [the README](../README.md) shows how to set up a client.
+One page per platform or tool of the Virev Social Data API, generated from the API's OpenAPI document for version 0.6.0 of the SDK. `pip install virev` installs the SDK, and [the README](../README.md) shows how to set up a client.
 
 ### Networks
 

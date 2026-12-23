@@ -3,7 +3,7 @@
 	"info": {
 		"title": "Social media data API reference",
 		"version": "5.0.0",
-		"description": "Profiles, posts, comments and ads from Instagram, TikTok, TikTok Shop, YouTube, LinkedIn, Facebook, the Meta Ad Library, Xiaohongshu, and Douyin, plus emails and Instagram DMs. A profile read costs $0.50 per 1,000 profiles, live or saved, and a read that answers an error costs nothing.\n\n## Your first call\n\n1. [Sign up](/sign-up) and top up $1. Your balance becomes $5.\n2. Copy your `kb_live_…` key from [API keys](/dashboard/keys). Keep it on your server, never in browser or app code.\n3. Send the key in the `Authorization: Bearer` header.\n\n```bash\ncurl \"https://api.virev.ai/v2/raw/instagram/web_profile_info?handle=mrbeast\" \\\n  -H \"Authorization: Bearer $VIREV_API_KEY\"\n```\n\nEvery answer is `{ data, meta }`. `meta` holds the cost, your balance after the call and a `request_id`, which also comes in the `X-Request-Id` header.\n\n```json\n{\n  \"data\": { \"...\": \"operation payload\" },\n  \"meta\": {\n    \"cost\": \"$0.0005\",\n    \"balance\": \"$4.9995\",\n    \"request_id\": \"req_de5f6bdc8ee143b29e5533ec34728e50\"\n  }\n}\n```\n\n## Errors\n\nNo error is billed. Each one answers an HTTP status and `{ \"error\": { \"code\", \"message\", \"request_id\" } }`.\n\n- `invalid_request` (400): A required parameter is missing or malformed.\n- `invalid_cursor` (400): The `cursor` is not from this list, or it expired. Start again without it.\n- `note_not_in_feed` (400): Take this Xiaohongshu note from a recent Explore feed answer.\n- `invalid_api_key` (401): The API key is missing, malformed or revoked.\n- `key_expired` (401): The API key passed its expiry date. Create a new key under [API keys](/dashboard/keys).\n- `key_deactivated` (401): The API key was deactivated. Activate it under [API keys](/dashboard/keys), or use another key.\n- `insufficient_balance` (402): Your balance is below this call's price. Top up, then retry.\n- `account_unavailable` (403): The platform does not show this account to the public, because it is private, hidden, restricted or gone. Do not retry.\n- `not_found` (404): The profile, advertiser or crawled page was not found.\n- `job_not_found` (404): The job id does not exist, has expired or belongs to another account.\n- `not_cached` (404): `cached=cache_only` found nothing saved for these arguments. Call again with `cached=auto` to fetch it.\n- `pipeline_paused` (409): Web search is paused on our side. Retry later.\n- `gone` (410): The path is retired. The message names its replacement.\n- `target_tls_failed`, `target_refused`, `target_unreachable`, `target_unavailable` (424): The site a web scraping call asked for failed, and the code says how.\n- `post_gated` (424): Only signed-in readers can open this post, such as an age-restricted Reel. Do not retry.\n- `rate_limit_exceeded` (429): Your organization passed its per-minute limit. Wait for `Retry-After`.\n- `rate_limited` (429): The platform slowed this read. Retry after `Retry-After`.\n- `upstream_error` (502 or 504): The platform read failed or timed out.\n- `scrape_blocked` (502): The platform blocked this read. Retry it.\n- `proxy_provider_down` (503): Live reads are down on our side. Retry after `Retry-After`.\n- `source_paused` (503): This source is paused. Retry later, after `Retry-After` if it is sent.\n- `profile_unreadable` (503): The email finder could not read the account in time. Retry, or use the thorough level, which waits longer.\n- `auth_unavailable`, `rate_limit_unavailable` or `billing_unavailable` (503): We could not check the key, count the call or confirm the charge, so no data came back. Retry.\n\nInstagram DM calls answer more codes of their own, and each message says what to do next.\n\n## Rate limits\n\nEach organization gets 1000 requests per minute, shared by all its API keys. Every response carries `X-RateLimit-Limit`, `X-RateLimit-Remaining` and `X-RateLimit-Reset`. On a `429`, wait for the `Retry-After` header before you retry.\n\n## Media URLs\n\nPlatform media URLs expire. With `cached=auto`, a saved answer with a dead link is read live. With `cache_only`, it is served as saved, and `meta.expired_links` counts its dead links. Outside Instagram, a dead link we copied, such as a profile picture, points to our copy, on a link that opens for at least 7 days.\n\nTo keep a file, add `files=` to a `/v2` call with `cached=auto` or `live`, such as `files=video,thumbnail` on [GET /v2/instagram/creator](/docs/instagram/creator). The answer then links our saved copies under `files`. The call costs the same, and saved files bill $64.50 per 1,000 GB a month until you delete them. Each saved file’s link stops working at the Unix time in its `e` parameter, so download the files you keep."
+		"description": "Profiles, posts, comments and ads from Instagram, TikTok, TikTok Shop, YouTube, LinkedIn, Facebook, the Meta Ad Library, Xiaohongshu, Douyin, X (Twitter), and Threads, plus emails and Instagram DMs. A profile read costs $0.50 per 1,000 profiles, live or saved, and a read that answers an error costs nothing.\n\n## Your first call\n\n1. [Sign up](/sign-up) and top up $1. Your balance becomes $5.\n2. Copy your `kb_live_…` key from [API keys](/dashboard/keys). Keep it on your server, never in browser or app code.\n3. Send the key in the `Authorization: Bearer` header.\n\n```bash\ncurl \"https://api.virev.ai/v2/raw/instagram/web_profile_info?handle=mrbeast\" \\\n  -H \"Authorization: Bearer $VIREV_API_KEY\"\n```\n\nEvery answer is `{ data, meta }`. `meta` holds the cost, your balance after the call and a `request_id`, which also comes in the `X-Request-Id` header.\n\n```json\n{\n  \"data\": { \"...\": \"operation payload\" },\n  \"meta\": {\n    \"cost\": \"$0.0005\",\n    \"balance\": \"$4.9995\",\n    \"request_id\": \"req_de5f6bdc8ee143b29e5533ec34728e50\"\n  }\n}\n```\n\n## Errors\n\nNo error is billed. Each one answers an HTTP status and `{ \"error\": { \"code\", \"message\", \"request_id\" } }`.\n\n- `invalid_request` (400): A required parameter is missing or malformed.\n- `invalid_cursor` (400): A `cursor` this list never gave out, or an expired one.\n- `note_not_in_feed` (400): Take this Xiaohongshu note from a recent Explore feed answer.\n- `invalid_api_key` (401): The API key is missing, malformed or revoked.\n- `key_expired` (401): The API key expired. Create a new one under [API keys](/dashboard/keys).\n- `key_deactivated` (401): The API key was deactivated. Activate it under [API keys](/dashboard/keys).\n- `insufficient_balance` (402): Your balance is below this call's price, so top up.\n- `account_unavailable` (403): The platform does not show this account to the public, because it is private, hidden, restricted or gone. Do not retry.\n- `not_found` (404): The profile, advertiser or crawled page was not found.\n- `job_not_found` (404): No job of yours has this id, or it expired.\n- `not_cached` (404): `cached=cache_only` found nothing saved for these arguments. Call again with `cached=auto` to fetch it.\n- `pipeline_paused` (409): Web search is paused on our side. Retry later.\n- `gone` (410): The path is retired. The message names its replacement.\n- `target_tls_failed`, `target_refused`, `target_unreachable`, `target_unavailable` (424): The site a web scraping call asked for failed, and the code says how.\n- `post_gated` (424): Only signed-in readers can open this post, such as an age-restricted Reel. Do not retry.\n- `rate_limit_exceeded` (429): Your organization passed its per-minute limit. Wait for `Retry-After`.\n- `rate_limited` (429): The platform slowed this read. Retry after `Retry-After`.\n- `upstream_error` (502 or 504): The platform read failed or timed out.\n- `scrape_blocked` (502): The platform blocked this read. Retry it.\n- `proxy_provider_down` (503): Live reads are down on our side. Retry after `Retry-After`.\n- `source_paused` (503): This source is paused. Retry later, after `Retry-After` if it is sent.\n- `profile_unreadable` (503): The email finder could not read the account in time. Retry, or use the thorough level, which waits longer.\n- `auth_unavailable`, `rate_limit_unavailable` or `billing_unavailable` (503): We could not check the key, count the call or confirm the charge. Retry.\n\nInstagram DM calls answer more codes of their own, and each message says what to do next.\n\n## Rate limits\n\nEach organization gets 1000 requests per minute, shared by all its API keys. Every response carries `X-RateLimit-Limit`, `X-RateLimit-Remaining` and `X-RateLimit-Reset`. On a `429`, wait for the `Retry-After` header before you retry.\n\n## Media URLs\n\nPlatform media URLs expire. With `cached=auto`, a saved answer with a dead link is read live. With `cache_only`, it is served as saved, and `meta.expired_links` counts its dead links. Outside Instagram, a dead link we copied, such as a profile picture, points to our copy, on a link that opens for at least 7 days.\n\nTo keep a file, add `files=` to a `/v2` call with `cached=auto` or `live`, such as `files=video,thumbnail` on [GET /v2/instagram/creator](/docs/instagram/creator). The answer then links our saved copies under `files`. The call costs the same, and saved files bill $64.50 per 1,000 GB a month until you delete them. Each saved file’s link stops working at the Unix time in its `e` parameter, so download the files you keep."
 	},
 	"paths": {
 		"/v2/instagram/creator": {
@@ -235,6 +235,16 @@
 						},
 						"x-label": "Posts until",
 						"x-placeholder": "2025-09-30"
+					},
+					{
+						"name": "posts_speed",
+						"in": "query",
+						"required": false,
+						"description": "How `posts` reads. `fast` reads page 1 logged out, in about 2 s. On that page `likes` and `comments` count Instagram alone, without Facebook crosspost counts, and these fields answer null: `facebook_likes`, `facebook_comments`, `shares`, `reposts`, `location`, `audio`, `alt_text`, `caption_edited`, `ai_label`, `video_duration`, `largest_video` and `paid_partners`. `views` and `is_pinned` stay. On pages after the first, `comments` is null and `posted_at` comes from the post’s media id. An account Instagram hides from logged-out visitors fails with 403. Left out, every field is read, and page 1 can wait longer when many calls run at once. The price is the same.",
+						"schema": {
+							"type": "string",
+							"enum": ["fast"]
+						}
 					},
 					{
 						"name": "callback_url",
@@ -473,7 +483,7 @@
 						}
 					},
 					"400": {
-						"description": "`invalid_request`: a parameter is missing, unknown or not valid, and the message names it. Nothing is charged.",
+						"description": "`invalid_request`: a parameter is missing, unknown or not valid, and the message names it. Nothing is charged. `invalid_cursor`: the `cursor` is not a `next_cursor` of this list, or it expired. Nothing is charged.",
 						"content": {
 							"application/json": {
 								"schema": {
@@ -521,7 +531,8 @@
 						"$ref": "#/components/responses/UpstreamTimeout"
 					}
 				},
-				"x-use-case": "Vet a creator's stats, posts and email"
+				"x-use-case": "Vet a creator's stats, posts and email",
+				"x-headers": ["Callback-Authorization"]
 			}
 		},
 		"/v2/instagram/post": {
@@ -550,17 +561,23 @@
 						"paged": false,
 						"raw": true,
 						"cached": true
+					},
+					{
+						"key": "views",
+						"paged": false,
+						"raw": false,
+						"cached": false
 					}
 				],
 				"x-dashboard-cost": "$0.000975",
 				"x-definition": "src/lib/v2/catalog.ts",
 				"x-example-query": {
 					"url": "https://www.instagram.com/reel/DWl4ib2DhCY/",
-					"include": "post,comments,likers"
+					"include": "post,comments,likers,views"
 				},
 				"x-capture-query": {
 					"url": "https://www.instagram.com/reel/DWl4ib2DhCY/",
-					"include": "post,comments:36,likers"
+					"include": "post,comments:36,likers,views"
 				},
 				"x-link-patterns": {
 					"input": "url",
@@ -586,7 +603,7 @@
 						}
 					]
 				},
-				"description": "One post or reel: pick its details, comments and likers.\n\nA list part takes a count, such as `comments:200`.",
+				"description": "One post or reel: pick its details, comments, likers and stored views. In its details `views` is null, because the post's page shows no view count. The `views` part answers a reel's view count as we stored it and the time we read it. The first page of the creator's posts and reels (`/v2/raw/instagram/user_feed`) and the stored post (`/v2/stored/instagram/post`) also hold it. `is_pinned` is null, because the post's page does not say whether the post is pinned to the profile. `is_paid_partnership` is null, because the post's page carries no paid partnership label.\n\nA list part takes a count, such as `comments:200`.",
 				"security": [
 					{
 						"bearerAuth": []
@@ -631,14 +648,14 @@
 						"name": "include",
 						"in": "query",
 						"required": false,
-						"description": "The parts to read, as a comma list, each written `<part>[:<setting>][:raw][@<cached>]`. Default `post,comments`.\n- `post` Post details: Caption, counts, media and author. $0.0009. Default.\n- `comments` Comments: Its comments. $0.03718 per 10,000 distinct comments. With no count it reads 20 comments (about 7 s); a call answers up to 1,577 (about 289 s) and runs a larger count as a job. Takes `comments_since` and `comments_until`. Takes `comments:raw`. Default.\n- `likers` Likers: The accounts that liked the post. $0.0100. Takes `likers:raw`.",
+						"description": "The parts to read, as a comma list, each written `<part>[:<setting>][:raw][@<cached>]`. Default `post,comments`.\n- `post` Post details: Caption, counts, media and author. $0.0009. Default.\n- `comments` Comments: Its comments. $0.03718 per 10,000 distinct comments. With no count it reads 20 comments (about 7 s); a call answers up to 1,577 (about 289 s) and runs a larger count as a job. Takes `comments_since` and `comments_until`. Takes `comments:raw`. Default.\n- `likers` Likers: The accounts that liked the post. $0.0100. Takes `likers:raw`.\n- `views` Stored views: A reel's view count as we last stored it, under `count`, with the time we read it as the part's `fetched_at` in `meta.parts`. A post we hold no view count for answers `not_cached` and is not billed. $0.0005.",
 						"schema": {
 							"type": "string",
 							"default": "post,comments"
 						},
 						"examples": {
 							"default": {
-								"value": "post,comments,likers",
+								"value": "post,comments,likers,views",
 								"x-disabled": true
 							}
 						}
@@ -783,6 +800,18 @@
 													},
 													"nullable": true,
 													"description": "Likers"
+												},
+												"views": {
+													"type": "object",
+													"required": ["count"],
+													"properties": {
+														"count": {
+															"type": "integer",
+															"description": "The reel's view count as we last stored it. The part's `fetched_at` in `meta.parts` is when we read it, and it is missing when we kept the count with no read time."
+														}
+													},
+													"nullable": true,
+													"description": "Stored views"
 												}
 											}
 										},
@@ -823,7 +852,7 @@
 						}
 					},
 					"400": {
-						"description": "`invalid_request`: a parameter is missing, unknown or not valid, and the message names it. Nothing is charged.",
+						"description": "`invalid_request`: a parameter is missing, unknown or not valid, and the message names it. Nothing is charged. `invalid_cursor`: the `cursor` is not a `next_cursor` of this list, or it expired. Nothing is charged.",
 						"content": {
 							"application/json": {
 								"schema": {
@@ -861,7 +890,8 @@
 						"$ref": "#/components/responses/UpstreamTimeout"
 					}
 				},
-				"x-use-case": "Check how one post performed and who engaged"
+				"x-use-case": "Check how one post performed and who engaged",
+				"x-headers": ["Callback-Authorization"]
 			}
 		},
 		"/v2/tiktok/creator": {
@@ -1265,7 +1295,7 @@
 						}
 					},
 					"400": {
-						"description": "`invalid_request`: a parameter is missing, unknown or not valid, and the message names it. Nothing is charged.",
+						"description": "`invalid_request`: a parameter is missing, unknown or not valid, and the message names it. Nothing is charged. `invalid_cursor`: the `cursor` is not a `next_cursor` of this list, or it expired. Nothing is charged.",
 						"content": {
 							"application/json": {
 								"schema": {
@@ -1303,7 +1333,8 @@
 						"$ref": "#/components/responses/UpstreamTimeout"
 					}
 				},
-				"x-use-case": "Vet a creator's reach, videos and email"
+				"x-use-case": "Vet a creator's reach, videos and email",
+				"x-headers": ["Callback-Authorization"]
 			}
 		},
 		"/v2/tiktok/post": {
@@ -1579,7 +1610,7 @@
 						}
 					},
 					"400": {
-						"description": "`invalid_request`: a parameter is missing, unknown or not valid, and the message names it. Nothing is charged.",
+						"description": "`invalid_request`: a parameter is missing, unknown or not valid, and the message names it. Nothing is charged. `invalid_cursor`: the `cursor` is not a `next_cursor` of this list, or it expired. Nothing is charged.",
 						"content": {
 							"application/json": {
 								"schema": {
@@ -1617,7 +1648,8 @@
 						"$ref": "#/components/responses/UpstreamTimeout"
 					}
 				},
-				"x-use-case": "Check how one video performed and why"
+				"x-use-case": "Check how one video performed and why",
+				"x-headers": ["Callback-Authorization"]
 			}
 		},
 		"/v2/youtube/creator": {
@@ -2543,7 +2575,7 @@
 						}
 					},
 					"400": {
-						"description": "`invalid_request`: a parameter is missing, unknown or not valid, and the message names it. Nothing is charged.",
+						"description": "`invalid_request`: a parameter is missing, unknown or not valid, and the message names it. Nothing is charged. `invalid_cursor`: the `cursor` is not a `next_cursor` of this list, or it expired. Nothing is charged.",
 						"content": {
 							"application/json": {
 								"schema": {
@@ -2581,7 +2613,8 @@
 						"$ref": "#/components/responses/UpstreamTimeout"
 					}
 				},
-				"x-use-case": "Get a channel's videos, stats and contact email"
+				"x-use-case": "Get a channel's videos, stats and contact email",
+				"x-headers": ["Callback-Authorization"]
 			}
 		},
 		"/v2/youtube/post": {
@@ -3373,7 +3406,7 @@
 						}
 					},
 					"400": {
-						"description": "`invalid_request`: a parameter is missing, unknown or not valid, and the message names it. Nothing is charged.",
+						"description": "`invalid_request`: a parameter is missing, unknown or not valid, and the message names it. Nothing is charged. `invalid_cursor`: the `cursor` is not a `next_cursor` of this list, or it expired. Nothing is charged.",
 						"content": {
 							"application/json": {
 								"schema": {
@@ -3411,7 +3444,8 @@
 						"$ref": "#/components/responses/UpstreamTimeout"
 					}
 				},
-				"x-use-case": "Check a video's comments, transcript and sponsors"
+				"x-use-case": "Check a video's comments, transcript and sponsors",
+				"x-headers": ["Callback-Authorization"]
 			}
 		},
 		"/v2/meta_ads/advertiser": {
@@ -3678,7 +3712,7 @@
 						}
 					},
 					"400": {
-						"description": "`invalid_request`: a parameter is missing, unknown or not valid, and the message names it. Nothing is charged.",
+						"description": "`invalid_request`: a parameter is missing, unknown or not valid, and the message names it. Nothing is charged. `invalid_cursor`: the `cursor` is not a `next_cursor` of this list, or it expired. Nothing is charged.",
 						"content": {
 							"application/json": {
 								"schema": {
@@ -3716,7 +3750,8 @@
 						"$ref": "#/components/responses/UpstreamTimeout"
 					}
 				},
-				"x-use-case": "See every ad a brand runs on Meta"
+				"x-use-case": "See every ad a brand runs on Meta",
+				"x-headers": ["Callback-Authorization"]
 			}
 		},
 		"/v2/meta_ads/ad": {
@@ -4456,7 +4491,7 @@
 						}
 					},
 					"400": {
-						"description": "`invalid_request`: a parameter is missing, unknown or not valid, and the message names it. Nothing is charged.",
+						"description": "`invalid_request`: a parameter is missing, unknown or not valid, and the message names it. Nothing is charged. `invalid_cursor`: the `cursor` is not a `next_cursor` of this list, or it expired. Nothing is charged.",
 						"content": {
 							"application/json": {
 								"schema": {
@@ -4494,7 +4529,8 @@
 						"$ref": "#/components/responses/UpstreamTimeout"
 					}
 				},
-				"x-use-case": "Research a company's posts, hiring and ads"
+				"x-use-case": "Research a company's posts, hiring and ads",
+				"x-headers": ["Callback-Authorization"]
 			}
 		},
 		"/v2/linkedin/post": {
@@ -5339,7 +5375,7 @@
 						}
 					},
 					"400": {
-						"description": "`invalid_request`: a parameter is missing, unknown or not valid, and the message names it. Nothing is charged.",
+						"description": "`invalid_request`: a parameter is missing, unknown or not valid, and the message names it. Nothing is charged. `invalid_cursor`: the `cursor` is not a `next_cursor` of this list, or it expired. Nothing is charged.",
 						"content": {
 							"application/json": {
 								"schema": {
@@ -5377,7 +5413,8 @@
 						"$ref": "#/components/responses/UpstreamTimeout"
 					}
 				},
-				"x-use-case": "Check how one note performed and who engaged"
+				"x-use-case": "Check how one note performed and who engaged",
+				"x-headers": ["Callback-Authorization"]
 			}
 		},
 		"/v1/jobs/{job_id}": {
@@ -5403,7 +5440,7 @@
 						"example": "job_9a166c3ca35778f307e9c0468c5664d3"
 					}
 				],
-				"x-definition": "src/lib/openapi-crawl-jobs.ts",
+				"x-definition": "src/lib/openapi/v1-crawl-jobs.ts",
 				"x-example-query": {
 					"job_id": "job_9a166c3ca35778f307e9c0468c5664d3"
 				},
@@ -5465,13 +5502,13 @@
 												"error": {
 													"type": "string",
 													"nullable": true,
-													"description": "Null unless failed. A failed target carries its own code; incomplete_result appears only when it has none and pages of the result are missing. profile_not_found, post_not_found, upstream_not_found or not_found: the target does not exist or is not visible; a web page that answered 404 or 410 reads not_found, as a sync call answers it. account_unavailable: the account exists, but the platform does not show it to the public (private, restricted, or hidden by Instagram), the same code a sync call answers; results answer 403. Retrying will not change the result until the account changes. not_cached: cached=cache_only found no saved read. incomplete_result: pages of the result are missing; results answer 502. target_tls_failed, target_refused, target_unreachable or target_unavailable: the target site of a web job failed the read, the same code a sync call answers; results answer 424. post_gated: Instagram shows the post only to signed-in readers, and none of our readers could open it, the same code a sync call answers; results answer 424. note_not_in_feed: Xiaohongshu opens a note only after an Explore feed answer listed it, so take the note from a recent Explore feed answer, the same code a sync call answers; results answer 400. scrape_blocked: the platform blocked the read, the same code a sync call answers; retry later with a new job. capacity_exhausted: no logged-in reader was free, and source_paused: the source is paused, the same codes a sync call answers; results answer 503; retry later with a new job. temporarily_unavailable: the target could not be read for now (a spent wait or a failed proxy transport); results answer 503; retry later with a new job. result_item_too_large: one result unit exceeds the delivery budget. result_snapshot_missing or result_snapshot_corrupt: the crawler could not serve the retained result of a paid job, and its charge is refunded; if the crawler serves it again, a later results read returns it and charges the job again. crawler_submit_400, crawler_submit_404 or crawler_submit_422: the crawl service refused the job request. crawler_job_failed: any other failure; the same job is not expected to succeed if resubmitted. cancelled: the job was cancelled with POST /v1/jobs/{job_id}/cancel. A job cancelled or failed while it ran bills the distinct items results_url answered while it ran, and nothing more. To keep its items, read results_url with partial reads before you cancel; once it stops, results_url answers its error. result_snapshot_missing and result_snapshot_corrupt follow a charge, and that charge is refunded."
+													"description": "Null unless failed. A failed target carries its own code; incomplete_result appears only when it has none and pages of the result are missing. profile_not_found, post_not_found, upstream_not_found or not_found: the target does not exist or is not visible. A web page that answered 404 or 410 reads not_found, as a sync call answers it. account_unavailable: the account exists, but the platform does not show it to the public (private, restricted or hidden), the same code a sync call answers; results answer 403. Retrying will not change the result until the account changes. not_cached: cached=cache_only found no saved read. incomplete_result: pages of the result are missing; results answer 502. target_tls_failed, target_refused, target_unreachable or target_unavailable: the target site of a web job failed the read, the same code a sync call answers; results answer 424. post_gated: Instagram shows the post only to signed-in readers, the same code a sync call answers; results answer 424. note_not_in_feed: Xiaohongshu opens a note only after an Explore feed answer listed it, so take the note from a recent Explore feed answer, the same code a sync call answers; results answer 400. scrape_blocked: the platform blocked the read, the same code a sync call answers; retry later with a new job. capacity_exhausted: the read could not run, and source_paused: the source is paused, the same codes a sync call answers; results answer 503; retry later with a new job. temporarily_unavailable: the target could not be read for now; results answer 503; retry later with a new job. result_item_too_large: one result is too large for the selected mode. result_snapshot_missing or result_snapshot_corrupt: the retained result of a paid job is unavailable, and its charge is refunded; if it becomes available again, a later results read returns it and charges the job again. crawler_submit_400, crawler_submit_404 or crawler_submit_422: the job request was refused before any read. crawler_job_failed: any other failure; the same job is not expected to succeed if resubmitted. cancelled: the job was cancelled with POST /v1/jobs/{job_id}/cancel. A job cancelled or failed while it ran bills the distinct items results_url answered while it ran, and nothing more. To keep its items, read results_url with partial reads before you cancel; once it stops, results_url answers its error. result_snapshot_missing and result_snapshot_corrupt follow a charge, and that charge is refunded."
 												},
 												"retry_at": {
 													"type": "string",
 													"format": "date-time",
 													"nullable": true,
-													"description": "Null unless the job failed temporarily_unavailable because a crawl route was closed for every caller. Then it is when the route opens again, and the response carries the same time as a Retry-After header in seconds. Submit a new job after it."
+													"description": "Null unless the job failed temporarily_unavailable because the read was closed for every caller. Then it is when the read opens again, and the response carries the same time as a Retry-After header in seconds. Submit a new job after it."
 												},
 												"total": {
 													"type": "integer",
@@ -5612,7 +5649,7 @@
 						}
 					}
 				],
-				"x-definition": "src/lib/openapi-crawl-jobs.ts",
+				"x-definition": "src/lib/openapi/v1-crawl-jobs.ts",
 				"x-example-query": {
 					"job_id": "job_9a166c3ca35778f307e9c0468c5664d3"
 				},
@@ -5671,7 +5708,7 @@
 															"stop_reason": {
 																"type": "string",
 																"nullable": true,
-																"description": "Why this target’s read stopped, as a one-page answer names it. `wait_budget`: the target waited 24 h in all for a free reader or a pause, so it ended with the pages it read, and `next_cursor` reads on."
+																"description": "Why this target’s read stopped, as a one-page answer names it. `wait_budget`: the target waited 24 h in all, so it ended with the pages it read, and `next_cursor` reads on."
 															},
 															"next_cursor": {
 																"type": "string",
@@ -5715,7 +5752,7 @@
 						}
 					},
 					"202": {
-						"description": "The job is not ready, and the body is the job as status_url answers it. A running job that has read pages also carries results, the pages read so far, with complete false and next_cursor. Read again from next_cursor for the pages after them, before or after the job is ready. The job bills each distinct item once, when it ends. A job cancelled or failed while it ran bills the distinct items results_url answered while it ran, and nothing more. To keep its items, read results_url with partial reads before you cancel; once it stops, results_url answers its error. Such a job answers 202, with no results, until the crawler has stopped it. A read answers 402 when the balance cannot pay for the items read so far. This is a synthetic contract example, not a live capture.",
+						"description": "The job is not ready, and the body is the job as status_url answers it. A running job that has read pages also carries results, the pages read so far, with complete false and next_cursor. Read again from next_cursor for the pages after them, before or after the job is ready. The job bills each distinct item once, when it ends. A job cancelled or failed while it ran bills the distinct items results_url answered while it ran, and nothing more. To keep its items, read results_url with partial reads before you cancel; once it stops, results_url answers its error. Such a job answers 202, with no results, until it has stopped. A read answers 402 when the balance cannot pay for the items read so far. This is a synthetic contract example, not a live capture.",
 						"x-example-provenance": "synthetic-contract",
 						"content": {
 							"application/json": {
@@ -5772,13 +5809,13 @@
 												"error": {
 													"type": "string",
 													"nullable": true,
-													"description": "Null unless failed. A failed target carries its own code; incomplete_result appears only when it has none and pages of the result are missing. profile_not_found, post_not_found, upstream_not_found or not_found: the target does not exist or is not visible; a web page that answered 404 or 410 reads not_found, as a sync call answers it. account_unavailable: the account exists, but the platform does not show it to the public (private, restricted, or hidden by Instagram), the same code a sync call answers; results answer 403. Retrying will not change the result until the account changes. not_cached: cached=cache_only found no saved read. incomplete_result: pages of the result are missing; results answer 502. target_tls_failed, target_refused, target_unreachable or target_unavailable: the target site of a web job failed the read, the same code a sync call answers; results answer 424. post_gated: Instagram shows the post only to signed-in readers, and none of our readers could open it, the same code a sync call answers; results answer 424. note_not_in_feed: Xiaohongshu opens a note only after an Explore feed answer listed it, so take the note from a recent Explore feed answer, the same code a sync call answers; results answer 400. scrape_blocked: the platform blocked the read, the same code a sync call answers; retry later with a new job. capacity_exhausted: no logged-in reader was free, and source_paused: the source is paused, the same codes a sync call answers; results answer 503; retry later with a new job. temporarily_unavailable: the target could not be read for now (a spent wait or a failed proxy transport); results answer 503; retry later with a new job. result_item_too_large: one result unit exceeds the delivery budget. result_snapshot_missing or result_snapshot_corrupt: the crawler could not serve the retained result of a paid job, and its charge is refunded; if the crawler serves it again, a later results read returns it and charges the job again. crawler_submit_400, crawler_submit_404 or crawler_submit_422: the crawl service refused the job request. crawler_job_failed: any other failure; the same job is not expected to succeed if resubmitted. cancelled: the job was cancelled with POST /v1/jobs/{job_id}/cancel. A job cancelled or failed while it ran bills the distinct items results_url answered while it ran, and nothing more. To keep its items, read results_url with partial reads before you cancel; once it stops, results_url answers its error. result_snapshot_missing and result_snapshot_corrupt follow a charge, and that charge is refunded."
+													"description": "Null unless failed. A failed target carries its own code; incomplete_result appears only when it has none and pages of the result are missing. profile_not_found, post_not_found, upstream_not_found or not_found: the target does not exist or is not visible. A web page that answered 404 or 410 reads not_found, as a sync call answers it. account_unavailable: the account exists, but the platform does not show it to the public (private, restricted or hidden), the same code a sync call answers; results answer 403. Retrying will not change the result until the account changes. not_cached: cached=cache_only found no saved read. incomplete_result: pages of the result are missing; results answer 502. target_tls_failed, target_refused, target_unreachable or target_unavailable: the target site of a web job failed the read, the same code a sync call answers; results answer 424. post_gated: Instagram shows the post only to signed-in readers, the same code a sync call answers; results answer 424. note_not_in_feed: Xiaohongshu opens a note only after an Explore feed answer listed it, so take the note from a recent Explore feed answer, the same code a sync call answers; results answer 400. scrape_blocked: the platform blocked the read, the same code a sync call answers; retry later with a new job. capacity_exhausted: the read could not run, and source_paused: the source is paused, the same codes a sync call answers; results answer 503; retry later with a new job. temporarily_unavailable: the target could not be read for now; results answer 503; retry later with a new job. result_item_too_large: one result is too large for the selected mode. result_snapshot_missing or result_snapshot_corrupt: the retained result of a paid job is unavailable, and its charge is refunded; if it becomes available again, a later results read returns it and charges the job again. crawler_submit_400, crawler_submit_404 or crawler_submit_422: the job request was refused before any read. crawler_job_failed: any other failure; the same job is not expected to succeed if resubmitted. cancelled: the job was cancelled with POST /v1/jobs/{job_id}/cancel. A job cancelled or failed while it ran bills the distinct items results_url answered while it ran, and nothing more. To keep its items, read results_url with partial reads before you cancel; once it stops, results_url answers its error. result_snapshot_missing and result_snapshot_corrupt follow a charge, and that charge is refunded."
 												},
 												"retry_at": {
 													"type": "string",
 													"format": "date-time",
 													"nullable": true,
-													"description": "Null unless the job failed temporarily_unavailable because a crawl route was closed for every caller. Then it is when the route opens again, and the response carries the same time as a Retry-After header in seconds. Submit a new job after it."
+													"description": "Null unless the job failed temporarily_unavailable because the read was closed for every caller. Then it is when the read opens again, and the response carries the same time as a Retry-After header in seconds. Submit a new job after it."
 												},
 												"total": {
 													"type": "integer",
@@ -5882,7 +5919,7 @@
 						}
 					},
 					"400": {
-						"description": "Invalid cursor or query parameters. invalid_request: the crawler refused the job's body before any read, so the job read and billed nothing. note_not_in_feed: no Explore feed answer listed the Xiaohongshu note, so the job read and billed nothing."
+						"description": "Invalid cursor or query parameters. invalid_request: the job's body was refused before any read, so the job read and billed nothing. note_not_in_feed: no Explore feed answer listed the Xiaohongshu note, so the job read and billed nothing."
 					},
 					"401": {
 						"description": "Invalid or revoked API key."
@@ -5900,13 +5937,13 @@
 						"description": "A result unit does not fit one answer in the selected mode. The job failed before billing."
 					},
 					"424": {
-						"description": "A single-body web job whose target site failed the read: the code its sync call answers, one of target_tls_failed, target_refused, target_unreachable, target_unavailable. post_gated: an Instagram post only signed-in readers see, which none of our readers could open. A job cancelled or failed while it ran bills the distinct items results_url answered while it ran, and nothing more. To keep its items, read results_url with partial reads before you cancel; once it stops, results_url answers its error. The error message ends with what the job billed."
+						"description": "A single-body web job whose target site failed the read: the code its sync call answers, one of target_tls_failed, target_refused, target_unreachable, target_unavailable. post_gated: an Instagram post only signed-in readers see. A job cancelled or failed while it ran bills the distinct items results_url answered while it ran, and nothing more. To keep its items, read results_url with partial reads before you cancel; once it stops, results_url answers its error. The error message ends with what the job billed."
 					},
 					"502": {
 						"description": "scrape_blocked: the platform blocked the read, answered as a sync call answers it. incomplete_result: pages of the result are missing. upstream_error: the job failed. A job cancelled or failed while it ran bills the distinct items results_url answered while it ran, and nothing more. To keep its items, read results_url with partial reads before you cancel; once it stops, results_url answers its error. The error message ends with what the job billed."
 					},
 					"503": {
-						"description": "temporarily_unavailable: the job failed because a crawl route was closed for every caller. Retry-After gives the seconds until it opens again; submit a new job then. capacity_exhausted or source_paused: no logged-in reader was free or the source is paused, as a sync call answers; submit a new job later. A job cancelled or failed while it ran bills the distinct items results_url answered while it ran, and nothing more. To keep its items, read results_url with partial reads before you cancel; once it stops, results_url answers its error. The error message ends with what the job billed. Without Retry-After, 503 means the job service was unavailable; retry without a second charge.",
+						"description": "temporarily_unavailable: the job failed because the read was closed for every caller. Retry-After gives the seconds until it opens again; submit a new job then. capacity_exhausted or source_paused: the read could not run or the source is paused, as a sync call answers; submit a new job later. A job cancelled or failed while it ran bills the distinct items results_url answered while it ran, and nothing more. To keep its items, read results_url with partial reads before you cancel; once it stops, results_url answers its error. The error message ends with what the job billed. Without Retry-After, 503 means the job service was unavailable; retry without a second charge.",
 						"headers": {
 							"Retry-After": {
 								"description": "On a queued or running job: the seconds to wait before the next poll, 2 while the job is young and then a quarter of its age, up to 10. A job reads ready within about a second of its last target ending. On a job failed temporarily_unavailable: the seconds until the closed crawl route opens again, the same time as retry_at.",
@@ -5945,7 +5982,7 @@
 						"example": "job_8a4d567dc8fe4fb08b6bda6f6bb4f20b"
 					}
 				],
-				"x-definition": "src/lib/openapi-extras.ts",
+				"x-definition": "src/lib/openapi/v1-extras.ts",
 				"x-example-query": {
 					"job_id": "job_8a4d567dc8fe4fb08b6bda6f6bb4f20b"
 				},
@@ -6037,15 +6074,16 @@
 		"schemas": {
 			"ApiError": {
 				"type": "object",
-				"required": ["code", "message", "request_id"],
+				"required": ["code", "request_id"],
 				"properties": {
 					"code": {
 						"type": "string",
-						"example": "invalid_api_key"
+						"example": "invalid_request"
 					},
 					"message": {
 						"type": "string",
-						"example": "Missing or malformed API key."
+						"description": "What went wrong, in words. A refused key (401 `invalid_api_key`, `key_expired` or `key_deactivated`) answers no message, only its code and request id.",
+						"example": "q query parameter is required"
 					},
 					"request_id": {
 						"type": "string",
@@ -6069,7 +6107,7 @@
 					},
 					"best_email": {
 						"type": "string",
-						"description": "The first active contactable address. For a company asked about people or a role, this is the requested person's verified address, from `emails` or `candidates`, and the eligible inbox on the company site only when no requested person has one. For a company alone it is that inbox. A `valid` candidate still bills when `best_email` is null.",
+						"description": "The first active contactable address. For a company asked about people or a role, this is the requested person's address from `emails` or `candidates`, and a desk inbox the company's pages show, such as `sales@`, only when no requested person has one. For a company alone it is that desk inbox. Either way the domain's mail server accepted the address. An address a page printed that no mailbox check accepted is never `best_email`. A `valid` candidate still bills when `best_email` is null.",
 						"nullable": true
 					},
 					"subject": {
@@ -6126,7 +6164,7 @@
 									},
 									"handle": {
 										"type": "string",
-										"description": "Its handle."
+										"description": "Its handle, or the YouTube channel id when the call asked by one."
 									}
 								}
 							}
@@ -6273,7 +6311,7 @@
 										},
 										"checked_at": {
 											"type": "string",
-											"description": "When the checks last ran.",
+											"description": "When the checks last ran. A stored answer gives the time of the stored check, not the time of the call.",
 											"nullable": true
 										}
 									}
@@ -6288,7 +6326,7 @@
 								},
 								"last_seen_at": {
 									"type": "string",
-									"description": "When the finder last saw the address."
+									"description": "When the finder last saw the address. A stored answer gives the stored row’s time, not the time of the call."
 								},
 								"person": {
 									"type": "integer",
@@ -6317,8 +6355,8 @@
 								},
 								"kind": {
 									"type": "string",
-									"description": "Company answers: `personal` for a free mail domain such as gmail.com or naver.com, else `work`.",
-									"enum": ["work", "personal"]
+									"description": "Company answers: `work`, an address on the company’s own domain. A free mail `domain` such as gmail.com or naver.com answers 400 `invalid_request`.",
+									"enum": ["work"]
 								}
 							}
 						}
@@ -6335,7 +6373,7 @@
 								"properties": {
 									"handle": {
 										"type": "string",
-										"description": "Its handle."
+										"description": "Its handle, with no `@`. A YouTube channel whose handle the finder does not know has its channel id, such as `UCBJycsmduvYEL83R_U4JriQ`."
 									},
 									"url": {
 										"type": "string",
@@ -6768,7 +6806,7 @@
 								"properties": {
 									"hit": {
 										"type": "boolean",
-										"description": "True when the answer came from the stored run and no page was fetched."
+										"description": "True when the answer came from a stored run, so this run fetched no page. With `cached` `auto`, a `domain` find answers from the stored run while one at the asked level or deeper is under 21 days old. A `cache_only` answer always has `hit` true, because a subject with no stored run answers 404 `not_cached`."
 									},
 									"read_ms": {
 										"type": "integer",
@@ -6776,12 +6814,12 @@
 									},
 									"last_run_at": {
 										"type": "string",
-										"description": "When the stored run ran.",
+										"description": "When the stored run this answer reads from ran.",
 										"nullable": true
 									},
 									"last_run_level": {
 										"type": "string",
-										"description": "The level of the stored run.",
+										"description": "The level of the stored run this answer reads from. A thorough answer reads from a stored thorough run, and a fast answer reads from a thorough run when that is the newest stored one.",
 										"enum": ["fast", "thorough", null],
 										"nullable": true
 									}
@@ -6800,7 +6838,7 @@
 									"properties": {
 										"url": {
 											"type": "string",
-											"description": "The page."
+											"description": "The page, or a label for a profile read: `live profile read` for the subject’s own profile, `sibling <platform>:<handle>`, such as `sibling instagram:zachchoi`, for a linked account. A profile read’s `outcome` is `ok`, `blocked` or `timeout` with `status` null, or `error` with `status` 404 when the platform has no such account."
 										},
 										"why": {
 											"type": "string",
@@ -6909,18 +6947,22 @@
 									"properties": {
 										"step": {
 											"type": "string",
-											"description": "The step, such as `pages`."
+											"description": "The step, such as `company_pages`, or a page the run did not read as its role and URL, such as `legal https://example.com/impressum`."
 										},
 										"reason": {
 											"type": "string",
-											"description": "Why it was left out.",
-											"enum": ["budget", "not_needed", "blocked", "paused", "level"]
+											"description": "Why it was left out, such as `not_needed` when the find could answer without it, or `addresses_not_checked` when the finder holds addresses that no mailbox check has judged. `count` says how many.",
+											"enum": ["budget", "not_needed", "blocked", "paused", "level", "addresses_not_checked"]
 										},
 										"place": {
 											"type": "string",
 											"description": "Where the step would have looked: their profile, their other social accounts, the links in their bio, their own website or websites the finder guessed. Null for a step of no place.",
 											"enum": ["profile", "other_accounts", "bio_links", "own_site", "guessed_sites", null],
 											"nullable": true
+										},
+										"count": {
+											"type": "integer",
+											"description": "Only with `addresses_not_checked`: how many addresses the finder holds at the domain that no mailbox check has judged, so the answer leaves them out."
 										}
 									}
 								}
@@ -7204,8 +7246,8 @@
 								},
 								"kind": {
 									"type": "string",
-									"description": "`personal` for a free mail domain such as gmail.com or naver.com, else `work`.",
-									"enum": ["work", "personal"]
+									"description": "`work`, an address on the company’s own domain. A free mail `domain` such as gmail.com or naver.com answers 400 `invalid_request`.",
+									"enum": ["work"]
 								}
 							}
 						}
@@ -8155,6 +8197,16 @@
 						"type": "integer",
 						"nullable": true
 					},
+					"views_read_at": {
+						"format": "date-time",
+						"type": "string",
+						"nullable": true
+					},
+					"counts_read_at": {
+						"format": "date-time",
+						"type": "string",
+						"nullable": true
+					},
 					"shares": {
 						"type": "integer",
 						"nullable": true
@@ -8290,6 +8342,8 @@
 					"likes_hidden",
 					"comments",
 					"views",
+					"views_read_at",
+					"counts_read_at",
 					"shares",
 					"reposts",
 					"facebook_likes",
@@ -8812,6 +8866,18 @@
 						"type": "boolean"
 					},
 					"media_urls": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array"
+					},
+					"video_url": {
+						"default": null,
+						"type": "string",
+						"nullable": true
+					},
+					"image_urls": {
+						"default": [],
 						"items": {
 							"type": "string"
 						},
@@ -9999,6 +10065,10 @@
 						"type": "string",
 						"nullable": true
 					},
+					"body_template": {
+						"type": "string",
+						"nullable": true
+					},
 					"title": {
 						"type": "string",
 						"nullable": true
@@ -10016,6 +10086,10 @@
 						"nullable": true
 					},
 					"link_description": {
+						"type": "string",
+						"nullable": true
+					},
+					"link_description_template": {
 						"type": "string",
 						"nullable": true
 					},
@@ -10110,11 +10184,13 @@
 					"days_active",
 					"display_format",
 					"body",
+					"body_template",
 					"title",
 					"link_url",
 					"link_domain",
 					"link_caption",
 					"link_description",
+					"link_description_template",
 					"call_to_action",
 					"call_to_action_type",
 					"platforms",
@@ -11235,8 +11311,9 @@
 								},
 								"items": {
 									"type": "integer",
+									"nullable": true,
 									"example": 84,
-									"description": "On a list part: the distinct items it answered, each once even when the platform repeated it."
+									"description": "On a list part: the distinct items it answered, each once even when the platform repeated it. Null on a part that reads one object, such as `account`."
 								},
 								"asked": {
 									"type": "integer",
@@ -11245,8 +11322,9 @@
 								},
 								"stopped": {
 									"type": "string",
+									"nullable": true,
 									"enum": ["count", "end", "since", "size", "blocked", "time", "private", "not_cached", "limit"],
-									"description": "Why a part stopped. On a list part, `count` read the count, `end` the list ended, `since` reached the part’s `<part>_since` date, `size` one more read would pass the 3 MB an answer holds, `blocked` the platform refused a later page, `time` the call’s wait ran out, `private` the account hides this list, so it answers no items and costs nothing, and `not_cached` a `cached=cache_only` read ran out of saved pages. After any of these but `count`, `end`, `since` and `private`, send `next_cursor` as `cursor` to read on; after `not_cached`, call without `cached=cache_only` to read it live. A part of any kind whose data is null with `time` was not reached before the call’s wait ran out; it costs nothing, so call again for it."
+									"description": "Why a part stopped, or null on a part that read its one object, such as `account`. On a list part, `count` read the count, `end` the list ended, `since` reached the part’s `<part>_since` date, `size` one more read would pass the 3 MB an answer holds, `blocked` the platform refused a later page, `time` the call’s wait ran out, `private` the account hides this list, so it answers no items and costs nothing, and `not_cached` a `cached=cache_only` read ran out of saved pages. After any of these but `count`, `end`, `since` and `private`, send `next_cursor` as `cursor` to read on; after `not_cached`, call without `cached=cache_only` to read it live. A part of any kind whose data is null with `time` was not reached before the call’s wait ran out; it costs nothing, so call again for it."
 								},
 								"job": {
 									"$ref": "#/components/schemas/V2Job"
@@ -11465,6 +11543,10 @@
 						"type": "array",
 						"nullable": true
 					},
+					"is_verified": {
+						"type": "boolean",
+						"nullable": true
+					},
 					"official_verify_type": {
 						"type": "integer",
 						"nullable": true
@@ -11538,6 +11620,7 @@
 					"location",
 					"professions",
 					"info_tags",
+					"is_verified",
 					"official_verify_type",
 					"followers",
 					"following",
@@ -12209,7 +12292,7 @@
 			},
 			"YouTubeLiveDetails": {
 				"additionalProperties": false,
-				"description": "When a live stream ran.",
+				"description": "When a live stream ran. A listing (a channel's Live tab, a search) says only whether it is\non now, still to come or over, so its times are null; the video's own watch page gives them.",
 				"properties": {
 					"started_at": {
 						"type": "string",
@@ -12221,6 +12304,11 @@
 					},
 					"is_live_now": {
 						"type": "boolean"
+					},
+					"is_upcoming": {
+						"default": null,
+						"type": "boolean",
+						"nullable": true
 					}
 				},
 				"required": ["started_at", "ended_at", "is_live_now"],
@@ -12530,7 +12618,7 @@
 				}
 			},
 			"Unauthorized": {
-				"description": "The API key is missing, malformed or revoked (`invalid_api_key`), expired (`key_expired`) or deactivated (`key_deactivated`).",
+				"description": "The API key is missing, malformed or revoked (`invalid_api_key`), expired (`key_expired`) or deactivated (`key_deactivated`). The answer holds only the code and request id.",
 				"content": {
 					"application/json": {
 						"schema": {
@@ -12606,11 +12694,11 @@
 		},
 		{
 			"name": "Instagram",
-			"description": "One call per Instagram read at `/v2/raw/instagram/<op>`. `usertags_feed`, `followers`, `following`, `story`, `likers`, `about` and `highlight` need a signed-in account and have their own prices.\n\nRaw reads sit under `/v2/raw/<network>/`. A read at the network root, such as `/v2/stored/instagram/profile`, answers from profiles we already hold, and a miss is a 404. A read under `/stored/` never crawls either. Every other path reads the platform live and takes `cached`, `mode=raw` and the page controls.\n\nAn old `/v1/{network}/live/…` or `/v1/live/{network}/…` path answers `410 Gone` with the path that replaced it, and a few old paths that customers still call keep answering in their old shape with `Deprecation` and `Link` headers.\n\n### Paging raw Instagram lists\n\nSeven Instagram calls return lists longer than one page: `user_feed`, `usertags_feed` (tagged media), `post_comments`, `popular_search_media`, `loggedout_timeline`, `followers` and `following`. Set how much they read with `since`, `max_pages`, `cursor` and `page_size`.\n\n- A call with no `max_pages`, `items`, `since` or `until` reads every page, as `max_pages=-1` does, and a `cursor` alone reads one page.\n- `max_pages=1` answers one page in the request. Any other read starts a durable job that answers HTTP 202.\n- `max_pages=-1` walks with no page cap, and a positive number stops after that many pages.\n- Zero and other negative values answer 400.\n- When both a date and `max_pages` are set, the first boundary reached stops the walk.\n\n#### One year with no page limit\n\nThis call answers HTTP 202, and the crawler walks the last 365 days with no cursor handling on your side.\n\n```bash\ncurl \"https://api.virev.ai/v2/raw/instagram/user_feed?handle=instagram&since=365d\" \\\n  -H \"Authorization: Bearer $VIREV_API_KEY\"\n```\n\nFor the posts that tag a brand, use the brand's handle.\n\n```bash\ncurl \"https://api.virev.ai/v2/raw/instagram/usertags_feed?handle=nike&since=365d\" \\\n  -H \"Authorization: Bearer $VIREV_API_KEY\"\n```\n\n#### A date with a page limit\n\nThis job stops at 10 pages or at the date, whichever it reaches first, because it names both.\n\n```bash\ncurl \"https://api.virev.ai/v2/raw/instagram/user_feed?handle=instagram&since=2025-09-21&max_pages=10\" \\\n  -H \"Authorization: Bearer $VIREV_API_KEY\"\n```\n\n#### Dates\n\n`since=2025-09-21` means midnight UTC, 2025-09-21T00:00:00Z. A datetime needs an RFC3339 timezone, such as 2025-09-21T09:00:00+09:00, and `365d` means 365 days before you submit. An invalid calendar date answers 400. Only `user_feed`, `usertags_feed` and `post_comments` take `since`, and the other operations answer 400 to it before any crawl or charge.\n\n#### Jobs\n\nSave the job's `batch_id`, `status_url` and `results_url`. Poll `status_url` until the job is ready, then read `results_url` and send back its `next_cursor` until `complete` is true. Every collection job also answers at `/v1/jobs/{job_id}`.\n\nEach result response is at most 3 MiB, and that bound does not cap the crawl. Send an `Idempotency-Key` header and reuse it with the same inputs to recover a lost submission response. A job keeps running after you disconnect.\n\nTo hear when a job ends, add `callback_url=<https URL>` to the call that starts it. When the job stops running as `ready`, `failed` or `payment_required`, that URL gets one POST whose JSON body is the job as `GET /v1/jobs/{job_id}` answers it under `data`. Send a `Callback-Authorization` header with the call, and the POST carries its value as `Authorization`. A POST that fails is not sent again, so polling stays the source of truth.\n\nA job charges once, when it completes, for the unique units it returned. Submitting, polling and repeated downloads are free. A job cancelled or failed while it ran bills the distinct items results_url answered while it ran, and nothing more. To keep its items, read results_url with partial reads before you cancel; once it stops, results_url answers its error. If your balance is too low, the results answer 402 with no data until you top up and poll again. Generic batch rows for these operations need `max_pages=1`, so submit a longer walk through the operation's own path.\n\n#### One-page answers\n\nA one-page answer holds `items`, `pages`, `next_cursor`, `stop_reason` and `coverage`. Its `next_cursor` continues the same call, and it is not the cursor of a job's results. The stop reasons are `pages`, `since`, `exhausted`, `cursor_stalled`, `repeated_content`, `deadline`, `blocked`, `caught_up`, `size` and `not_cached`.\n\nEvery wrapper takes `cached=auto|cache_only|live` and `mode=raw`. A raw job returns the native pages. An output unit that does not fit one result response fails the job before billing, and its results answer 413. The `cached` mode you pick never changes on its own. Followers and following carry `rank_token` inside the opaque cursor.\n\n#### Page sizes\n\n`page_size` sets the native page size. The defaults are 33 for `user_feed`, 24 for `post_comments`, 100 for `popular_search_media`, 12 for `loggedout_timeline`, 21 for `usertags_feed` and 50 for `followers` and `following`. The largest pages are 33 on `user_feed` and 100 on `popular_search_media`, and a larger `page_size` reads the largest page. The others take any size. Instagram decides how many items it returns. The native `max_id`, `after`, `count` and `first` names answer 400.\n\n`highlights_tray` and `popular_search` return one document.\n\n`username` is an old name of `handle` on `web_profile_info`, `user_feed`, `embed`, `loggedout_profile` and `loggedout_timeline`. It keeps working, and new code should send `handle`.\n\n#### Other networks\n\nYouTube channel videos, Shorts and lives take the same `since`, `max_pages`, `cursor`, `cached` and `mode=raw` controls. Send `handle` or `channel_id`, never both. YouTube sets the page size, so an explicit `page_size` answers 400. `sort=popular` works on videos and Shorts only, and ranked pages filter out old items without assuming that later pages are older. A call or job bills each item it returns at the operation's price per 1,000 items.\n\nThe paged operations of the other networks use the same grammar, and each operation's parameters list the controls it takes."
+			"description": "One call per Instagram read at `/v2/raw/instagram/<op>`. `usertags_feed`, `followers`, `following`, `story`, `likers`, `about` and `highlight` need a signed-in account and have their own prices.\n\nRaw reads sit under `/v2/raw/<network>/`. A read at the network root, such as `/v2/stored/instagram/profile`, answers from profiles we already hold, and a miss is a 404. A read under `/stored/` never crawls either. Every other path reads the platform live and takes `cached`, `mode=raw` and the page controls.\n\n### Paging raw Instagram lists\n\nThese Instagram calls return lists longer than one page: `user_feed`, `post_comments`, `popular_search_media`, `loggedout_timeline`, `usertags_feed`, `followers` and `following`. Set how much they read with `since`, `max_pages`, `cursor` and `page_size`.\n\n- A call with no `max_pages`, `items`, `since` or `until` reads every page, as `max_pages=-1` does, and a `cursor` alone reads one page.\n- `max_pages=1` answers one page in the request. Any other read starts a durable job that answers HTTP 202.\n- `max_pages=-1` walks with no page cap, and a positive number stops after that many pages.\n- Zero and other negative values answer 400.\n- When both a date and `max_pages` are set, the first boundary reached stops the walk.\n\n#### One year with no page limit\n\nThis call answers HTTP 202, and the crawler walks the last 365 days with no cursor handling on your side.\n\n```bash\ncurl \"https://api.virev.ai/v2/raw/instagram/user_feed?handle=instagram&since=365d\" \\\n  -H \"Authorization: Bearer $VIREV_API_KEY\"\n```\n\nFor the posts that tag a brand, use the brand's handle.\n\n```bash\ncurl \"https://api.virev.ai/v2/raw/instagram/usertags_feed?handle=nike&since=365d\" \\\n  -H \"Authorization: Bearer $VIREV_API_KEY\"\n```\n\n#### A date with a page limit\n\nThis job stops at 10 pages or at the date, whichever it reaches first, because it names both.\n\n```bash\ncurl \"https://api.virev.ai/v2/raw/instagram/user_feed?handle=instagram&since=2025-09-21&max_pages=10\" \\\n  -H \"Authorization: Bearer $VIREV_API_KEY\"\n```\n\n#### Dates\n\n`since=2025-09-21` means midnight UTC, 2025-09-21T00:00:00Z. A datetime needs an RFC3339 timezone, such as 2025-09-21T09:00:00+09:00, and `365d` means 365 days before you submit. An invalid calendar date answers 400. Only `user_feed`, `post_comments`, `loggedout_timeline` and `usertags_feed` take `since`, and the other operations answer 400 to it before any crawl or charge.\n\n#### Jobs\n\nSave the job's `batch_id`, `status_url` and `results_url`. Poll `status_url` until the job is ready, then read `results_url` and send back its `next_cursor` until `complete` is true. Every collection job also answers at `/v1/jobs/{job_id}`.\n\nEach result response is at most 3 MiB, and that bound does not cap the crawl. Send an `Idempotency-Key` header and reuse it with the same inputs to recover a lost submission response. A job keeps running after you disconnect.\n\nTo hear when a job ends, add `callback_url=<https URL>` to the call that starts it. When the job stops running as `ready`, `failed` or `payment_required`, that URL gets one POST whose JSON body is the job as `GET /v1/jobs/{job_id}` answers it under `data`. Send a `Callback-Authorization` header with the call, and the POST carries its value as `Authorization`. A POST that fails is not sent again, so polling stays the source of truth.\n\nA job charges once, when it completes, for the unique units it returned. Submitting, polling and repeated downloads are free. A job cancelled or failed while it ran bills the distinct items results_url answered while it ran, and nothing more. To keep its items, read results_url with partial reads before you cancel; once it stops, results_url answers its error. If your balance is too low, the results answer 402 with no data until you top up and poll again. Generic batch rows for these operations need `max_pages=1`, so submit a longer walk through the operation's own path.\n\n#### One-page answers\n\nA one-page answer holds `items`, `pages`, `next_cursor`, `stop_reason` and `coverage`. Its `next_cursor` continues the same call, and it is not the cursor of a job's results. The stop reasons are `pages`, `since`, `exhausted`, `cursor_stalled`, `repeated_content`, `deadline`, `blocked`, `caught_up`, `size` and `not_cached`.\n\nEvery wrapper takes `cached=auto|cache_only|live` and `mode=raw`. A raw job returns the native pages. An output unit that does not fit one result response fails the job before billing, and its results answer 413. The `cached` mode you pick never changes on its own. Followers and following carry `rank_token` inside the opaque cursor.\n\n#### Page sizes\n\n`page_size` sets the native page size. The defaults are 33 for `user_feed`, 24 for `post_comments`, 100 for `popular_search_media`, 12 for `loggedout_timeline`, 21 for `usertags_feed` and 50 for `followers` and `following`. The largest pages are 33 on `user_feed` and 100 on `popular_search_media`, and a larger `page_size` reads the largest page. The others take any size. Instagram decides how many items it returns. The native `max_id`, `after`, `count` and `first` names answer 400.\n\n`highlights_tray` and `popular_search` return one document.\n\n`username` is an old name of `handle` on the calls whose parameters list it. It keeps working, and new code should send `handle`.\n\n#### Other networks\n\nYouTube channel videos, Shorts and lives take the same `since`, `max_pages`, `cursor`, `cached` and `mode=raw` controls. Send `handle` or `channel_id`, never both. YouTube sets the page size, so an explicit `page_size` answers 400. `sort=popular` works on videos and Shorts only, and ranked pages filter out old items without assuming that later pages are older. A call or job bills each item it returns at the operation's price per 1,000 items.\n\nThe paged operations of the other networks use the same grammar, and each operation's parameters list the controls it takes."
 		},
 		{
 			"name": "Instagram DM",
-			"description": "Send DMs to creators and read their replies. A sent DM costs $0.05 and cannot be undone. We send from an Instagram account we run for you, so you never log in.\n\n### The two calls\n\n1. [Send outreach](#tag/instagram-dm/POST/v2/instagram/dm/outreach) sends one message to a person, in your conversation with them or a new one. It costs $0.05 per message.\n2. [Check conversation](#tag/instagram-dm/GET/v2/instagram/dm/conversations/{conversation_id}) returns every message and reply. It costs $0.50 per 1,000 checks, or $1.00 per 1,000 checks with `refresh=true`, which reads Instagram for new replies first.\n\n### Send outreach\n\nPut the person in `to` as a handle (`nike` or `@nike`) or a profile link (`https://www.instagram.com/nike/`), and the message in `text`. To write again to the same person, call Send outreach again, and the message goes into the same conversation.\n\n```bash\ncurl -X POST \"https://api.virev.ai/v2/instagram/dm/outreach\" \\\n  -H \"Authorization: Bearer $VIREV_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{ \"to\": \"rhino.29941499\", \"text\": \"Hi! We’re Glow Lab, a clean skincare brand. Can we send you our new Vitamin C serum?\", \"client_token\": \"gifting-oct-01\" }'\n```\n\nThe answer is the conversation. Keep its `id` for Check conversation, and read `sent.status` to see what happened to this message.\n\n### Check conversation\n\nPass the `id` from the Send outreach answer. Their replies have `direction: \"received\"`.\n\n```bash\ncurl \"https://api.virev.ai/v2/instagram/dm/conversations/21?refresh=true\" \\\n  -H \"Authorization: Bearer $VIREV_API_KEY\"\n```\n\nWithout `refresh`, you get the messages we already saved, at once and with no Instagram call. With `refresh=true`, we read Instagram first, which usually takes 1 to 10 seconds, so call it when you want to look and not on a tight loop.\n\n### Retry safety\n\nSend a `client_token` with every message, such as `gifting-oct-01`. If a call fails or your connection drops, retry with the same token. The person never gets the message twice, and the repeat costs $0 and answers `sent.deduplicated: true`.\n\nMake a new token for each new message. If you leave the token out, each retry is a new message to a real person.\n\n### Delivery states\n\n`sent.status` says what happened to the message you just sent.\n\n- `sent`: Instagram took the message.\n- `operation_in_progress`: It is still going out. Run Check conversation in a moment to see where it landed.\n- `delivery_unknown`: We could not confirm delivery. Run Check conversation before you send again, and retry only with the same client_token, so it never goes out twice.\n\n### Errors and what to do\n\nNo DM error is charged, and each message says what to do next. The [standard errors](#description/errors) apply too, such as `invalid_request` for a missing `to` or empty `text`.\n\n- `upstream_unavailable` (503). The DM service is temporarily unavailable, and you are not charged. Try again shortly. Retry a send with the same client_token, so the message never goes out twice.\n- `dm_sending_paused` (503). We have no free capacity for this right now. Nothing was sent and you are not charged. Try again later.\n- `try_again_shortly` (503). This conversation is busy on our side for a moment. Nothing was sent and you are not charged. Send again shortly with the same client_token, so the message never goes out twice.\n- `recipient_not_found` (404). Instagram has no account with this handle. Check the spelling in to. Nothing was sent and you are not charged.\n- `recipient_pending` (409). This person has not accepted your first message yet, and Instagram allows more messages only after they accept. Nothing was sent and you are not charged. Check the conversation later and send again once they reply.\n- `account_paused` (409). Instagram paused the account we send your organization's DMs from. Each person keeps hearing from one account, so your DMs wait until we bring that account back. Nothing was sent and you are not charged. Send again later with the same client_token, which never delivers twice.\n- `message_undeliverable` (422). Instagram will not deliver messages to this person, for example because they blocked the account we send from. Nothing was sent and you are not charged. Do not retry.\n- `daily_limit_reached` (429). Today's messages are used up. Nothing was sent and you are not charged. Try again after the Retry-After seconds, after 00:00 UTC.\n- `rate_limited` (429). Instagram asked us to slow down, so nothing was done and you are not charged. Try again after the Retry-After seconds.\n- `conversation_not_found` (404). No conversation with this id belongs to your organization. Use the id from the Send outreach answer. You are not charged.\n- `conversation_closed` (409). This conversation is closed, so it can no longer send or check for new replies. Nothing was sent and you are not charged. Do not retry it. Its saved messages still show without refresh=true. To write to this person again, call Send outreach, which now starts a new conversation.\n- `replies_unavailable` (503). Checking for new replies is broken on our side, and we are fixing it. Saved messages still show without refresh=true. You are not charged.\n\n### No account to connect\n\nThese calls never read or send from your own Instagram account.\n\n### See your DMs\n\nThe [Instagram DMs page](/playground/dm-playground) lists every conversation your organization sent, with each message and its state. It sends the same two calls with no API key."
+			"description": "Send DMs to creators and read their replies. A sent DM costs $0.05 and cannot be undone. We send from an Instagram account we run for you, so you never log in.\n\n### The two calls\n\n1. [Send outreach](#tag/instagram-dm/POST/v2/instagram/dm/outreach) sends one message to a person, in your conversation with them or a new one. It costs $0.05 per message.\n2. [Check conversation](#tag/instagram-dm/GET/v2/instagram/dm/conversations/{conversation_id}) returns every message and reply. It costs $0.50 per 1,000 checks, or $1.00 per 1,000 checks with `refresh=true`, which reads Instagram for new replies first.\n\n### Send outreach\n\nPut the person in `to` as a handle (`nike` or `@nike`) or a profile link (`https://www.instagram.com/nike/`), and the message in `text`. To write again to the same person, call Send outreach again, and the message goes into the same conversation.\n\n```bash\ncurl -X POST \"https://api.virev.ai/v2/instagram/dm/outreach\" \\\n  -H \"Authorization: Bearer $VIREV_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{ \"to\": \"rhino.29941499\", \"text\": \"Hi! We’re Glow Lab, a clean skincare brand. Can we send you our new Vitamin C serum?\", \"client_token\": \"gifting-oct-01\" }'\n```\n\nThe answer is the conversation. Keep its `id` for Check conversation, and read `sent.status` to see what happened to this message.\n\n### Check conversation\n\nPass the `id` from the Send outreach answer. Their replies have `direction: \"received\"`.\n\n```bash\ncurl \"https://api.virev.ai/v2/instagram/dm/conversations/21?refresh=true\" \\\n  -H \"Authorization: Bearer $VIREV_API_KEY\"\n```\n\nWithout `refresh`, you get the messages we already saved, at once and with no Instagram call. With `refresh=true`, we read Instagram first, which usually takes 1 to 10 seconds, so call it when you want to look and not on a tight loop.\n\n### Retry safety\n\nSend a `client_token` with every message, such as `gifting-oct-01`. If a call fails or your connection drops, retry with the same token. The person never gets the message twice, and the repeat costs $0 and answers `sent.deduplicated: true`.\n\nMake a new token for each new message. If you leave the token out, each retry is a new message to a real person.\n\n### Delivery states\n\n`sent.status` says what happened to the message you just sent.\n\n- `sent`: Instagram took the message.\n- `operation_in_progress`: It is still going out. Run Check conversation in a moment to see where it landed.\n- `delivery_unknown`: We could not confirm delivery. Run Check conversation before you send again, and retry only with the same client_token, so it never goes out twice.\n\n### Errors and what to do\n\nNo DM error is charged, and each message says what to do next. The [standard errors](#description/errors) apply too, such as `invalid_request` for a missing `to` or empty `text`.\n\n- `upstream_unavailable` (503). The DM service is temporarily unavailable, and you are not charged. Try again shortly. Retry a send with the same client_token, so the message never goes out twice.\n- `dm_sending_paused` (503). Sending is not available right now. Nothing was sent and you are not charged. Try again later.\n- `try_again_shortly` (503). This conversation is busy on our side for a moment. Nothing was sent and you are not charged. Send again shortly with the same client_token, so the message never goes out twice.\n- `recipient_not_found` (404). Instagram has no account with this handle. Check the spelling in to. Nothing was sent and you are not charged.\n- `recipient_pending` (409). This person has not accepted your first message yet, and Instagram allows more messages only after they accept. Nothing was sent and you are not charged. Check the conversation later and send again once they reply.\n- `account_paused` (409). Sending is paused for your organization for now. Nothing was sent and you are not charged. Send again later with the same client_token, which never delivers twice.\n- `message_undeliverable` (422). Instagram will not deliver messages to this person. Nothing was sent and you are not charged. Do not retry.\n- `daily_limit_reached` (429). Today's messages are used up. Nothing was sent and you are not charged. Try again after the Retry-After seconds, after 00:00 UTC.\n- `rate_limited` (429). Instagram asked us to slow down, so nothing was done and you are not charged. Try again after the Retry-After seconds.\n- `conversation_not_found` (404). No conversation with this id belongs to your organization. Use the id from the Send outreach answer. You are not charged.\n- `conversation_closed` (409). This conversation is closed, so it can no longer send or check for new replies. Nothing was sent and you are not charged. Do not retry it. Its saved messages still show without refresh=true. To write to this person again, call Send outreach, which now starts a new conversation.\n- `replies_unavailable` (503). Checking for new replies is broken on our side, and we are fixing it. Saved messages still show without refresh=true. You are not charged.\n\n### No account to connect\n\nThese calls never read or send from your own Instagram account.\n\n### See your DMs\n\nThe [Instagram DMs page](/playground/dm-playground) lists every conversation your organization sent, with each message and its state. It sends the same two calls with no API key."
 		},
 		{
 			"name": "TikTok",
@@ -12618,7 +12706,7 @@
 		},
 		{
 			"name": "TikTok Shop",
-			"description": "TikTok Shop products, shops, creators and the videos that sell them, with daily units and GMV. The product, product videos and product creators calls read the product page from TikTok Shop when our last read of it is missing or older than 24 hours, and `cached` changes that. Every other call answers the TikTok Shop reads we saved and never reads TikTok Shop. `meta.source` is `live` for a read made for the call and `db` for saved data, and `meta.fetched_at` says when the data was read. A miss answers 404 and is not billed."
+			"description": "TikTok Shop products, shops, creators and the videos that sell them, with daily units and GMV. The product, product videos and product creators calls read the product from TikTok Shop when our last read of it is missing or older than 24 hours, and `cached` changes that. Every other call answers the TikTok Shop reads we saved and never reads TikTok Shop. `meta.source` is `live` for a read made for the call and `db` for saved data, and `meta.fetched_at` says when the data was read. A miss answers 404 and is not billed."
 		},
 		{
 			"name": "YouTube",
@@ -12802,7 +12890,7 @@
 			"cost": "$0.000975",
 			"example": {
 				"url": "https://www.instagram.com/reel/DWl4ib2DhCY/",
-				"include": "post,comments,likers"
+				"include": "post,comments,likers,views"
 			}
 		},
 		{
@@ -13986,7 +14074,7 @@
 			"path": "/v2/raw/facebook/profile",
 			"tag": "Facebook",
 			"summary": "Page",
-			"useCase": "Check a Facebook Page's followers and links",
+			"useCase": "Check a Facebook Page's followers and category",
 			"cost": "$0.0012",
 			"example": {
 				"handle": "natgeo"
@@ -14105,7 +14193,7 @@
 			"useCase": "Find events on a topic or city",
 			"cost": "$0.477221/1000 results",
 			"example": {
-				"query": "NASA",
+				"query": "jazz festival",
 				"max_pages": "1"
 			}
 		},
@@ -14202,8 +14290,8 @@
 			"useCase": "Read the replies under one comment",
 			"cost": "$0.006433/1000 replies",
 			"example": {
-				"note_id": "https://www.xiaohongshu.com/explore/69ef3334000000003501e2f4",
-				"comment_id": "69ef384a0000000029011982",
+				"note_id": "https://www.xiaohongshu.com/explore/68cf65e1000000001300d6a7",
+				"comment_id": "68cf8e65000000003000cbf3",
 				"max_pages": "1"
 			}
 		},
@@ -14375,7 +14463,7 @@
 			"useCase": "Look up a saved post's past stats instantly",
 			"cost": "$0.0005",
 			"example": {
-				"url": "https://www.instagram.com/reel/DblswrEy-OK/"
+				"url": "https://www.instagram.com/p/DhAshHePElT/"
 			}
 		},
 		{
@@ -14397,7 +14485,7 @@
 			"useCase": "Download all saved media of one post",
 			"cost": "$0.0005",
 			"example": {
-				"url": "https://www.instagram.com/reel/DblswrEy-OK/"
+				"url": "https://www.instagram.com/p/DhAshHePElT/"
 			}
 		},
 		{
@@ -14479,7 +14567,7 @@
 			"example": {
 				"q": "lip oil",
 				"region": "US",
-				"sort": "units_30d",
+				"sort": "sold_count",
 				"order": "desc",
 				"items": "10"
 			}
@@ -14494,7 +14582,7 @@
 			"example": {
 				"q": "cosmetics",
 				"region": "US",
-				"sort": "gmv_30d",
+				"sort": "sold_count",
 				"order": "desc",
 				"items": "10"
 			}
@@ -14568,7 +14656,7 @@
 			"cost": "$0.0005",
 			"example": {
 				"seller_id": "7495993271965420185",
-				"sort": "units_30d",
+				"sort": "sold_count",
 				"order": "desc",
 				"status": "on_sale",
 				"items": "10"
@@ -15081,8 +15169,7 @@
 			"useCase": "See who ranks on DuckDuckGo for a keyword",
 			"cost": "$0.0001",
 			"example": {
-				"q": "best korean skincare creators instagram",
-				"kl": "us-en"
+				"q": "best korean skincare creators instagram"
 			}
 		},
 		{

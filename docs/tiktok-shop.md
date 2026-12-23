@@ -2,7 +2,7 @@
 
 [All docs](README.md) · [API reference](https://api.virev.ai/docs) · [README](../README.md)
 
-TikTok Shop products, shops, creators and the videos that sell them, with daily units and GMV. The product, product videos and product creators calls read the product page from TikTok Shop when our last read of it is missing or older than 24 hours, and `cached` changes that. Every other call answers the TikTok Shop reads we saved and never reads TikTok Shop. `meta.source` is `live` for a read made for the call and `db` for saved data, and `meta.fetched_at` says when the data was read. A miss answers 404 and is not billed.
+TikTok Shop products, shops, creators and the videos that sell them, with daily units and GMV. The product, product videos and product creators calls read the product from TikTok Shop when our last read of it is missing or older than 24 hours, and `cached` changes that. Every other call answers the TikTok Shop reads we saved and never reads TikTok Shop. `meta.source` is `live` for a read made for the call and `db` for saved data, and `meta.fetched_at` says when the data was read. A miss answers 404 and is not billed.
 
 Install it with `pip install virev` and set `VIREV_API_KEY` to your key from https://api.virev.ai/dashboard/keys.
 
@@ -32,5 +32,5 @@ client = Virev()  # reads VIREV_API_KEY
 | `GET /v2/stored/tiktok_shop/creator/videos`   | TikTok Shop creator videos   | Review the videos a creator sells with      | $0.50 per 1,000 calls |
 
 ```python
-data = client.request("GET", "/v2/stored/tiktok_shop/products", {"q": "lip oil", "region": "US", "sort": "units_30d", "order": "desc", "items": "10"})
+data = client.request("GET", "/v2/stored/tiktok_shop/products", {"q": "lip oil", "region": "US", "sort": "sold_count", "order": "desc", "items": "10"})
 ```

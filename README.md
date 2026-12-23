@@ -53,7 +53,7 @@ The API has 199 endpoints. The SDK has a typed method for 17 of them, and `clien
 | Method                         | Endpoint                        | Use it to                                         | Parts                                                                               |
 | ------------------------------ | ------------------------------- | ------------------------------------------------- | ----------------------------------------------------------------------------------- |
 | `client.instagram.creator()`   | `GET /v2/instagram/creator`     | Vet a creator's stats, posts and email            | account, posts, followers, following, email, ai, similar, tagged, highlights, about |
-| `client.instagram.post()`      | `GET /v2/instagram/post`        | Check how one post performed and who engaged      | post, comments, likers                                                              |
+| `client.instagram.post()`      | `GET /v2/instagram/post`        | Check how one post performed and who engaged      | post, comments, likers, views                                                       |
 | `client.tiktok.creator()`      | `GET /v2/tiktok/creator`        | Vet a creator's reach, videos and email           | account, posts, followers, following, email, playlists                              |
 | `client.tiktok.post()`         | `GET /v2/tiktok/post`           | Check how one video performed and why             | post, comments, transcript, related                                                 |
 | `client.youtube.creator()`     | `GET /v2/youtube/creator`       | Get a channel's videos, stats and contact email   | account, posts, shorts, lives, email, playlists                                     |
@@ -82,7 +82,7 @@ The API has 199 endpoints. The SDK has a typed method for 17 of them, and `clien
 | [examples/06_meta_ads_library.ipynb](examples/06_meta_ads_library.ipynb)                         | Meta Ads: read a brand's ads from the Meta Ad Library                                |
 | [examples/07_more_endpoints_with_request.ipynb](examples/07_more_endpoints_with_request.ipynb)   | Call any endpoint with client.request: Google, TikTok Shop, Facebook and Xiaohongshu |
 
-[docs/README.md](docs/README.md) is the map of these pages, and https://api.virev.ai/docs is the full API reference.
+[docs/README.md](docs/README.md) is the map of these pages, which describe version 0.6.0, and https://api.virev.ai/docs is the full API reference.
 
 <!-- sdk-docs:end -->
 
@@ -126,6 +126,8 @@ Three more arguments set how parts are read:
 - `raw=["posts"]` reads those parts as the platform sent them, and `raw=True` does so for every named part that has a raw form. Such a part is the platform's own dict, and a list part is a `Page` whose items are the network's own pages, typed `Dict[str, Any]`.
 - `cached="live"` reads every part live, and `cached={"posts": "live"}` sets one part apart.
 - `posts_since` and `posts_until` keep a dated list to a range and take a `date`, a `datetime` or a string such as `"2025-09-01"`. A `datetime` with no zone is read as UTC.
+
+`callback_url` takes an HTTPS URL that gets a POST when a crawl job of the call ends, and `callback_authorization` is that POST's `Authorization` header, such as `"Bearer <your secret>"`. The client sends it as a header, never in the URL.
 
 `files=["thumbnail", "video"]` saves those files of the answered items and links them under each item's `files`.
 
@@ -253,7 +255,7 @@ found = client.request(
 Every method, argument and answer is typed from the OpenAPI document, so an editor completes `answer.account.` and flags `email="deep"`. Import the answer classes from `virev.types`:
 
 ```python
-from virev.types import InstagramCreatorResponse, Post
+from virev.types import InstagramCreatorResponse, InstagramPost
 ```
 
 ## Regenerate the code

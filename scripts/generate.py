@@ -29,6 +29,14 @@ DEFAULT_URL = "https://api.virev.ai/openapi.json"
 CATALOG = "src/lib/v2/catalog.ts"
 JOB_PATHS = ("/v1/jobs/{job_id}", "/v1/jobs/{job_id}/results", "/v1/jobs/{job_id}/cancel")
 METHODS = ("get", "post", "put", "patch", "delete")
+# The argument beside `callback_url` that a method sends as a header, never in its URL, which request logs keep. The JS
+# generator offers the same one.
+CALLBACK_AUTHORIZATION = "callback_authorization"
+CALLBACK_AUTHORIZATION_HEADER = "Callback-Authorization"
+CALLBACK_AUTHORIZATION_DOC = (
+    "The `Authorization` header of the POST to `callback_url`, such as `Bearer <your secret>`. The client sends it in"
+    " the `Callback-Authorization` header, never in the URL."
+)
 NON_SCHEMA_KEYS = {"description", "example", "examples", "x-disabled"}
 
 
@@ -43,8 +51,26 @@ def surface_paths(doc: dict) -> list[str]:
     return wrapped + [p for p in JOB_PATHS if p in doc["paths"]]
 
 
+def takes_callback_authorization(path: str, op: dict) -> bool:
+    """Whether the operation takes the Callback-Authorization header, so the SDK offers it only where the API lists it.
+    A header the SDK has no argument for stops the build, because a trimmed snapshot shows it nowhere else."""
+    other = [h for h in op.get("x-headers", []) if h != CALLBACK_AUTHORIZATION_HEADER]
+    if other:
+        raise SystemExit(f"{path}: the SDK has no argument for the header {', '.join(other)}")
+    return bool(op.get("x-headers"))
+
+
 def trim(doc: dict) -> dict:
+    """The SDK's part of the full document. It moves header inputs, such as `Callback-Authorization`, out of the
+    parameters into the names in `x-headers`, because a method sends each parameter in the query, where a secret would
+    land in request logs."""
     paths = {p: doc["paths"][p] for p in surface_paths(doc)}
+    for op in operations(paths):
+        if "parameters" in op:
+            headers = [p["name"] for p in op["parameters"] if p["in"] == "header"]
+            op["parameters"] = [p for p in op["parameters"] if p["in"] != "header"]
+            if headers:
+                op["x-headers"] = headers
     components = doc.get("components", {})
     wanted: dict[str, set[str]] = {}
 
@@ -559,6 +585,7 @@ class Render:
             return f"{n}: Optional[{self.models.expr(schema, hint + pascal(p['name']))[0]}] = None"
 
         options = [p for n, p in params.items() if n not in ids and n != "include"]
+        secret = takes_callback_authorization(path, op)
 
         def signature(lists_only: bool) -> tuple[list[str], list[str], list[str]]:
             chosen = [p for p in parts if p.get("paged")] if lists_only else parts
@@ -585,13 +612,18 @@ class Render:
                     f"raw: Union[bool, Sequence[Literal[{', '.join(json.dumps(k) for k in chosen_raw)}]], None] = None"
                 )
             args += [option_arg(p) for p in opts]
+            if secret and not lists_only:
+                args.append(f"{CALLBACK_AUTHORIZATION}: Optional[str] = None")
             if not lists_only:
                 args.append("include: Optional[str] = None")
             id_map = "{" + ", ".join(f'"{i}": {py_name(i)}' for i in ids) + "}"
             part_map = "{" + ", ".join(f'"{p["key"]}": {p["key"]}' for p in chosen) + "}"
             opt_names = ["include"] + (["raw"] if chosen_raw else []) + [p["name"] for p in opts]
             opt_map = "{" + ", ".join(f'"{n}": {py_name(n)}' for n in opt_names) + "}"
-            return args, [id_map, part_map, opt_map], [p["key"] for p in chosen]
+            maps = [id_map, part_map, opt_map]
+            if secret and not lists_only:
+                maps.append(f'{{"{CALLBACK_AUTHORIZATION_HEADER}": {CALLBACK_AUTHORIZATION}}}')
+            return args, maps, [p["key"] for p in chosen]
 
         id_docs = [
             f"    {py_name(i)}: {' '.join(params[i].get('description', '').split())}" for i in ids if i in params
@@ -624,6 +656,8 @@ class Render:
         if raw_keys:
             text.append("    raw: True, or a list of parts, to read those parts as the platform sent them.")
         text += [option_doc(p) for p in options]
+        if secret:
+            text.append(f"    {CALLBACK_AUTHORIZATION}: {CALLBACK_AUTHORIZATION_DOC}")
         text.append('    include: The API\'s comma list of parts, such as "account,posts:20". Not with part arguments.')
         lines = overloads(name, args, answer, variants)
         lines += [f"    def {name}({', '.join(args)}) -> {variants[1] if variants else answer}:"]
