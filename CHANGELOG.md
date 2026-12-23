@@ -1,5 +1,70 @@
 # Changelog
 
+## 0.5.0
+
+List items no longer carry `key`, because api.virev.ai stopped sending it, so the list item classes such as InstagramPostItem are gone and each Page holds the network's model, such as InstagramPost. `youtube.creator()` takes `posts_since` and `region`, and `youtube.post()` takes `region`, an ISO country code. LinkedIn company posts gain `author` (LinkedInCompanyPagePostAuthor), `reposted_at` and `shown_as`, and their stats gain `own_posts` and `reposts`. Xiaohongshu creators gain `floor_counts`, and YouTube transcripts gain `captions`. `node scripts/repo/sdk-changelog.mjs 0.4.0` writes the list below from a diff of the 0.4.0 types and these.
+
+A field listed as moved holds the same value in both versions' recorded answers. A field listed as gone has no field with the same value under the same parent, which also happens when the two recordings share no item to compare.
+
+### /v2/instagram/creator
+
+- `posts.key` is gone.
+- `followers.key` is gone.
+- `following.key` is gone.
+- `tagged.key` is gone.
+- `email.run.skipped.place` is new.
+
+### /v2/instagram/post
+
+- `comments.key` is gone.
+
+### /v2/linkedin/company
+
+- `jobs.key` is gone.
+- `ads.key` is gone.
+- `people.key` is gone.
+- `posts.posts.shown_as` is new.
+- `posts.posts.author` is new.
+- `posts.posts.reposted_at` is new.
+- `posts.stats.own_posts` is new.
+- `posts.stats.reposts` is new.
+
+### /v2/meta_ads/advertiser
+
+- `ads.key` is gone.
+
+### /v2/tiktok/creator
+
+- `posts.key` is gone.
+- `followers.key` is gone.
+- `following.key` is gone.
+- `email.run.skipped.place` is new.
+
+### /v2/tiktok/post
+
+- `comments.key` is gone.
+
+### /v2/xiaohongshu/creator
+
+- `account.floor_counts` is new.
+
+### /v2/xiaohongshu/note
+
+- `comments.key` is gone.
+
+### /v2/youtube/creator
+
+- `posts.key` is gone.
+- `shorts.key` is gone.
+- `lives.key` is gone.
+- `playlists.key` is gone.
+- `email.run.skipped.place` is new.
+
+### /v2/youtube/post
+
+- `comments.key` is gone.
+- `transcript.captions` is new.
+
 ## 0.4.0
 
 Each /v2 subject answer is typed with its network's own object models, such as InstagramProfile, TikTokVideo and YouTubeChannel, the shapes api.virev.ai answers with since its network-shape release. 0.3.0 typed these answers with the older shared models, so most typed fields read None. `node scripts/repo/sdk-changelog.mjs 0.3.0` writes the list below from a diff of the 0.3.0 types and these.

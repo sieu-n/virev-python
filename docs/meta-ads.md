@@ -33,7 +33,7 @@ answer = client.meta_ads.advertiser("Huda Beauty", advertiser=True, ads=20)
 | `name`, the first argument | The advertiser's brand name, such as `Nike`, its Facebook Page id `15087023444`, or its Ad Library link. A name reads the Page the Ad Library suggests first. |
 | `url`                      | A link instead of `name`, read the same way.                                                                                                                  |
 | `handle`                   | The advertiser's Page vanity name, as in facebook.com/nike; one read of the Page on facebook.com finds its Page id.                                           |
-| `page_id`                  | The advertiser's numeric Facebook Page id, as search_companies answers it in id.                                                                              |
+| `page_id`                  | The advertiser's numeric Facebook Page id, as search_companies answers it in page_id.                                                                         |
 
 With no part named, the call reads `advertiser` and `ads`. Each part bills on its own, and a part that fails is not billed.
 

@@ -82,6 +82,21 @@ def test_error_envelope_maps_to_virev_error():
     )
 
 
+@pytest.mark.parametrize("code", ["invalid_api_key", "key_expired", "key_deactivated"])
+def test_refused_key_without_a_message_is_an_authentication_error(code: str):
+    body = {"error": {"code": code, "request_id": "req_401"}}
+    with pytest.raises(virev.AuthenticationError) as caught:
+        client(lambda r: answer(body, 401)).instagram.creator("instagram")
+    error = caught.value
+    assert (error.status, error.code, error.message, error.request_id, error.body) == (
+        401,
+        code,
+        "Unauthorized",
+        "req_401",
+        body,
+    )
+
+
 def test_error_without_an_envelope_keeps_the_text():
     api = client(
         lambda r: httpx.Response(502, text="<html>bad gateway</html>", headers={"x-request-id": "req_h"}), max_retries=0

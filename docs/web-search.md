@@ -24,5 +24,5 @@ client = Virev()  # reads VIREV_API_KEY
 | `GET /v2/search/duckduckgo`    | DuckDuckGo web search       | See who ranks on DuckDuckGo for a keyword       | $0.10 per 1,000 calls     |
 
 ```python
-data = client.request("GET", "/v2/search/google", {"q": "best korean skincare creators instagram", "country": "US", "language": "en"})
+data = client.request("GET", "/v2/search/google", {"q": "best korean skincare creators instagram", "language": "en"})
 ```

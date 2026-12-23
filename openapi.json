@@ -3,7 +3,7 @@
 	"info": {
 		"title": "Social media data API reference",
 		"version": "5.0.0",
-		"description": "Profiles, posts, comments and ads from Instagram, TikTok, TikTok Shop, YouTube, LinkedIn, Facebook, the Meta Ad Library, Xiaohongshu, and Douyin, plus emails and Instagram DMs. A profile read costs $0.50 per 1,000 profiles, live or saved, and a read that answers an error costs nothing.\n\n## Your first call\n\n1. [Sign up](/sign-up) and top up $1. Your balance becomes $5.\n2. Copy your `kb_live_…` key from [API keys](/dashboard/keys). Keep it on your server, never in browser or app code.\n3. Send the key in the `Authorization: Bearer` header.\n\n```bash\ncurl \"https://api.virev.ai/v1/instagram/web_profile_info?handle=mrbeast\" \\\n  -H \"Authorization: Bearer $VIREV_API_KEY\"\n```\n\nEvery answer is `{ data, meta }`. `meta` holds the cost, your balance after the call and a `request_id`, which also comes in the `X-Request-Id` header.\n\n```json\n{\n  \"data\": { \"...\": \"operation payload\" },\n  \"meta\": {\n    \"cost\": \"$0.0005\",\n    \"balance\": \"$4.9995\",\n    \"request_id\": \"req_de5f6bdc8ee143b29e5533ec34728e50\"\n  }\n}\n```\n\n## Errors\n\nNo error is billed. Each one answers an HTTP status and `{ \"error\": { \"code\", \"message\", \"request_id\" } }`.\n\n- `invalid_request` (400): A required parameter is missing or malformed.\n- `invalid_api_key` (401): The API key is missing, malformed or revoked.\n- `key_expired` (401): The API key passed its expiry date. Create a new key under [API keys](/dashboard/keys).\n- `key_deactivated` (401): Someone in your organization deactivated the API key. Activate it under [API keys](/dashboard/keys), or use another key.\n- `insufficient_balance` (402): Your balance is below this call's price. Top up, then retry.\n- `account_unavailable` (403): The platform does not show this account to the public, because it is private, hidden, restricted or gone. Do not retry.\n- `not_found` (404): The profile, advertiser or crawled page was not found.\n- `job_not_found` (404): The job id does not exist, has expired or belongs to another account.\n- `not_cached` (404): `cached=cache_only` found nothing saved for these arguments. Call again with `cached=auto` to fetch it.\n- `pipeline_paused` (409): Web search is paused on our side. Retry later.\n- `gone` (410): The path is retired. The message names the path that replaced it.\n- `target_tls_failed`, `target_refused`, `target_unreachable`, `target_unavailable` (424): The site a web scraping call asked for failed, and the code says how.\n- `post_gated` (424): Only signed-in readers can open this post, such as an age-restricted Reel, and ours could not. Do not retry.\n- `rate_limit_exceeded` (429): Your organization passed its per-minute limit. Wait for `Retry-After`.\n- `rate_limited` (429): The platform slowed this read. Retry after `Retry-After`.\n- `upstream_error` (502 or 504): The platform read failed or timed out.\n- `scrape_blocked` (502): The platform blocked this read. Retry it.\n- `proxy_provider_down` (503): Live reads are down on our side. Retry after `Retry-After`.\n- `source_paused` (503): This source is paused. Retry later, after `Retry-After` if it is sent.\n- `profile_unreadable` (503): The email finder could not read the account in time. Retry, or use the thorough level, which waits longer.\n- `auth_unavailable`, `rate_limit_unavailable` or `billing_unavailable` (503): We could not check the key, count the call or confirm the charge, so no data came back. Retry.\n\nInstagram DM calls answer more codes of their own, and each message says what to do next.\n\n## Rate limits\n\nEach organization gets 1000 requests per minute, shared by all its API keys. Every response carries `X-RateLimit-Limit`, `X-RateLimit-Remaining` and `X-RateLimit-Reset`. On a `429`, wait for the `Retry-After` header before you retry.\n\n## Media URLs\n\nPlatform media URLs expire. With `cached=auto`, a saved answer with a dead link is read live. With `cache_only`, it is served as saved, and `meta.expired_links` counts its dead links. Outside Instagram, a copied link points to our copy, kept at least 7 days."
+		"description": "Profiles, posts, comments and ads from Instagram, TikTok, TikTok Shop, YouTube, LinkedIn, Facebook, the Meta Ad Library, Xiaohongshu, and Douyin, plus emails and Instagram DMs. A profile read costs $0.50 per 1,000 profiles, live or saved, and a read that answers an error costs nothing.\n\n## Your first call\n\n1. [Sign up](/sign-up) and top up $1. Your balance becomes $5.\n2. Copy your `kb_live_…` key from [API keys](/dashboard/keys). Keep it on your server, never in browser or app code.\n3. Send the key in the `Authorization: Bearer` header.\n\n```bash\ncurl \"https://api.virev.ai/v2/raw/instagram/web_profile_info?handle=mrbeast\" \\\n  -H \"Authorization: Bearer $VIREV_API_KEY\"\n```\n\nEvery answer is `{ data, meta }`. `meta` holds the cost, your balance after the call and a `request_id`, which also comes in the `X-Request-Id` header.\n\n```json\n{\n  \"data\": { \"...\": \"operation payload\" },\n  \"meta\": {\n    \"cost\": \"$0.0005\",\n    \"balance\": \"$4.9995\",\n    \"request_id\": \"req_de5f6bdc8ee143b29e5533ec34728e50\"\n  }\n}\n```\n\n## Errors\n\nNo error is billed. Each one answers an HTTP status and `{ \"error\": { \"code\", \"message\", \"request_id\" } }`.\n\n- `invalid_request` (400): A required parameter is missing or malformed.\n- `invalid_cursor` (400): The `cursor` is not from this list, or it expired. Start again without it.\n- `note_not_in_feed` (400): Take this Xiaohongshu note from a recent Explore feed answer.\n- `invalid_api_key` (401): The API key is missing, malformed or revoked.\n- `key_expired` (401): The API key passed its expiry date. Create a new key under [API keys](/dashboard/keys).\n- `key_deactivated` (401): The API key was deactivated. Activate it under [API keys](/dashboard/keys), or use another key.\n- `insufficient_balance` (402): Your balance is below this call's price. Top up, then retry.\n- `account_unavailable` (403): The platform does not show this account to the public, because it is private, hidden, restricted or gone. Do not retry.\n- `not_found` (404): The profile, advertiser or crawled page was not found.\n- `job_not_found` (404): The job id does not exist, has expired or belongs to another account.\n- `not_cached` (404): `cached=cache_only` found nothing saved for these arguments. Call again with `cached=auto` to fetch it.\n- `pipeline_paused` (409): Web search is paused on our side. Retry later.\n- `gone` (410): The path is retired. The message names its replacement.\n- `target_tls_failed`, `target_refused`, `target_unreachable`, `target_unavailable` (424): The site a web scraping call asked for failed, and the code says how.\n- `post_gated` (424): Only signed-in readers can open this post, such as an age-restricted Reel. Do not retry.\n- `rate_limit_exceeded` (429): Your organization passed its per-minute limit. Wait for `Retry-After`.\n- `rate_limited` (429): The platform slowed this read. Retry after `Retry-After`.\n- `upstream_error` (502 or 504): The platform read failed or timed out.\n- `scrape_blocked` (502): The platform blocked this read. Retry it.\n- `proxy_provider_down` (503): Live reads are down on our side. Retry after `Retry-After`.\n- `source_paused` (503): This source is paused. Retry later, after `Retry-After` if it is sent.\n- `profile_unreadable` (503): The email finder could not read the account in time. Retry, or use the thorough level, which waits longer.\n- `auth_unavailable`, `rate_limit_unavailable` or `billing_unavailable` (503): We could not check the key, count the call or confirm the charge, so no data came back. Retry.\n\nInstagram DM calls answer more codes of their own, and each message says what to do next.\n\n## Rate limits\n\nEach organization gets 1000 requests per minute, shared by all its API keys. Every response carries `X-RateLimit-Limit`, `X-RateLimit-Remaining` and `X-RateLimit-Reset`. On a `429`, wait for the `Retry-After` header before you retry.\n\n## Media URLs\n\nPlatform media URLs expire. With `cached=auto`, a saved answer with a dead link is read live. With `cache_only`, it is served as saved, and `meta.expired_links` counts its dead links. Outside Instagram, a dead link we copied, such as a profile picture, points to our copy, on a link that opens for at least 7 days.\n\nTo keep a file, add `files=` to a `/v2` call with `cached=auto` or `live`, such as `files=video,thumbnail` on [GET /v2/instagram/creator](/docs/instagram/creator). The answer then links our saved copies under `files`. The call costs the same, and saved files bill $64.50 per 1,000 GB a month until you delete them. Each saved file’s link stops working at the Unix time in its `e` parameter, so download the files you keep."
 	},
 	"paths": {
 		"/v2/instagram/creator": {
@@ -274,21 +274,7 @@
 														"items": {
 															"type": "array",
 															"items": {
-																"allOf": [
-																	{
-																		"$ref": "#/components/schemas/InstagramPost"
-																	},
-																	{
-																		"type": "object",
-																		"required": ["key"],
-																		"properties": {
-																			"key": {
-																				"type": "string",
-																				"description": "The string that names this item, such as `id:7716425628882357517`. Two items with one `key`, in this answer or another, are one item."
-																			}
-																		}
-																	}
-																]
+																"$ref": "#/components/schemas/InstagramPost"
 															},
 															"description": "`InstagramPost` of every page walked, in page order, each once."
 														},
@@ -322,21 +308,7 @@
 														"items": {
 															"type": "array",
 															"items": {
-																"allOf": [
-																	{
-																		"$ref": "#/components/schemas/InstagramAccount"
-																	},
-																	{
-																		"type": "object",
-																		"required": ["key"],
-																		"properties": {
-																			"key": {
-																				"type": "string",
-																				"description": "The string that names this item, such as `id:7716425628882357517`. Two items with one `key`, in this answer or another, are one item."
-																			}
-																		}
-																	}
-																]
+																"$ref": "#/components/schemas/InstagramAccount"
 															},
 															"description": "`InstagramAccount` of every page walked, in page order, each once."
 														},
@@ -370,21 +342,7 @@
 														"items": {
 															"type": "array",
 															"items": {
-																"allOf": [
-																	{
-																		"$ref": "#/components/schemas/InstagramAccount"
-																	},
-																	{
-																		"type": "object",
-																		"required": ["key"],
-																		"properties": {
-																			"key": {
-																				"type": "string",
-																				"description": "The string that names this item, such as `id:7716425628882357517`. Two items with one `key`, in this answer or another, are one item."
-																			}
-																		}
-																	}
-																]
+																"$ref": "#/components/schemas/InstagramAccount"
 															},
 															"description": "`InstagramAccount` of every page walked, in page order, each once."
 														},
@@ -436,21 +394,7 @@
 														"items": {
 															"type": "array",
 															"items": {
-																"allOf": [
-																	{
-																		"$ref": "#/components/schemas/InstagramPost"
-																	},
-																	{
-																		"type": "object",
-																		"required": ["key"],
-																		"properties": {
-																			"key": {
-																				"type": "string",
-																				"description": "The string that names this item, such as `id:7716425628882357517`. Two items with one `key`, in this answer or another, are one item."
-																			}
-																		}
-																	}
-																]
+																"$ref": "#/components/schemas/InstagramPost"
 															},
 															"description": "`InstagramPost` of every page walked, in page order, each once."
 														},
@@ -805,21 +749,7 @@
 														"items": {
 															"type": "array",
 															"items": {
-																"allOf": [
-																	{
-																		"$ref": "#/components/schemas/InstagramComment"
-																	},
-																	{
-																		"type": "object",
-																		"required": ["key"],
-																		"properties": {
-																			"key": {
-																				"type": "string",
-																				"description": "The string that names this item, such as `id:7716425628882357517`. Two items with one `key`, in this answer or another, are one item."
-																			}
-																		}
-																	}
-																]
+																"$ref": "#/components/schemas/InstagramComment"
 															},
 															"description": "`InstagramComment` of every page walked, in page order, each once."
 														},
@@ -1188,21 +1118,7 @@
 														"items": {
 															"type": "array",
 															"items": {
-																"allOf": [
-																	{
-																		"$ref": "#/components/schemas/TikTokVideo"
-																	},
-																	{
-																		"type": "object",
-																		"required": ["key"],
-																		"properties": {
-																			"key": {
-																				"type": "string",
-																				"description": "The string that names this item, such as `id:7716425628882357517`. Two items with one `key`, in this answer or another, are one item."
-																			}
-																		}
-																	}
-																]
+																"$ref": "#/components/schemas/TikTokVideo"
 															},
 															"description": "`TikTokVideo` of every page walked, in page order, each once."
 														},
@@ -1236,21 +1152,7 @@
 														"items": {
 															"type": "array",
 															"items": {
-																"allOf": [
-																	{
-																		"$ref": "#/components/schemas/TikTokListedAccount"
-																	},
-																	{
-																		"type": "object",
-																		"required": ["key"],
-																		"properties": {
-																			"key": {
-																				"type": "string",
-																				"description": "The string that names this item, such as `id:7716425628882357517`. Two items with one `key`, in this answer or another, are one item."
-																			}
-																		}
-																	}
-																]
+																"$ref": "#/components/schemas/TikTokListedAccount"
 															},
 															"description": "`TikTokListedAccount` of every page walked, in page order, each once."
 														},
@@ -1284,21 +1186,7 @@
 														"items": {
 															"type": "array",
 															"items": {
-																"allOf": [
-																	{
-																		"$ref": "#/components/schemas/TikTokListedAccount"
-																	},
-																	{
-																		"type": "object",
-																		"required": ["key"],
-																		"properties": {
-																			"key": {
-																				"type": "string",
-																				"description": "The string that names this item, such as `id:7716425628882357517`. Two items with one `key`, in this answer or another, are one item."
-																			}
-																		}
-																	}
-																]
+																"$ref": "#/components/schemas/TikTokListedAccount"
 															},
 															"description": "`TikTokListedAccount` of every page walked, in page order, each once."
 														},
@@ -1612,21 +1500,7 @@
 														"items": {
 															"type": "array",
 															"items": {
-																"allOf": [
-																	{
-																		"$ref": "#/components/schemas/TikTokComment"
-																	},
-																	{
-																		"type": "object",
-																		"required": ["key"],
-																		"properties": {
-																			"key": {
-																				"type": "string",
-																				"description": "The string that names this item, such as `id:7716425628882357517`. Two items with one `key`, in this answer or another, are one item."
-																			}
-																		}
-																	}
-																]
+																"$ref": "#/components/schemas/TikTokComment"
 															},
 															"description": "`TikTokComment` of every page walked, in page order, each once."
 														},
@@ -1763,7 +1637,8 @@
 						"key": "posts",
 						"paged": true,
 						"raw": true,
-						"cached": true
+						"cached": true,
+						"since": "posts_since"
 					},
 					{
 						"key": "shorts",
@@ -1869,7 +1744,7 @@
 						"name": "include",
 						"in": "query",
 						"required": false,
-						"description": "The parts to read, as a comma list, each written `<part>[:<setting>][:raw][@<cached>]`. Default `account,posts`.\n- `account` Channel details: Subscribers, views, description and links. $0.0013. Takes `account:raw`. Default.\n- `posts` Videos: The latest videos, newest first, with their counts. $0.031565 per 1,000 distinct videos. With no count it reads 20 videos (about 6 s); a call answers up to 1,440 (about 288 s) and runs a larger count as a job. Takes `posts:raw`. Default.\n- `shorts` Shorts: The latest Shorts, newest first. $0.029602 per 1,000 distinct Shorts. With no count it reads 20 Shorts (about 20 s); a call answers up to 672 (about 274 s) and runs a larger count as a job. Takes `shorts:raw`.\n- `lives` Live streams: The latest live streams, newest first. $0.031634 per 1,000 distinct streams. With no count it reads 20 streams (about 9 s); a call answers up to 858 (about 288 s) and runs a larger count as a job. Takes `lives:raw`.\n- `email` Email: The best business email we find for the account, from its bio, links and sibling accounts. An answer with no email is not billed. $0.0200.\n- `playlists` Playlists: The channel's playlists. $0.026392 per 1,000 distinct playlists. With no count it reads 20 playlists (about 7 s); a call answers up to 1,350 (about 289 s) and runs a larger count as a job. Takes `playlists:raw`.",
+						"description": "The parts to read, as a comma list, each written `<part>[:<setting>][:raw][@<cached>]`. Default `account,posts`.\n- `account` Channel details: Subscribers, views, description and links. $0.0013. Takes `account:raw`. Default.\n- `posts` Videos: The latest videos, newest first, with their counts. $0.031565 per 1,000 distinct videos. With no count it reads 20 videos (about 6 s); a call answers up to 1,440 (about 288 s) and runs a larger count as a job. Takes `posts_since`. Takes `posts:raw`. Default.\n- `shorts` Shorts: The latest Shorts, newest first. $0.029602 per 1,000 distinct Shorts. With no count it reads 20 Shorts (about 20 s); a call answers up to 672 (about 274 s) and runs a larger count as a job. Takes `shorts:raw`.\n- `lives` Live streams: The latest live streams, newest first. $0.031634 per 1,000 distinct streams. With no count it reads 20 streams (about 9 s); a call answers up to 858 (about 288 s) and runs a larger count as a job. Takes `lives:raw`.\n- `email` Email: The best business email we find for the account, from its bio, links and sibling accounts. An answer with no email is not billed. $0.0200.\n- `playlists` Playlists: The channel's playlists. $0.026392 per 1,000 distinct playlists. With no count it reads 20 playlists (about 7 s); a call answers up to 1,350 (about 289 s) and runs a larger count as a job. Takes `playlists:raw`.",
 						"schema": {
 							"type": "string",
 							"default": "account,posts"
@@ -1917,6 +1792,525 @@
 						}
 					},
 					{
+						"name": "region",
+						"in": "query",
+						"required": false,
+						"description": "Read from an address in this country. Optional. A two-letter ISO 3166-1 code such as `US`, `GB` or `KR`, in any case. The call reads through a proxy address in that country, so it answers what a visitor there sees, such as a video shown only in some countries. Left out, the read leaves from any country. The price is the same.",
+						"schema": {
+							"type": "string",
+							"format": "iso3166-1-alpha-2",
+							"pattern": "^[A-Za-z]{2}$",
+							"enum": [
+								"AF",
+								"AX",
+								"AL",
+								"DZ",
+								"AS",
+								"AD",
+								"AO",
+								"AI",
+								"AQ",
+								"AG",
+								"AR",
+								"AM",
+								"AW",
+								"AU",
+								"AT",
+								"AZ",
+								"BS",
+								"BH",
+								"BD",
+								"BB",
+								"BY",
+								"BE",
+								"BZ",
+								"BJ",
+								"BM",
+								"BT",
+								"BO",
+								"BA",
+								"BW",
+								"BV",
+								"BR",
+								"IO",
+								"VG",
+								"BN",
+								"BG",
+								"BF",
+								"BI",
+								"KH",
+								"CM",
+								"CA",
+								"CV",
+								"BQ",
+								"KY",
+								"CF",
+								"TD",
+								"CL",
+								"CN",
+								"CX",
+								"CC",
+								"CO",
+								"KM",
+								"CG",
+								"CD",
+								"CK",
+								"CR",
+								"CI",
+								"HR",
+								"CU",
+								"CW",
+								"CY",
+								"CZ",
+								"DK",
+								"DJ",
+								"DM",
+								"DO",
+								"EC",
+								"EG",
+								"SV",
+								"GQ",
+								"ER",
+								"EE",
+								"SZ",
+								"ET",
+								"FK",
+								"FO",
+								"FJ",
+								"FI",
+								"FR",
+								"GF",
+								"PF",
+								"TF",
+								"GA",
+								"GM",
+								"GE",
+								"DE",
+								"GH",
+								"GI",
+								"GR",
+								"GL",
+								"GD",
+								"GP",
+								"GU",
+								"GT",
+								"GG",
+								"GN",
+								"GW",
+								"GY",
+								"HT",
+								"HM",
+								"HN",
+								"HK",
+								"HU",
+								"IS",
+								"IN",
+								"ID",
+								"IR",
+								"IQ",
+								"IE",
+								"IM",
+								"IL",
+								"IT",
+								"JM",
+								"JP",
+								"JE",
+								"JO",
+								"KZ",
+								"KE",
+								"KI",
+								"KW",
+								"KG",
+								"LA",
+								"LV",
+								"LB",
+								"LS",
+								"LR",
+								"LY",
+								"LI",
+								"LT",
+								"LU",
+								"MO",
+								"MG",
+								"MW",
+								"MY",
+								"MV",
+								"ML",
+								"MT",
+								"MH",
+								"MQ",
+								"MR",
+								"MU",
+								"YT",
+								"MX",
+								"FM",
+								"MD",
+								"MC",
+								"MN",
+								"ME",
+								"MS",
+								"MA",
+								"MZ",
+								"MM",
+								"NA",
+								"NR",
+								"NP",
+								"NL",
+								"NC",
+								"NZ",
+								"NI",
+								"NE",
+								"NG",
+								"NU",
+								"NF",
+								"KP",
+								"MK",
+								"MP",
+								"NO",
+								"OM",
+								"PK",
+								"PW",
+								"PS",
+								"PA",
+								"PG",
+								"PY",
+								"PE",
+								"PH",
+								"PN",
+								"PL",
+								"PT",
+								"PR",
+								"QA",
+								"RE",
+								"RO",
+								"RU",
+								"RW",
+								"WS",
+								"SM",
+								"ST",
+								"SA",
+								"SN",
+								"RS",
+								"SC",
+								"SL",
+								"SG",
+								"SX",
+								"SK",
+								"SI",
+								"SB",
+								"SO",
+								"ZA",
+								"GS",
+								"KR",
+								"SS",
+								"ES",
+								"LK",
+								"BL",
+								"SH",
+								"KN",
+								"LC",
+								"MF",
+								"PM",
+								"VC",
+								"SD",
+								"SR",
+								"SJ",
+								"SE",
+								"CH",
+								"SY",
+								"TW",
+								"TJ",
+								"TZ",
+								"TH",
+								"TL",
+								"TG",
+								"TK",
+								"TO",
+								"TT",
+								"TN",
+								"TR",
+								"TM",
+								"TC",
+								"TV",
+								"UM",
+								"VI",
+								"UG",
+								"UA",
+								"AE",
+								"GB",
+								"US",
+								"UY",
+								"UZ",
+								"VU",
+								"VA",
+								"VE",
+								"VN",
+								"WF",
+								"EH",
+								"YE",
+								"ZM",
+								"ZW"
+							],
+							"x-enumDescriptions": {
+								"AD": "🇦🇩 Andorra",
+								"AE": "🇦🇪 United Arab Emirates",
+								"AF": "🇦🇫 Afghanistan",
+								"AG": "🇦🇬 Antigua & Barbuda",
+								"AI": "🇦🇮 Anguilla",
+								"AL": "🇦🇱 Albania",
+								"AM": "🇦🇲 Armenia",
+								"AO": "🇦🇴 Angola",
+								"AQ": "🇦🇶 Antarctica",
+								"AR": "🇦🇷 Argentina",
+								"AS": "🇦🇸 American Samoa",
+								"AT": "🇦🇹 Austria",
+								"AU": "🇦🇺 Australia",
+								"AW": "🇦🇼 Aruba",
+								"AX": "🇦🇽 Åland Islands",
+								"AZ": "🇦🇿 Azerbaijan",
+								"BA": "🇧🇦 Bosnia & Herzegovina",
+								"BB": "🇧🇧 Barbados",
+								"BD": "🇧🇩 Bangladesh",
+								"BE": "🇧🇪 Belgium",
+								"BF": "🇧🇫 Burkina Faso",
+								"BG": "🇧🇬 Bulgaria",
+								"BH": "🇧🇭 Bahrain",
+								"BI": "🇧🇮 Burundi",
+								"BJ": "🇧🇯 Benin",
+								"BL": "🇧🇱 St. Barthélemy",
+								"BM": "🇧🇲 Bermuda",
+								"BN": "🇧🇳 Brunei",
+								"BO": "🇧🇴 Bolivia",
+								"BQ": "🇧🇶 Caribbean Netherlands",
+								"BR": "🇧🇷 Brazil",
+								"BS": "🇧🇸 Bahamas",
+								"BT": "🇧🇹 Bhutan",
+								"BV": "🇧🇻 Bouvet Island",
+								"BW": "🇧🇼 Botswana",
+								"BY": "🇧🇾 Belarus",
+								"BZ": "🇧🇿 Belize",
+								"CA": "🇨🇦 Canada",
+								"CC": "🇨🇨 Cocos (Keeling) Islands",
+								"CD": "🇨🇩 Congo - Kinshasa",
+								"CF": "🇨🇫 Central African Republic",
+								"CG": "🇨🇬 Congo - Brazzaville",
+								"CH": "🇨🇭 Switzerland",
+								"CI": "🇨🇮 Côte d’Ivoire",
+								"CK": "🇨🇰 Cook Islands",
+								"CL": "🇨🇱 Chile",
+								"CM": "🇨🇲 Cameroon",
+								"CN": "🇨🇳 China",
+								"CO": "🇨🇴 Colombia",
+								"CR": "🇨🇷 Costa Rica",
+								"CU": "🇨🇺 Cuba",
+								"CV": "🇨🇻 Cape Verde",
+								"CW": "🇨🇼 Curaçao",
+								"CX": "🇨🇽 Christmas Island",
+								"CY": "🇨🇾 Cyprus",
+								"CZ": "🇨🇿 Czechia",
+								"DE": "🇩🇪 Germany",
+								"DJ": "🇩🇯 Djibouti",
+								"DK": "🇩🇰 Denmark",
+								"DM": "🇩🇲 Dominica",
+								"DO": "🇩🇴 Dominican Republic",
+								"DZ": "🇩🇿 Algeria",
+								"EC": "🇪🇨 Ecuador",
+								"EE": "🇪🇪 Estonia",
+								"EG": "🇪🇬 Egypt",
+								"EH": "🇪🇭 Western Sahara",
+								"ER": "🇪🇷 Eritrea",
+								"ES": "🇪🇸 Spain",
+								"ET": "🇪🇹 Ethiopia",
+								"FI": "🇫🇮 Finland",
+								"FJ": "🇫🇯 Fiji",
+								"FK": "🇫🇰 Falkland Islands",
+								"FM": "🇫🇲 Micronesia",
+								"FO": "🇫🇴 Faroe Islands",
+								"FR": "🇫🇷 France",
+								"GA": "🇬🇦 Gabon",
+								"GB": "🇬🇧 United Kingdom",
+								"GD": "🇬🇩 Grenada",
+								"GE": "🇬🇪 Georgia",
+								"GF": "🇬🇫 French Guiana",
+								"GG": "🇬🇬 Guernsey",
+								"GH": "🇬🇭 Ghana",
+								"GI": "🇬🇮 Gibraltar",
+								"GL": "🇬🇱 Greenland",
+								"GM": "🇬🇲 Gambia",
+								"GN": "🇬🇳 Guinea",
+								"GP": "🇬🇵 Guadeloupe",
+								"GQ": "🇬🇶 Equatorial Guinea",
+								"GR": "🇬🇷 Greece",
+								"GS": "🇬🇸 South Georgia & South Sandwich Islands",
+								"GT": "🇬🇹 Guatemala",
+								"GU": "🇬🇺 Guam",
+								"GW": "🇬🇼 Guinea-Bissau",
+								"GY": "🇬🇾 Guyana",
+								"HK": "🇭🇰 Hong Kong SAR China",
+								"HM": "🇭🇲 Heard & McDonald Islands",
+								"HN": "🇭🇳 Honduras",
+								"HR": "🇭🇷 Croatia",
+								"HT": "🇭🇹 Haiti",
+								"HU": "🇭🇺 Hungary",
+								"ID": "🇮🇩 Indonesia",
+								"IE": "🇮🇪 Ireland",
+								"IL": "🇮🇱 Israel",
+								"IM": "🇮🇲 Isle of Man",
+								"IN": "🇮🇳 India",
+								"IO": "🇮🇴 British Indian Ocean Territory",
+								"IQ": "🇮🇶 Iraq",
+								"IR": "🇮🇷 Iran",
+								"IS": "🇮🇸 Iceland",
+								"IT": "🇮🇹 Italy",
+								"JE": "🇯🇪 Jersey",
+								"JM": "🇯🇲 Jamaica",
+								"JO": "🇯🇴 Jordan",
+								"JP": "🇯🇵 Japan",
+								"KE": "🇰🇪 Kenya",
+								"KG": "🇰🇬 Kyrgyzstan",
+								"KH": "🇰🇭 Cambodia",
+								"KI": "🇰🇮 Kiribati",
+								"KM": "🇰🇲 Comoros",
+								"KN": "🇰🇳 St. Kitts & Nevis",
+								"KP": "🇰🇵 North Korea",
+								"KR": "🇰🇷 South Korea",
+								"KW": "🇰🇼 Kuwait",
+								"KY": "🇰🇾 Cayman Islands",
+								"KZ": "🇰🇿 Kazakhstan",
+								"LA": "🇱🇦 Laos",
+								"LB": "🇱🇧 Lebanon",
+								"LC": "🇱🇨 St. Lucia",
+								"LI": "🇱🇮 Liechtenstein",
+								"LK": "🇱🇰 Sri Lanka",
+								"LR": "🇱🇷 Liberia",
+								"LS": "🇱🇸 Lesotho",
+								"LT": "🇱🇹 Lithuania",
+								"LU": "🇱🇺 Luxembourg",
+								"LV": "🇱🇻 Latvia",
+								"LY": "🇱🇾 Libya",
+								"MA": "🇲🇦 Morocco",
+								"MC": "🇲🇨 Monaco",
+								"MD": "🇲🇩 Moldova",
+								"ME": "🇲🇪 Montenegro",
+								"MF": "🇲🇫 St. Martin",
+								"MG": "🇲🇬 Madagascar",
+								"MH": "🇲🇭 Marshall Islands",
+								"MK": "🇲🇰 North Macedonia",
+								"ML": "🇲🇱 Mali",
+								"MM": "🇲🇲 Myanmar (Burma)",
+								"MN": "🇲🇳 Mongolia",
+								"MO": "🇲🇴 Macao SAR China",
+								"MP": "🇲🇵 Northern Mariana Islands",
+								"MQ": "🇲🇶 Martinique",
+								"MR": "🇲🇷 Mauritania",
+								"MS": "🇲🇸 Montserrat",
+								"MT": "🇲🇹 Malta",
+								"MU": "🇲🇺 Mauritius",
+								"MV": "🇲🇻 Maldives",
+								"MW": "🇲🇼 Malawi",
+								"MX": "🇲🇽 Mexico",
+								"MY": "🇲🇾 Malaysia",
+								"MZ": "🇲🇿 Mozambique",
+								"NA": "🇳🇦 Namibia",
+								"NC": "🇳🇨 New Caledonia",
+								"NE": "🇳🇪 Niger",
+								"NF": "🇳🇫 Norfolk Island",
+								"NG": "🇳🇬 Nigeria",
+								"NI": "🇳🇮 Nicaragua",
+								"NL": "🇳🇱 Netherlands",
+								"NO": "🇳🇴 Norway",
+								"NP": "🇳🇵 Nepal",
+								"NR": "🇳🇷 Nauru",
+								"NU": "🇳🇺 Niue",
+								"NZ": "🇳🇿 New Zealand",
+								"OM": "🇴🇲 Oman",
+								"PA": "🇵🇦 Panama",
+								"PE": "🇵🇪 Peru",
+								"PF": "🇵🇫 French Polynesia",
+								"PG": "🇵🇬 Papua New Guinea",
+								"PH": "🇵🇭 Philippines",
+								"PK": "🇵🇰 Pakistan",
+								"PL": "🇵🇱 Poland",
+								"PM": "🇵🇲 St. Pierre & Miquelon",
+								"PN": "🇵🇳 Pitcairn Islands",
+								"PR": "🇵🇷 Puerto Rico",
+								"PS": "🇵🇸 Palestinian Territories",
+								"PT": "🇵🇹 Portugal",
+								"PW": "🇵🇼 Palau",
+								"PY": "🇵🇾 Paraguay",
+								"QA": "🇶🇦 Qatar",
+								"RE": "🇷🇪 Réunion",
+								"RO": "🇷🇴 Romania",
+								"RS": "🇷🇸 Serbia",
+								"RU": "🇷🇺 Russia",
+								"RW": "🇷🇼 Rwanda",
+								"SA": "🇸🇦 Saudi Arabia",
+								"SB": "🇸🇧 Solomon Islands",
+								"SC": "🇸🇨 Seychelles",
+								"SD": "🇸🇩 Sudan",
+								"SE": "🇸🇪 Sweden",
+								"SG": "🇸🇬 Singapore",
+								"SH": "🇸🇭 St. Helena",
+								"SI": "🇸🇮 Slovenia",
+								"SJ": "🇸🇯 Svalbard & Jan Mayen",
+								"SK": "🇸🇰 Slovakia",
+								"SL": "🇸🇱 Sierra Leone",
+								"SM": "🇸🇲 San Marino",
+								"SN": "🇸🇳 Senegal",
+								"SO": "🇸🇴 Somalia",
+								"SR": "🇸🇷 Suriname",
+								"SS": "🇸🇸 South Sudan",
+								"ST": "🇸🇹 São Tomé & Príncipe",
+								"SV": "🇸🇻 El Salvador",
+								"SX": "🇸🇽 Sint Maarten",
+								"SY": "🇸🇾 Syria",
+								"SZ": "🇸🇿 Eswatini",
+								"TC": "🇹🇨 Turks & Caicos Islands",
+								"TD": "🇹🇩 Chad",
+								"TF": "🇹🇫 French Southern Territories",
+								"TG": "🇹🇬 Togo",
+								"TH": "🇹🇭 Thailand",
+								"TJ": "🇹🇯 Tajikistan",
+								"TK": "🇹🇰 Tokelau",
+								"TL": "🇹🇱 Timor-Leste",
+								"TM": "🇹🇲 Turkmenistan",
+								"TN": "🇹🇳 Tunisia",
+								"TO": "🇹🇴 Tonga",
+								"TR": "🇹🇷 Türkiye",
+								"TT": "🇹🇹 Trinidad & Tobago",
+								"TV": "🇹🇻 Tuvalu",
+								"TW": "🇹🇼 Taiwan",
+								"TZ": "🇹🇿 Tanzania",
+								"UA": "🇺🇦 Ukraine",
+								"UG": "🇺🇬 Uganda",
+								"UM": "🇺🇲 U.S. Outlying Islands",
+								"US": "🇺🇸 United States",
+								"UY": "🇺🇾 Uruguay",
+								"UZ": "🇺🇿 Uzbekistan",
+								"VA": "🇻🇦 Vatican City",
+								"VC": "🇻🇨 St. Vincent & Grenadines",
+								"VE": "🇻🇪 Venezuela",
+								"VG": "🇻🇬 British Virgin Islands",
+								"VI": "🇻🇮 U.S. Virgin Islands",
+								"VN": "🇻🇳 Vietnam",
+								"VU": "🇻🇺 Vanuatu",
+								"WF": "🇼🇫 Wallis & Futuna",
+								"WS": "🇼🇸 Samoa",
+								"YE": "🇾🇪 Yemen",
+								"YT": "🇾🇹 Mayotte",
+								"ZA": "🇿🇦 South Africa",
+								"ZM": "🇿🇲 Zambia",
+								"ZW": "🇿🇼 Zimbabwe"
+							},
+							"x-enum-name": "ISO 3166-1 alpha-2 country code"
+						},
+						"x-label": "Proxy region",
+						"x-tip": "Read from an address in this country. Optional.",
+						"x-look": {
+							"kind": "country"
+						}
+					},
+					{
 						"name": "cursor",
 						"in": "query",
 						"required": false,
@@ -1926,6 +2320,17 @@
 						},
 						"x-label": "Next page cursor",
 						"x-explorer-hidden": true
+					},
+					{
+						"name": "posts_since",
+						"in": "query",
+						"required": false,
+						"description": "Keep `posts` to items on or after this date: `2025-09-01` or an RFC3339 time with a zone. The read ends at the count or this date, whichever it reaches first. Each item carries only an age label, such as \"3 weeks ago\". The read ends at the first page whose labels reach back past this date, and this list takes no until.",
+						"schema": {
+							"type": "string"
+						},
+						"x-label": "Posts from",
+						"x-placeholder": "2025-09-01"
 					},
 					{
 						"name": "callback_url",
@@ -1965,21 +2370,7 @@
 														"items": {
 															"type": "array",
 															"items": {
-																"allOf": [
-																	{
-																		"$ref": "#/components/schemas/YouTubeVideo"
-																	},
-																	{
-																		"type": "object",
-																		"required": ["key"],
-																		"properties": {
-																			"key": {
-																				"type": "string",
-																				"description": "The string that names this item, such as `id:7716425628882357517`. Two items with one `key`, in this answer or another, are one item."
-																			}
-																		}
-																	}
-																]
+																"$ref": "#/components/schemas/YouTubeVideo"
 															},
 															"description": "`YouTubeVideo` of every page walked, in page order, each once."
 														},
@@ -2013,21 +2404,7 @@
 														"items": {
 															"type": "array",
 															"items": {
-																"allOf": [
-																	{
-																		"$ref": "#/components/schemas/YouTubeVideo"
-																	},
-																	{
-																		"type": "object",
-																		"required": ["key"],
-																		"properties": {
-																			"key": {
-																				"type": "string",
-																				"description": "The string that names this item, such as `id:7716425628882357517`. Two items with one `key`, in this answer or another, are one item."
-																			}
-																		}
-																	}
-																]
+																"$ref": "#/components/schemas/YouTubeVideo"
 															},
 															"description": "`YouTubeVideo` of every page walked, in page order, each once."
 														},
@@ -2061,21 +2438,7 @@
 														"items": {
 															"type": "array",
 															"items": {
-																"allOf": [
-																	{
-																		"$ref": "#/components/schemas/YouTubeVideo"
-																	},
-																	{
-																		"type": "object",
-																		"required": ["key"],
-																		"properties": {
-																			"key": {
-																				"type": "string",
-																				"description": "The string that names this item, such as `id:7716425628882357517`. Two items with one `key`, in this answer or another, are one item."
-																			}
-																		}
-																	}
-																]
+																"$ref": "#/components/schemas/YouTubeVideo"
 															},
 															"description": "`YouTubeVideo` of every page walked, in page order, each once."
 														},
@@ -2114,21 +2477,7 @@
 														"items": {
 															"type": "array",
 															"items": {
-																"allOf": [
-																	{
-																		"$ref": "#/components/schemas/YouTubeListedPlaylist"
-																	},
-																	{
-																		"type": "object",
-																		"required": ["key"],
-																		"properties": {
-																			"key": {
-																				"type": "string",
-																				"description": "The string that names this item, such as `id:7716425628882357517`. Two items with one `key`, in this answer or another, are one item."
-																			}
-																		}
-																	}
-																]
+																"$ref": "#/components/schemas/YouTubeListedPlaylist"
 															},
 															"description": "`YouTubeListedPlaylist` of every page walked, in page order, each once."
 														},
@@ -2381,6 +2730,525 @@
 						}
 					},
 					{
+						"name": "region",
+						"in": "query",
+						"required": false,
+						"description": "Read from an address in this country. Optional. A two-letter ISO 3166-1 code such as `US`, `GB` or `KR`, in any case. The call reads through a proxy address in that country, so it answers what a visitor there sees, such as a video shown only in some countries. Left out, the read leaves from any country. The price is the same.",
+						"schema": {
+							"type": "string",
+							"format": "iso3166-1-alpha-2",
+							"pattern": "^[A-Za-z]{2}$",
+							"enum": [
+								"AF",
+								"AX",
+								"AL",
+								"DZ",
+								"AS",
+								"AD",
+								"AO",
+								"AI",
+								"AQ",
+								"AG",
+								"AR",
+								"AM",
+								"AW",
+								"AU",
+								"AT",
+								"AZ",
+								"BS",
+								"BH",
+								"BD",
+								"BB",
+								"BY",
+								"BE",
+								"BZ",
+								"BJ",
+								"BM",
+								"BT",
+								"BO",
+								"BA",
+								"BW",
+								"BV",
+								"BR",
+								"IO",
+								"VG",
+								"BN",
+								"BG",
+								"BF",
+								"BI",
+								"KH",
+								"CM",
+								"CA",
+								"CV",
+								"BQ",
+								"KY",
+								"CF",
+								"TD",
+								"CL",
+								"CN",
+								"CX",
+								"CC",
+								"CO",
+								"KM",
+								"CG",
+								"CD",
+								"CK",
+								"CR",
+								"CI",
+								"HR",
+								"CU",
+								"CW",
+								"CY",
+								"CZ",
+								"DK",
+								"DJ",
+								"DM",
+								"DO",
+								"EC",
+								"EG",
+								"SV",
+								"GQ",
+								"ER",
+								"EE",
+								"SZ",
+								"ET",
+								"FK",
+								"FO",
+								"FJ",
+								"FI",
+								"FR",
+								"GF",
+								"PF",
+								"TF",
+								"GA",
+								"GM",
+								"GE",
+								"DE",
+								"GH",
+								"GI",
+								"GR",
+								"GL",
+								"GD",
+								"GP",
+								"GU",
+								"GT",
+								"GG",
+								"GN",
+								"GW",
+								"GY",
+								"HT",
+								"HM",
+								"HN",
+								"HK",
+								"HU",
+								"IS",
+								"IN",
+								"ID",
+								"IR",
+								"IQ",
+								"IE",
+								"IM",
+								"IL",
+								"IT",
+								"JM",
+								"JP",
+								"JE",
+								"JO",
+								"KZ",
+								"KE",
+								"KI",
+								"KW",
+								"KG",
+								"LA",
+								"LV",
+								"LB",
+								"LS",
+								"LR",
+								"LY",
+								"LI",
+								"LT",
+								"LU",
+								"MO",
+								"MG",
+								"MW",
+								"MY",
+								"MV",
+								"ML",
+								"MT",
+								"MH",
+								"MQ",
+								"MR",
+								"MU",
+								"YT",
+								"MX",
+								"FM",
+								"MD",
+								"MC",
+								"MN",
+								"ME",
+								"MS",
+								"MA",
+								"MZ",
+								"MM",
+								"NA",
+								"NR",
+								"NP",
+								"NL",
+								"NC",
+								"NZ",
+								"NI",
+								"NE",
+								"NG",
+								"NU",
+								"NF",
+								"KP",
+								"MK",
+								"MP",
+								"NO",
+								"OM",
+								"PK",
+								"PW",
+								"PS",
+								"PA",
+								"PG",
+								"PY",
+								"PE",
+								"PH",
+								"PN",
+								"PL",
+								"PT",
+								"PR",
+								"QA",
+								"RE",
+								"RO",
+								"RU",
+								"RW",
+								"WS",
+								"SM",
+								"ST",
+								"SA",
+								"SN",
+								"RS",
+								"SC",
+								"SL",
+								"SG",
+								"SX",
+								"SK",
+								"SI",
+								"SB",
+								"SO",
+								"ZA",
+								"GS",
+								"KR",
+								"SS",
+								"ES",
+								"LK",
+								"BL",
+								"SH",
+								"KN",
+								"LC",
+								"MF",
+								"PM",
+								"VC",
+								"SD",
+								"SR",
+								"SJ",
+								"SE",
+								"CH",
+								"SY",
+								"TW",
+								"TJ",
+								"TZ",
+								"TH",
+								"TL",
+								"TG",
+								"TK",
+								"TO",
+								"TT",
+								"TN",
+								"TR",
+								"TM",
+								"TC",
+								"TV",
+								"UM",
+								"VI",
+								"UG",
+								"UA",
+								"AE",
+								"GB",
+								"US",
+								"UY",
+								"UZ",
+								"VU",
+								"VA",
+								"VE",
+								"VN",
+								"WF",
+								"EH",
+								"YE",
+								"ZM",
+								"ZW"
+							],
+							"x-enumDescriptions": {
+								"AD": "🇦🇩 Andorra",
+								"AE": "🇦🇪 United Arab Emirates",
+								"AF": "🇦🇫 Afghanistan",
+								"AG": "🇦🇬 Antigua & Barbuda",
+								"AI": "🇦🇮 Anguilla",
+								"AL": "🇦🇱 Albania",
+								"AM": "🇦🇲 Armenia",
+								"AO": "🇦🇴 Angola",
+								"AQ": "🇦🇶 Antarctica",
+								"AR": "🇦🇷 Argentina",
+								"AS": "🇦🇸 American Samoa",
+								"AT": "🇦🇹 Austria",
+								"AU": "🇦🇺 Australia",
+								"AW": "🇦🇼 Aruba",
+								"AX": "🇦🇽 Åland Islands",
+								"AZ": "🇦🇿 Azerbaijan",
+								"BA": "🇧🇦 Bosnia & Herzegovina",
+								"BB": "🇧🇧 Barbados",
+								"BD": "🇧🇩 Bangladesh",
+								"BE": "🇧🇪 Belgium",
+								"BF": "🇧🇫 Burkina Faso",
+								"BG": "🇧🇬 Bulgaria",
+								"BH": "🇧🇭 Bahrain",
+								"BI": "🇧🇮 Burundi",
+								"BJ": "🇧🇯 Benin",
+								"BL": "🇧🇱 St. Barthélemy",
+								"BM": "🇧🇲 Bermuda",
+								"BN": "🇧🇳 Brunei",
+								"BO": "🇧🇴 Bolivia",
+								"BQ": "🇧🇶 Caribbean Netherlands",
+								"BR": "🇧🇷 Brazil",
+								"BS": "🇧🇸 Bahamas",
+								"BT": "🇧🇹 Bhutan",
+								"BV": "🇧🇻 Bouvet Island",
+								"BW": "🇧🇼 Botswana",
+								"BY": "🇧🇾 Belarus",
+								"BZ": "🇧🇿 Belize",
+								"CA": "🇨🇦 Canada",
+								"CC": "🇨🇨 Cocos (Keeling) Islands",
+								"CD": "🇨🇩 Congo - Kinshasa",
+								"CF": "🇨🇫 Central African Republic",
+								"CG": "🇨🇬 Congo - Brazzaville",
+								"CH": "🇨🇭 Switzerland",
+								"CI": "🇨🇮 Côte d’Ivoire",
+								"CK": "🇨🇰 Cook Islands",
+								"CL": "🇨🇱 Chile",
+								"CM": "🇨🇲 Cameroon",
+								"CN": "🇨🇳 China",
+								"CO": "🇨🇴 Colombia",
+								"CR": "🇨🇷 Costa Rica",
+								"CU": "🇨🇺 Cuba",
+								"CV": "🇨🇻 Cape Verde",
+								"CW": "🇨🇼 Curaçao",
+								"CX": "🇨🇽 Christmas Island",
+								"CY": "🇨🇾 Cyprus",
+								"CZ": "🇨🇿 Czechia",
+								"DE": "🇩🇪 Germany",
+								"DJ": "🇩🇯 Djibouti",
+								"DK": "🇩🇰 Denmark",
+								"DM": "🇩🇲 Dominica",
+								"DO": "🇩🇴 Dominican Republic",
+								"DZ": "🇩🇿 Algeria",
+								"EC": "🇪🇨 Ecuador",
+								"EE": "🇪🇪 Estonia",
+								"EG": "🇪🇬 Egypt",
+								"EH": "🇪🇭 Western Sahara",
+								"ER": "🇪🇷 Eritrea",
+								"ES": "🇪🇸 Spain",
+								"ET": "🇪🇹 Ethiopia",
+								"FI": "🇫🇮 Finland",
+								"FJ": "🇫🇯 Fiji",
+								"FK": "🇫🇰 Falkland Islands",
+								"FM": "🇫🇲 Micronesia",
+								"FO": "🇫🇴 Faroe Islands",
+								"FR": "🇫🇷 France",
+								"GA": "🇬🇦 Gabon",
+								"GB": "🇬🇧 United Kingdom",
+								"GD": "🇬🇩 Grenada",
+								"GE": "🇬🇪 Georgia",
+								"GF": "🇬🇫 French Guiana",
+								"GG": "🇬🇬 Guernsey",
+								"GH": "🇬🇭 Ghana",
+								"GI": "🇬🇮 Gibraltar",
+								"GL": "🇬🇱 Greenland",
+								"GM": "🇬🇲 Gambia",
+								"GN": "🇬🇳 Guinea",
+								"GP": "🇬🇵 Guadeloupe",
+								"GQ": "🇬🇶 Equatorial Guinea",
+								"GR": "🇬🇷 Greece",
+								"GS": "🇬🇸 South Georgia & South Sandwich Islands",
+								"GT": "🇬🇹 Guatemala",
+								"GU": "🇬🇺 Guam",
+								"GW": "🇬🇼 Guinea-Bissau",
+								"GY": "🇬🇾 Guyana",
+								"HK": "🇭🇰 Hong Kong SAR China",
+								"HM": "🇭🇲 Heard & McDonald Islands",
+								"HN": "🇭🇳 Honduras",
+								"HR": "🇭🇷 Croatia",
+								"HT": "🇭🇹 Haiti",
+								"HU": "🇭🇺 Hungary",
+								"ID": "🇮🇩 Indonesia",
+								"IE": "🇮🇪 Ireland",
+								"IL": "🇮🇱 Israel",
+								"IM": "🇮🇲 Isle of Man",
+								"IN": "🇮🇳 India",
+								"IO": "🇮🇴 British Indian Ocean Territory",
+								"IQ": "🇮🇶 Iraq",
+								"IR": "🇮🇷 Iran",
+								"IS": "🇮🇸 Iceland",
+								"IT": "🇮🇹 Italy",
+								"JE": "🇯🇪 Jersey",
+								"JM": "🇯🇲 Jamaica",
+								"JO": "🇯🇴 Jordan",
+								"JP": "🇯🇵 Japan",
+								"KE": "🇰🇪 Kenya",
+								"KG": "🇰🇬 Kyrgyzstan",
+								"KH": "🇰🇭 Cambodia",
+								"KI": "🇰🇮 Kiribati",
+								"KM": "🇰🇲 Comoros",
+								"KN": "🇰🇳 St. Kitts & Nevis",
+								"KP": "🇰🇵 North Korea",
+								"KR": "🇰🇷 South Korea",
+								"KW": "🇰🇼 Kuwait",
+								"KY": "🇰🇾 Cayman Islands",
+								"KZ": "🇰🇿 Kazakhstan",
+								"LA": "🇱🇦 Laos",
+								"LB": "🇱🇧 Lebanon",
+								"LC": "🇱🇨 St. Lucia",
+								"LI": "🇱🇮 Liechtenstein",
+								"LK": "🇱🇰 Sri Lanka",
+								"LR": "🇱🇷 Liberia",
+								"LS": "🇱🇸 Lesotho",
+								"LT": "🇱🇹 Lithuania",
+								"LU": "🇱🇺 Luxembourg",
+								"LV": "🇱🇻 Latvia",
+								"LY": "🇱🇾 Libya",
+								"MA": "🇲🇦 Morocco",
+								"MC": "🇲🇨 Monaco",
+								"MD": "🇲🇩 Moldova",
+								"ME": "🇲🇪 Montenegro",
+								"MF": "🇲🇫 St. Martin",
+								"MG": "🇲🇬 Madagascar",
+								"MH": "🇲🇭 Marshall Islands",
+								"MK": "🇲🇰 North Macedonia",
+								"ML": "🇲🇱 Mali",
+								"MM": "🇲🇲 Myanmar (Burma)",
+								"MN": "🇲🇳 Mongolia",
+								"MO": "🇲🇴 Macao SAR China",
+								"MP": "🇲🇵 Northern Mariana Islands",
+								"MQ": "🇲🇶 Martinique",
+								"MR": "🇲🇷 Mauritania",
+								"MS": "🇲🇸 Montserrat",
+								"MT": "🇲🇹 Malta",
+								"MU": "🇲🇺 Mauritius",
+								"MV": "🇲🇻 Maldives",
+								"MW": "🇲🇼 Malawi",
+								"MX": "🇲🇽 Mexico",
+								"MY": "🇲🇾 Malaysia",
+								"MZ": "🇲🇿 Mozambique",
+								"NA": "🇳🇦 Namibia",
+								"NC": "🇳🇨 New Caledonia",
+								"NE": "🇳🇪 Niger",
+								"NF": "🇳🇫 Norfolk Island",
+								"NG": "🇳🇬 Nigeria",
+								"NI": "🇳🇮 Nicaragua",
+								"NL": "🇳🇱 Netherlands",
+								"NO": "🇳🇴 Norway",
+								"NP": "🇳🇵 Nepal",
+								"NR": "🇳🇷 Nauru",
+								"NU": "🇳🇺 Niue",
+								"NZ": "🇳🇿 New Zealand",
+								"OM": "🇴🇲 Oman",
+								"PA": "🇵🇦 Panama",
+								"PE": "🇵🇪 Peru",
+								"PF": "🇵🇫 French Polynesia",
+								"PG": "🇵🇬 Papua New Guinea",
+								"PH": "🇵🇭 Philippines",
+								"PK": "🇵🇰 Pakistan",
+								"PL": "🇵🇱 Poland",
+								"PM": "🇵🇲 St. Pierre & Miquelon",
+								"PN": "🇵🇳 Pitcairn Islands",
+								"PR": "🇵🇷 Puerto Rico",
+								"PS": "🇵🇸 Palestinian Territories",
+								"PT": "🇵🇹 Portugal",
+								"PW": "🇵🇼 Palau",
+								"PY": "🇵🇾 Paraguay",
+								"QA": "🇶🇦 Qatar",
+								"RE": "🇷🇪 Réunion",
+								"RO": "🇷🇴 Romania",
+								"RS": "🇷🇸 Serbia",
+								"RU": "🇷🇺 Russia",
+								"RW": "🇷🇼 Rwanda",
+								"SA": "🇸🇦 Saudi Arabia",
+								"SB": "🇸🇧 Solomon Islands",
+								"SC": "🇸🇨 Seychelles",
+								"SD": "🇸🇩 Sudan",
+								"SE": "🇸🇪 Sweden",
+								"SG": "🇸🇬 Singapore",
+								"SH": "🇸🇭 St. Helena",
+								"SI": "🇸🇮 Slovenia",
+								"SJ": "🇸🇯 Svalbard & Jan Mayen",
+								"SK": "🇸🇰 Slovakia",
+								"SL": "🇸🇱 Sierra Leone",
+								"SM": "🇸🇲 San Marino",
+								"SN": "🇸🇳 Senegal",
+								"SO": "🇸🇴 Somalia",
+								"SR": "🇸🇷 Suriname",
+								"SS": "🇸🇸 South Sudan",
+								"ST": "🇸🇹 São Tomé & Príncipe",
+								"SV": "🇸🇻 El Salvador",
+								"SX": "🇸🇽 Sint Maarten",
+								"SY": "🇸🇾 Syria",
+								"SZ": "🇸🇿 Eswatini",
+								"TC": "🇹🇨 Turks & Caicos Islands",
+								"TD": "🇹🇩 Chad",
+								"TF": "🇹🇫 French Southern Territories",
+								"TG": "🇹🇬 Togo",
+								"TH": "🇹🇭 Thailand",
+								"TJ": "🇹🇯 Tajikistan",
+								"TK": "🇹🇰 Tokelau",
+								"TL": "🇹🇱 Timor-Leste",
+								"TM": "🇹🇲 Turkmenistan",
+								"TN": "🇹🇳 Tunisia",
+								"TO": "🇹🇴 Tonga",
+								"TR": "🇹🇷 Türkiye",
+								"TT": "🇹🇹 Trinidad & Tobago",
+								"TV": "🇹🇻 Tuvalu",
+								"TW": "🇹🇼 Taiwan",
+								"TZ": "🇹🇿 Tanzania",
+								"UA": "🇺🇦 Ukraine",
+								"UG": "🇺🇬 Uganda",
+								"UM": "🇺🇲 U.S. Outlying Islands",
+								"US": "🇺🇸 United States",
+								"UY": "🇺🇾 Uruguay",
+								"UZ": "🇺🇿 Uzbekistan",
+								"VA": "🇻🇦 Vatican City",
+								"VC": "🇻🇨 St. Vincent & Grenadines",
+								"VE": "🇻🇪 Venezuela",
+								"VG": "🇻🇬 British Virgin Islands",
+								"VI": "🇻🇮 U.S. Virgin Islands",
+								"VN": "🇻🇳 Vietnam",
+								"VU": "🇻🇺 Vanuatu",
+								"WF": "🇼🇫 Wallis & Futuna",
+								"WS": "🇼🇸 Samoa",
+								"YE": "🇾🇪 Yemen",
+								"YT": "🇾🇹 Mayotte",
+								"ZA": "🇿🇦 South Africa",
+								"ZM": "🇿🇲 Zambia",
+								"ZW": "🇿🇼 Zimbabwe"
+							},
+							"x-enum-name": "ISO 3166-1 alpha-2 country code"
+						},
+						"x-label": "Proxy region",
+						"x-tip": "Read from an address in this country. Optional.",
+						"x-look": {
+							"kind": "country"
+						}
+					},
+					{
 						"name": "cursor",
 						"in": "query",
 						"required": false,
@@ -2429,21 +3297,7 @@
 														"items": {
 															"type": "array",
 															"items": {
-																"allOf": [
-																	{
-																		"$ref": "#/components/schemas/YouTubeComment"
-																	},
-																	{
-																		"type": "object",
-																		"required": ["key"],
-																		"properties": {
-																			"key": {
-																				"type": "string",
-																				"description": "The string that names this item, such as `id:7716425628882357517`. Two items with one `key`, in this answer or another, are one item."
-																			}
-																		}
-																	}
-																]
+																"$ref": "#/components/schemas/YouTubeComment"
 															},
 															"description": "`YouTubeComment` of every page walked, in page order, each once."
 														},
@@ -2663,7 +3517,7 @@
 						"name": "page_id",
 						"in": "query",
 						"required": false,
-						"description": "The advertiser's numeric Facebook Page id, as search_companies answers it in id.",
+						"description": "The advertiser's numeric Facebook Page id, as search_companies answers it in page_id.",
 						"schema": {
 							"type": "string"
 						}
@@ -2758,21 +3612,7 @@
 														"items": {
 															"type": "array",
 															"items": {
-																"allOf": [
-																	{
-																		"$ref": "#/components/schemas/MetaAd"
-																	},
-																	{
-																		"type": "object",
-																		"required": ["key"],
-																		"properties": {
-																			"key": {
-																				"type": "string",
-																				"description": "The string that names this item, such as `id:7716425628882357517`. Two items with one `key`, in this answer or another, are one item."
-																			}
-																		}
-																	}
-																]
+																"$ref": "#/components/schemas/MetaAd"
 															},
 															"description": "`MetaAd` of every page walked, in page order, each once."
 														},
@@ -3112,7 +3952,7 @@
 				},
 				"x-link-patterns": {
 					"input": "handle",
-					"patterns": ["^(https?://)?(?:[\\w-]+\\.)*linkedin\\.com/in/[^/?#]+(?:[/?#].*)?$"],
+					"patterns": ["^(https?://)?(?:[\\w-]+\\.)*linkedin\\.com/in/(?:[^/?#]+)(?:[/?#].*)?$"],
 					"priority": 5
 				},
 				"x-subject": {
@@ -3334,7 +4174,7 @@
 				},
 				"x-link-patterns": {
 					"input": "handle",
-					"patterns": ["^(https?://)?(?:[\\w-]+\\.)*linkedin\\.com/company/[^/?#]+(?:[/?#].*)?$"],
+					"patterns": ["^(https?://)?(?:[\\w-]+\\.)*linkedin\\.com/company/(?:[^/?#]+)(?:[/?#].*)?$"],
 					"priority": 5
 				},
 				"x-subject": {
@@ -3386,7 +4226,7 @@
 						"name": "include",
 						"in": "query",
 						"required": false,
-						"description": "The parts to read, as a comma list, each written `<part>[:<setting>][:raw][@<cached>]`. Default `account,posts`.\n- `account` Company details: Name, about, industry, headquarters, website, followers, size, type and specialties. $0.0003. Default.\n- `posts` Posts and stats: Every post the public page shows, newest first, with posting cadence, engagement and format figures. $0.0003. Default.\n- `jobs` Open jobs: The jobs the company has open, newest search first. $0.016359 per 1,000 distinct jobs. With no count it reads 20 jobs (about 15 s); a call answers up to 390 (about 287 s) and runs a larger count as a job.\n- `job_count` Open job count: How many jobs the company has open worldwide; `count_at_least` is true when LinkedIn shows only a floor, such as 1,000+. $0.0003.\n- `ads` Ads: The company's ads in the LinkedIn Ad Library. $0.103573 per 1,000 distinct ads. With no count it reads 20 ads (about 30 s); a call answers up to 216 (about 263 s) and runs a larger count as a job.\n- `people` People: People who work at the company, with no LinkedIn login. The first page is the people the company page names, and later pages come from web search, so `match` says how sure each row is and `total` is LinkedIn's stated count, not the rows returned. $0.448748 per 1,000 distinct people. With no count it reads 20 people (about 176 s); a call answers up to 90 (about 263 s) and runs a larger count as a job.",
+						"description": "The parts to read, as a comma list, each written `<part>[:<setting>][:raw][@<cached>]`. Default `account,posts`.\n- `account` Company details: Name, about, industry, headquarters, website, followers, size, type and specialties. $0.0003. Default.\n- `posts` Posts and stats: Every post the public page shows, newest first, with posting cadence, engagement and format figures. $0.0003. Default.\n- `jobs` Open jobs: The jobs the company has open, newest search first. $0.016359 per 1,000 distinct jobs. With no count it reads 20 jobs (about 15 s); a call answers up to 390 (about 287 s) and runs a larger count as a job.\n- `job_count` Open job count: How many jobs the company has open worldwide; `count_at_least` is true when LinkedIn shows only a floor, such as 1,000+. $0.0003.\n- `ads` Ads: The company's ads in the LinkedIn Ad Library. $0.103573 per 1,000 distinct ads. With no count it reads 20 ads (about 30 s); a call answers up to 216 (about 263 s) and runs a larger count as a job.\n- `people` People: People who work at the company, with no LinkedIn login. The first page is the people the company page names, and later pages come from web search, so `match` says how sure each row is and `total` is LinkedIn's stated count, not the rows returned. $0.448748 per 1,000 distinct people. With no count it reads 30 people (about 88 s); a call answers up to 90 (about 263 s) and runs a larger count as a job.",
 						"schema": {
 							"type": "string",
 							"default": "account,posts"
@@ -3477,21 +4317,7 @@
 														"items": {
 															"type": "array",
 															"items": {
-																"allOf": [
-																	{
-																		"$ref": "#/components/schemas/LinkedInListedJobPosting"
-																	},
-																	{
-																		"type": "object",
-																		"required": ["key"],
-																		"properties": {
-																			"key": {
-																				"type": "string",
-																				"description": "The string that names this item, such as `id:7716425628882357517`. Two items with one `key`, in this answer or another, are one item."
-																			}
-																		}
-																	}
-																]
+																"$ref": "#/components/schemas/LinkedInListedJobPosting"
 															},
 															"description": "`LinkedInListedJobPosting` of every page walked, in page order, each once."
 														},
@@ -3530,21 +4356,7 @@
 														"items": {
 															"type": "array",
 															"items": {
-																"allOf": [
-																	{
-																		"$ref": "#/components/schemas/LinkedInAdLibraryAd"
-																	},
-																	{
-																		"type": "object",
-																		"required": ["key"],
-																		"properties": {
-																			"key": {
-																				"type": "string",
-																				"description": "The string that names this item, such as `id:7716425628882357517`. Two items with one `key`, in this answer or another, are one item."
-																			}
-																		}
-																	}
-																]
+																"$ref": "#/components/schemas/LinkedInAdLibraryAd"
 															},
 															"description": "`LinkedInAdLibraryAd` of every page walked, in page order, each once."
 														},
@@ -3578,21 +4390,7 @@
 														"items": {
 															"type": "array",
 															"items": {
-																"allOf": [
-																	{
-																		"$ref": "#/components/schemas/LinkedInCompanyPerson"
-																	},
-																	{
-																		"type": "object",
-																		"required": ["key"],
-																		"properties": {
-																			"key": {
-																				"type": "string",
-																				"description": "The string that names this item, such as `id:7716425628882357517`. Two items with one `key`, in this answer or another, are one item."
-																			}
-																		}
-																	}
-																]
+																"$ref": "#/components/schemas/LinkedInCompanyPerson"
 															},
 															"description": "`LinkedInCompanyPerson` of every page walked, in page order, each once."
 														},
@@ -3732,7 +4530,7 @@
 				"x-link-patterns": {
 					"input": "url",
 					"patterns": [
-						"(?:^(https?://)?(?:[\\w-]+\\.)*linkedin\\.com/posts/[^?#]*activity-\\d+.*$)|(?:^(https?://)?(?:[\\w-]+\\.)*linkedin\\.com/feed/update/urn:li:activity:\\d+.*$)"
+						"(?:^(https?://)?(?:[\\w-]+\\.)*linkedin\\.com/posts/[^?#]*activity-(?:\\d+).*$)|(?:^(https?://)?(?:[\\w-]+\\.)*linkedin\\.com/feed/update/urn:li:activity:(?:\\d+).*$)"
 					],
 					"priority": 5
 				},
@@ -3931,7 +4729,7 @@
 				"x-link-patterns": {
 					"input": "id",
 					"patterns": [
-						"(?:^(https?://)?(?:[\\w-]+\\.)*linkedin\\.com/jobs/view/(?:[^/?#]+-)?\\d+(?:[/?#].*)?$)|(?:^(https?://)?(?:[\\w-]+\\.)*linkedin\\.com/jobs/[^#]*[?&]currentJobId=\\d+(?:[&#].*)?$)"
+						"(?:^(https?://)?(?:[\\w-]+\\.)*linkedin\\.com/jobs/view/(?:[^/?#]+-)?(?:\\d+)(?:[/?#].*)?$)|(?:^(https?://)?(?:[\\w-]+\\.)*linkedin\\.com/jobs/[^#]*[?&]currentJobId=(?:\\d+)(?:[&#].*)?$)"
 					],
 					"priority": 5
 				},
@@ -4365,7 +5163,7 @@
 						"name": "note_id",
 						"in": "query",
 						"required": false,
-						"description": "A note id or `https://www.xiaohongshu.com/explore/<id>` link from a recent explore answer, on rednote.com too. Xiaohongshu serves a note only with the token its explore feed gave out, so another note answers 400 and costs nothing.",
+						"description": "A note id or `https://www.xiaohongshu.com/explore/<id>` link, on rednote.com too.",
 						"schema": {
 							"type": "string"
 						},
@@ -4475,21 +5273,7 @@
 														"items": {
 															"type": "array",
 															"items": {
-																"allOf": [
-																	{
-																		"$ref": "#/components/schemas/XiaohongshuComment"
-																	},
-																	{
-																		"type": "object",
-																		"required": ["key"],
-																		"properties": {
-																			"key": {
-																				"type": "string",
-																				"description": "The string that names this item, such as `id:7716425628882357517`. Two items with one `key`, in this answer or another, are one item."
-																			}
-																		}
-																	}
-																]
+																"$ref": "#/components/schemas/XiaohongshuComment"
 															},
 															"description": "`XiaohongshuComment` of every page walked, in page order, each once."
 														},
@@ -4681,7 +5465,7 @@
 												"error": {
 													"type": "string",
 													"nullable": true,
-													"description": "Null unless failed. A failed target carries its own code; incomplete_result appears only when it has none and pages of the result are missing. profile_not_found, post_not_found, upstream_not_found or not_found: the target does not exist or is not visible; a web page that answered 404 or 410 reads not_found, as a sync call answers it. account_unavailable: the account exists, but the platform does not show it to the public (private, restricted, or hidden by Instagram), the same code a sync call answers; results answer 403. Retrying will not change the result until the account changes. not_cached: cached=cache_only found no saved read. incomplete_result: pages of the result are missing; results answer 502. target_tls_failed, target_refused, target_unreachable or target_unavailable: the target site of a web job failed the read, the same code a sync call answers; results answer 424. post_gated: Instagram shows the post only to signed-in readers, and none of our readers could open it, the same code a sync call answers; results answer 424. scrape_blocked: the platform blocked the read, the same code a sync call answers; retry later with a new job. capacity_exhausted: no logged-in reader was free, and source_paused: the source is paused, the same codes a sync call answers; results answer 503; retry later with a new job. temporarily_unavailable: the target could not be read for now (a spent wait or a failed proxy transport); results answer 503; retry later with a new job. result_item_too_large: one result unit exceeds the delivery budget. result_snapshot_missing or result_snapshot_corrupt: the crawler could not serve the retained result of a paid job, and its charge is refunded; if the crawler serves it again, a later results read returns it and charges the job again. crawler_submit_400, crawler_submit_404 or crawler_submit_422: the crawl service refused the job request. crawler_job_failed: any other failure; the same job is not expected to succeed if resubmitted. cancelled: the job was cancelled with POST /v1/jobs/{job_id}/cancel. A job cancelled or failed while it ran bills the distinct items results_url answered while it ran, and nothing more. To keep its items, read results_url with partial reads before you cancel; once it stops, results_url answers its error. result_snapshot_missing and result_snapshot_corrupt follow a charge, and that charge is refunded."
+													"description": "Null unless failed. A failed target carries its own code; incomplete_result appears only when it has none and pages of the result are missing. profile_not_found, post_not_found, upstream_not_found or not_found: the target does not exist or is not visible; a web page that answered 404 or 410 reads not_found, as a sync call answers it. account_unavailable: the account exists, but the platform does not show it to the public (private, restricted, or hidden by Instagram), the same code a sync call answers; results answer 403. Retrying will not change the result until the account changes. not_cached: cached=cache_only found no saved read. incomplete_result: pages of the result are missing; results answer 502. target_tls_failed, target_refused, target_unreachable or target_unavailable: the target site of a web job failed the read, the same code a sync call answers; results answer 424. post_gated: Instagram shows the post only to signed-in readers, and none of our readers could open it, the same code a sync call answers; results answer 424. note_not_in_feed: Xiaohongshu opens a note only after an Explore feed answer listed it, so take the note from a recent Explore feed answer, the same code a sync call answers; results answer 400. scrape_blocked: the platform blocked the read, the same code a sync call answers; retry later with a new job. capacity_exhausted: no logged-in reader was free, and source_paused: the source is paused, the same codes a sync call answers; results answer 503; retry later with a new job. temporarily_unavailable: the target could not be read for now (a spent wait or a failed proxy transport); results answer 503; retry later with a new job. result_item_too_large: one result unit exceeds the delivery budget. result_snapshot_missing or result_snapshot_corrupt: the crawler could not serve the retained result of a paid job, and its charge is refunded; if the crawler serves it again, a later results read returns it and charges the job again. crawler_submit_400, crawler_submit_404 or crawler_submit_422: the crawl service refused the job request. crawler_job_failed: any other failure; the same job is not expected to succeed if resubmitted. cancelled: the job was cancelled with POST /v1/jobs/{job_id}/cancel. A job cancelled or failed while it ran bills the distinct items results_url answered while it ran, and nothing more. To keep its items, read results_url with partial reads before you cancel; once it stops, results_url answers its error. result_snapshot_missing and result_snapshot_corrupt follow a charge, and that charge is refunded."
 												},
 												"retry_at": {
 													"type": "string",
@@ -4988,7 +5772,7 @@
 												"error": {
 													"type": "string",
 													"nullable": true,
-													"description": "Null unless failed. A failed target carries its own code; incomplete_result appears only when it has none and pages of the result are missing. profile_not_found, post_not_found, upstream_not_found or not_found: the target does not exist or is not visible; a web page that answered 404 or 410 reads not_found, as a sync call answers it. account_unavailable: the account exists, but the platform does not show it to the public (private, restricted, or hidden by Instagram), the same code a sync call answers; results answer 403. Retrying will not change the result until the account changes. not_cached: cached=cache_only found no saved read. incomplete_result: pages of the result are missing; results answer 502. target_tls_failed, target_refused, target_unreachable or target_unavailable: the target site of a web job failed the read, the same code a sync call answers; results answer 424. post_gated: Instagram shows the post only to signed-in readers, and none of our readers could open it, the same code a sync call answers; results answer 424. scrape_blocked: the platform blocked the read, the same code a sync call answers; retry later with a new job. capacity_exhausted: no logged-in reader was free, and source_paused: the source is paused, the same codes a sync call answers; results answer 503; retry later with a new job. temporarily_unavailable: the target could not be read for now (a spent wait or a failed proxy transport); results answer 503; retry later with a new job. result_item_too_large: one result unit exceeds the delivery budget. result_snapshot_missing or result_snapshot_corrupt: the crawler could not serve the retained result of a paid job, and its charge is refunded; if the crawler serves it again, a later results read returns it and charges the job again. crawler_submit_400, crawler_submit_404 or crawler_submit_422: the crawl service refused the job request. crawler_job_failed: any other failure; the same job is not expected to succeed if resubmitted. cancelled: the job was cancelled with POST /v1/jobs/{job_id}/cancel. A job cancelled or failed while it ran bills the distinct items results_url answered while it ran, and nothing more. To keep its items, read results_url with partial reads before you cancel; once it stops, results_url answers its error. result_snapshot_missing and result_snapshot_corrupt follow a charge, and that charge is refunded."
+													"description": "Null unless failed. A failed target carries its own code; incomplete_result appears only when it has none and pages of the result are missing. profile_not_found, post_not_found, upstream_not_found or not_found: the target does not exist or is not visible; a web page that answered 404 or 410 reads not_found, as a sync call answers it. account_unavailable: the account exists, but the platform does not show it to the public (private, restricted, or hidden by Instagram), the same code a sync call answers; results answer 403. Retrying will not change the result until the account changes. not_cached: cached=cache_only found no saved read. incomplete_result: pages of the result are missing; results answer 502. target_tls_failed, target_refused, target_unreachable or target_unavailable: the target site of a web job failed the read, the same code a sync call answers; results answer 424. post_gated: Instagram shows the post only to signed-in readers, and none of our readers could open it, the same code a sync call answers; results answer 424. note_not_in_feed: Xiaohongshu opens a note only after an Explore feed answer listed it, so take the note from a recent Explore feed answer, the same code a sync call answers; results answer 400. scrape_blocked: the platform blocked the read, the same code a sync call answers; retry later with a new job. capacity_exhausted: no logged-in reader was free, and source_paused: the source is paused, the same codes a sync call answers; results answer 503; retry later with a new job. temporarily_unavailable: the target could not be read for now (a spent wait or a failed proxy transport); results answer 503; retry later with a new job. result_item_too_large: one result unit exceeds the delivery budget. result_snapshot_missing or result_snapshot_corrupt: the crawler could not serve the retained result of a paid job, and its charge is refunded; if the crawler serves it again, a later results read returns it and charges the job again. crawler_submit_400, crawler_submit_404 or crawler_submit_422: the crawl service refused the job request. crawler_job_failed: any other failure; the same job is not expected to succeed if resubmitted. cancelled: the job was cancelled with POST /v1/jobs/{job_id}/cancel. A job cancelled or failed while it ran bills the distinct items results_url answered while it ran, and nothing more. To keep its items, read results_url with partial reads before you cancel; once it stops, results_url answers its error. result_snapshot_missing and result_snapshot_corrupt follow a charge, and that charge is refunded."
 												},
 												"retry_at": {
 													"type": "string",
@@ -5098,7 +5882,7 @@
 						}
 					},
 					"400": {
-						"description": "Invalid cursor or query parameters. invalid_request: the crawler refused the job's body before any read, so the job read and billed nothing."
+						"description": "Invalid cursor or query parameters. invalid_request: the crawler refused the job's body before any read, so the job read and billed nothing. note_not_in_feed: no Explore feed answer listed the Xiaohongshu note, so the job read and billed nothing."
 					},
 					"401": {
 						"description": "Invalid or revoked API key."
@@ -5271,7 +6055,7 @@
 			},
 			"ContactFindResult": {
 				"type": "object",
-				"description": "One subject's contacts. `outcome` is `found` (with `best_email`), `none_found`, or `unknown_subject` (with `reason` and `run` only). A `company` result names the domain and matched people. Every address, including those in nested fields, needs positive verification for that exact address. Each entry in `emails` has `grade` set to `valid` and `smtp` set to `deliverable`, and so does each candidate except on a domain whose mail server accepts any address (`mail.catch_all` true), where a candidate has `grade` `catch_all`. A `company_unsure` result includes only `company`, `others` and `run` beside the outcome.",
+				"description": "One subject's contacts. `outcome` is `found` (with `best_email`), `none_found`, or `unknown_subject` (with `reason` and `run` only). A `company` result names the domain and matched people. Every address, including those in nested fields, is one the domain’s mail server accepted. Each entry in `emails` and each candidate has `grade` set to `valid` and `smtp` set to `deliverable`, and `mail.catch_all` is false whenever the result holds one. A `company_unsure` result includes only `company`, `others` and `run` beside the outcome.",
 				"properties": {
 					"outcome": {
 						"type": "string",
@@ -5285,7 +6069,7 @@
 					},
 					"best_email": {
 						"type": "string",
-						"description": "The first active contactable address. For a company asked about people or a role, this is the requested person's verified address, from `emails` or `candidates`, and the eligible inbox on the company site only when no requested person has one. For a company alone it is that inbox. A verified candidate can still incur a charge when `best_email` is null.",
+						"description": "The first active contactable address. For a company asked about people or a role, this is the requested person's verified address, from `emails` or `candidates`, and the eligible inbox on the company site only when no requested person has one. For a company alone it is that inbox. A `valid` candidate still bills when `best_email` is null.",
 						"nullable": true
 					},
 					"subject": {
@@ -5350,7 +6134,7 @@
 					},
 					"emails": {
 						"type": "array",
-						"description": "Addresses in rank order. Company and person results include only addresses with positive verification for the exact mailbox.",
+						"description": "Addresses in rank order. A company result, with or without `people`, holds only addresses its domain’s mail server accepted on a domain that refuses made-up ones.",
 						"items": {
 							"type": "object",
 							"description": "One address.",
@@ -5513,7 +6297,7 @@
 								},
 								"grade": {
 									"type": "string",
-									"description": "Company answers: `valid` means the finder has positive verification for this exact address on a domain that does not accept all mail.",
+									"description": "Company answers: `valid` means the domain’s mail server accepted this exact address and refuses made-up ones.",
 									"enum": ["valid"]
 								},
 								"found": {
@@ -5523,7 +6307,7 @@
 								},
 								"smtp": {
 									"type": "string",
-									"description": "Company answers: positive mailbox verification for this exact address.",
+									"description": "Company answers: `deliverable` means the mail server accepted this exact address.",
 									"enum": ["deliverable"]
 								},
 								"basis": {
@@ -6131,6 +6915,12 @@
 											"type": "string",
 											"description": "Why it was left out.",
 											"enum": ["budget", "not_needed", "blocked", "paused", "level"]
+										},
+										"place": {
+											"type": "string",
+											"description": "Where the step would have looked: their profile, their other social accounts, the links in their bio, their own website or websites the finder guessed. Null for a step of no place.",
+											"enum": ["profile", "other_accounts", "bio_links", "own_site", "guessed_sites", null],
+											"nullable": true
 										}
 									}
 								}
@@ -6229,7 +7019,7 @@
 							},
 							"catch_all": {
 								"type": "boolean",
-								"description": "False for every company result with a verified address. Null means the status is unknown.",
+								"description": "False for every company result that holds an address. True means the server accepts any address, so no check can prove one and the result holds none. Null means the status is unknown.",
 								"nullable": true
 							}
 						}
@@ -6304,7 +7094,7 @@
 					},
 					"candidates": {
 						"type": "array",
-						"description": "Company answers: candidates for the requested people, best first. The finder checks the exact address with the domain’s mail server before returning it. On a domain whose server accepts any address (`mail.catch_all` true), no check can tell, so each person gets one likely address graded `catch_all`, which costs nothing. The first verified one is `best_email` when no requested person has a printed address in `emails`.",
+						"description": "Company answers: candidates for the requested people, best first. The finder checks the exact address with the domain’s mail server and returns it only when the server accepted it. On a domain whose server accepts any address (`mail.catch_all` true), no check can tell, so the list is empty. The first one is `best_email` when no requested person has a printed address in `emails`.",
 						"items": {
 							"type": "object",
 							"description": "One candidate.",
@@ -6327,8 +7117,8 @@
 								},
 								"grade": {
 									"type": "string",
-									"description": "`valid` means the mail server accepted this exact address and refuses made-up ones. `catch_all` means the server accepts any address, so the address is likely but not proven.",
-									"enum": ["valid", "catch_all"]
+									"description": "`valid` means the mail server accepted this exact address and refuses made-up ones.",
+									"enum": ["valid"]
 								},
 								"confidence": {
 									"type": "number",
@@ -6399,13 +7189,13 @@
 								},
 								"smtp": {
 									"type": "string",
-									"description": "`deliverable` when the mail server accepted this exact address, `risky` when it accepts any address.",
-									"enum": ["deliverable", "risky"]
+									"description": "`deliverable` means the mail server accepted this exact address.",
+									"enum": ["deliverable"]
 								},
 								"basis": {
 									"type": "string",
-									"description": "`checked` means the mail server accepted the address. `guessed` means the server accepts any address, so the check proves nothing.",
-									"enum": ["checked", "guessed"]
+									"description": "`checked` means the mail server accepted the address.",
+									"enum": ["checked"]
 								},
 								"pattern_source": {
 									"type": "string",
@@ -8458,7 +9248,7 @@
 			},
 			"LinkedInCompanyPagePost": {
 				"additionalProperties": false,
-				"description": "A post as a company page shows it: its text, date, reactions and picture, posted by that\ncompany. Its own page (`LinkedInPost`) also names the author, the video and the comments.",
+				"description": "A post as a company page shows it: one the company posted or one it reposted, with its\ntext, date, reactions and picture. Its own page (`LinkedInPost`) also names the video and the\ncomments.",
 				"properties": {
 					"id": {
 						"type": "string"
@@ -8470,6 +9260,18 @@
 						"type": "string",
 						"nullable": true
 					},
+					"shown_as": {
+						"enum": ["post", "repost"],
+						"type": "string"
+					},
+					"author": {
+						"allOf": [
+							{
+								"$ref": "#/components/schemas/LinkedInCompanyPagePostAuthor"
+							}
+						],
+						"nullable": true
+					},
 					"text": {
 						"type": "string",
 						"nullable": true
@@ -8478,8 +9280,12 @@
 						"type": "string",
 						"nullable": true
 					},
+					"reposted_at": {
+						"type": "string",
+						"nullable": true
+					},
 					"format": {
-						"enum": ["text", "image"],
+						"enum": ["text", "image", "video", "article"],
 						"type": "string"
 					},
 					"reactions": {
@@ -8505,14 +9311,39 @@
 					"id",
 					"urn",
 					"url",
+					"shown_as",
+					"author",
 					"text",
 					"posted_at",
+					"reposted_at",
 					"format",
 					"reactions",
 					"comments",
 					"hashtags",
 					"image_url"
 				],
+				"type": "object"
+			},
+			"LinkedInCompanyPagePostAuthor": {
+				"additionalProperties": false,
+				"description": "Who posted a post a company page shows, as its card names them.",
+				"properties": {
+					"kind": {
+						"enum": ["member", "company", "showcase", "school"],
+						"type": "string"
+					},
+					"handle": {
+						"type": "string"
+					},
+					"url": {
+						"type": "string"
+					},
+					"name": {
+						"type": "string",
+						"nullable": true
+					}
+				},
+				"required": ["kind", "handle", "url", "name"],
 				"type": "object"
 			},
 			"LinkedInCompanyPerson": {
@@ -9035,7 +9866,7 @@
 			},
 			"LinkedInPostingStats": {
 				"additionalProperties": false,
-				"description": "Figures over the posts the company page shows.",
+				"description": "Figures over the posts the company page shows. LinkedIn shows a logged-out visitor the\npage's newest updates, about 10, and no further page, so the figures cover those.",
 				"properties": {
 					"engagement_rate_mean": {
 						"type": "number",
@@ -9062,6 +9893,14 @@
 					"posts_read": {
 						"type": "integer"
 					},
+					"own_posts": {
+						"type": "integer",
+						"nullable": true
+					},
+					"reposts": {
+						"type": "integer",
+						"nullable": true
+					},
 					"oldest_posted_at": {
 						"type": "string",
 						"nullable": true
@@ -9071,7 +9910,7 @@
 						"nullable": true
 					},
 					"status": {
-						"enum": ["partial", "no_data"],
+						"enum": ["complete", "partial", "no_data"],
 						"type": "string"
 					}
 				},
@@ -9081,6 +9920,8 @@
 					"top_post",
 					"formats",
 					"posts_read",
+					"own_posts",
+					"reposts",
 					"oldest_posted_at",
 					"newest_posted_at",
 					"status"
@@ -9625,6 +10466,7 @@
 						"nullable": true
 					},
 					"avatar_url": {
+						"description": "The commenter's picture. A stored comment answers our copy of the picture of the commenter's account when the store holds that account, and null otherwise.",
 						"type": "string",
 						"nullable": true
 					},
@@ -10403,7 +11245,7 @@
 								},
 								"stopped": {
 									"type": "string",
-									"enum": ["count", "end", "since", "size", "blocked", "time", "private", "not_cached"],
+									"enum": ["count", "end", "since", "size", "blocked", "time", "private", "not_cached", "limit"],
 									"description": "Why a part stopped. On a list part, `count` read the count, `end` the list ended, `since` reached the part’s `<part>_since` date, `size` one more read would pass the 3 MB an answer holds, `blocked` the platform refused a later page, `time` the call’s wait ran out, `private` the account hides this list, so it answers no items and costs nothing, and `not_cached` a `cached=cache_only` read ran out of saved pages. After any of these but `count`, `end`, `since` and `private`, send `next_cursor` as `cursor` to read on; after `not_cached`, call without `cached=cache_only` to read it live. A part of any kind whose data is null with `time` was not reached before the call’s wait ran out; it costs nothing, so call again for it."
 								},
 								"job": {
@@ -10572,7 +11414,7 @@
 			},
 			"XiaohongshuCreator": {
 				"additionalProperties": false,
-				"description": "A creator (博主), read from their page or from our store.",
+				"description": "A creator (博主), read from their page or from our store. A logged-out reader sees a\nfollower or following count of 10 or more only as a floor, such as 1万+ answered as 10000, and\nfloor_counts names each count that is one, so the real count is at least that number.",
 				"properties": {
 					"user_id": {
 						"type": "string"
@@ -10642,6 +11484,13 @@
 						},
 						"type": "array"
 					},
+					"floor_counts": {
+						"items": {
+							"enum": ["followers", "following"],
+							"type": "string"
+						},
+						"type": "array"
+					},
 					"likes_received": {
 						"type": "integer",
 						"nullable": true
@@ -10693,6 +11542,7 @@
 					"followers",
 					"following",
 					"rounded_counts",
+					"floor_counts",
 					"likes_received",
 					"collects_received",
 					"notes_posted",
@@ -11625,6 +12475,13 @@
 					"segments_complete": {
 						"type": "boolean",
 						"nullable": true
+					},
+					"captions": {
+						"items": {
+							"$ref": "#/components/schemas/YouTubeCaptionTrack"
+						},
+						"type": "array",
+						"nullable": true
 					}
 				},
 				"required": [
@@ -11635,7 +12492,8 @@
 					"text",
 					"word_count",
 					"segments",
-					"segments_complete"
+					"segments_complete",
+					"captions"
 				],
 				"type": "object"
 			}
@@ -12504,8 +13362,7 @@
 			"useCase": "Explore a keyword's top posts and related terms",
 			"cost": "$0.0003",
 			"example": {
-				"keyword": "holafly",
-				"related_keywords_count": "100"
+				"keyword": "holafly"
 			}
 		},
 		{
@@ -12864,7 +13721,7 @@
 			"useCase": "List every video in a playlist",
 			"cost": "$0.004615/1000 results",
 			"example": {
-				"playlist_id": "https://www.youtube.com/playlist?list=PLFgquLnL59alCl_2TQvOiD5Vgm1hCaGSI",
+				"playlist_id": "https://www.youtube.com/playlist?list=PLgFB2ok4-MVtSgeoQy40zT4NpOZawA12m",
 				"max_pages": "1"
 			}
 		},
@@ -12877,7 +13734,6 @@
 			"cost": "$0.008641/1000 results, $0.0005/item with include_extras or paid_only",
 			"example": {
 				"keyword": "skincare routine",
-				"region": "US",
 				"max_pages": "1"
 			}
 		},
@@ -12901,8 +13757,7 @@
 			"useCase": "See what people search for on a topic",
 			"cost": "$0.0001",
 			"example": {
-				"keyword": "skincare",
-				"region": "US"
+				"keyword": "skincare"
 			}
 		},
 		{
@@ -13383,7 +14238,7 @@
 			"useCase": "Check a creator's reach before you reach out",
 			"cost": "$0.0001",
 			"example": {
-				"sec_uid": "https://www.douyin.com/user/MS4wLjABAAAAsO7ytzQSxOjL9tqK5sqrA7E8-VjwYj_2TbObDS_ZOb4"
+				"url": "https://www.douyin.com/user/MS4wLjABAAAAsO7ytzQSxOjL9tqK5sqrA7E8-VjwYj_2TbObDS_ZOb4"
 			}
 		},
 		{
@@ -13394,7 +14249,7 @@
 			"useCase": "See what a creator posted lately",
 			"cost": "$0.527434/1000 posts",
 			"example": {
-				"sec_uid": "https://www.douyin.com/user/MS4wLjABAAAAsO7ytzQSxOjL9tqK5sqrA7E8-VjwYj_2TbObDS_ZOb4",
+				"url": "https://www.douyin.com/user/MS4wLjABAAAAsO7ytzQSxOjL9tqK5sqrA7E8-VjwYj_2TbObDS_ZOb4",
 				"max_pages": "1"
 			}
 		},
@@ -13406,7 +14261,7 @@
 			"useCase": "Check how one video performed",
 			"cost": "$0.0001",
 			"example": {
-				"aweme_id": "https://www.douyin.com/video/7702403073758612776"
+				"url": "https://www.douyin.com/video/7702403073758612776"
 			}
 		},
 		{
@@ -13417,7 +14272,7 @@
 			"useCase": "See what viewers say and where they live",
 			"cost": "$0.018447/1000 comments",
 			"example": {
-				"aweme_id": "https://www.douyin.com/video/7702403073758612776",
+				"url": "https://www.douyin.com/video/7702403073758612776",
 				"max_pages": "1"
 			}
 		},
@@ -13429,7 +14284,7 @@
 			"useCase": "Find similar videos and the creators behind them",
 			"cost": "$0.0006",
 			"example": {
-				"aweme_id": "https://www.douyin.com/video/7702403073758612776"
+				"url": "https://www.douyin.com/video/7702403073758612776"
 			}
 		},
 		{
@@ -13753,7 +14608,7 @@
 			"useCase": "Vet a creator's selling track record",
 			"cost": "$0.0005",
 			"example": {
-				"url": "https://www.tiktok.com/@makeupd0ll"
+				"handle": "makeupd0ll"
 			}
 		},
 		{
@@ -13764,7 +14619,7 @@
 			"useCase": "Review the videos a creator sells with",
 			"cost": "$0.0005",
 			"example": {
-				"url": "https://www.tiktok.com/@makeupd0ll",
+				"handle": "makeupd0ll",
 				"sort": "plays",
 				"items": "10"
 			}
@@ -14022,7 +14877,7 @@
 			"useCase": "Get a creator's saved profile instantly and cheaply",
 			"cost": "$0.0005",
 			"example": {
-				"sec_uid": "https://www.douyin.com/user/MS4wLjABAAAAsO7ytzQSxOjL9tqK5sqrA7E8-VjwYj_2TbObDS_ZOb4"
+				"url": "https://www.douyin.com/user/MS4wLjABAAAAsO7ytzQSxOjL9tqK5sqrA7E8-VjwYj_2TbObDS_ZOb4"
 			}
 		},
 		{
@@ -14033,7 +14888,7 @@
 			"useCase": "Review a creator's past posts without waiting",
 			"cost": "$0.0005",
 			"example": {
-				"sec_uid": "https://www.douyin.com/user/MS4wLjABAAAAsO7ytzQSxOjL9tqK5sqrA7E8-VjwYj_2TbObDS_ZOb4"
+				"url": "https://www.douyin.com/user/MS4wLjABAAAAsO7ytzQSxOjL9tqK5sqrA7E8-VjwYj_2TbObDS_ZOb4"
 			}
 		},
 		{
@@ -14044,7 +14899,7 @@
 			"useCase": "Read saved comments on a video instantly",
 			"cost": "$0.0005",
 			"example": {
-				"aweme_id": "https://www.douyin.com/video/7626744113161170259"
+				"url": "https://www.douyin.com/video/7626744113161170259"
 			}
 		},
 		{
@@ -14189,7 +15044,6 @@
 			"cost": "$0.0021",
 			"example": {
 				"q": "best korean skincare creators instagram",
-				"country": "US",
 				"language": "en"
 			}
 		},

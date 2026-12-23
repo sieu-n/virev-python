@@ -105,7 +105,7 @@ answer = client.instagram.creator("romeestrijd", account=True, posts=20)
 
 print(answer.account.full_name, answer.account.followers_count)
 for post in answer.posts:
-    print(post.taken_at, post.likes, post.caption)
+    print(post.posted_at, post.likes, post.caption)
 print(answer.cost, answer.request_id)
 ```
 
@@ -145,7 +145,7 @@ Every answer is an object. Each part you asked for is an attribute, each nested 
 >>> answer
 InstagramCreatorResponse(
     account=InstagramProfile(id='144912935', username='romeestrijd', full_name='Romee Strijd', followers_count=7748655, following_count=2411, is_verified=True, is_private=False, …),
-    posts=Page(20 InstagramPostItems, has_more=True, next_cursor='eyJtYXhfaWQiOiJBUUhUUHllVTBoWW02VUp6d1ZoVzhFV1B…'),
+    posts=Page(20 InstagramPosts, has_more=True, next_cursor='eyJtYXhfaWQiOiJBUUhUUHllVTBoWW02VUp6d1ZoVzhFV1B…'),
     cost='$0.003834',
     request_id='req_d71ef1fafc08e9ad17afac74fa70aa8e',
 )
@@ -187,7 +187,7 @@ for follower in client.instagram.creator_items("nike", followers=500):
 import virev
 
 frame = client.instagram.creator("nike", posts=100).posts.to_pandas()
-frame[["taken_at", "likes", "comments", "caption"]]
+frame[["posted_at", "likes", "comments", "caption"]]
 
 frame = virev.to_pandas(client.tiktok.creator_items("nike", followers=200))
 ```
@@ -230,7 +230,7 @@ except NotFoundError:
 except InsufficientBalanceError:
     print("top up at https://api.virev.ai/dashboard")
 except VirevError as error:
-    print(error.status, error.code, error.message, error.request_id)
+    print(error.status, error.code, error.request_id)
 ```
 
 The client retries a 429, a 500, 502, 503 or 504, and a failed connection up to `max_retries` times (2 by default). It waits the `Retry-After` seconds when the answer has them, else 0.5 s, then 1 s, with some jitter. These answers are never billed, so a retry costs nothing. Pass `max_retries=0` to turn retries off.

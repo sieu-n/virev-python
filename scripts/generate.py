@@ -181,7 +181,7 @@ class Models:
         self.docs: dict[str, str] = {}
         self.renamed: dict[str, dict[str, str]] = {}
         self.by_shape: dict[str, str] = {}
-        # A list item's class, such as InstagramPostItem, by the class it extends; it adds the list's `key`.
+        # A list item's class by the class it extends, for a list whose items add fields to their model.
         self.bases: dict[str, str] = {}
 
     def ref(self, ref: str) -> tuple[str, str, str | None]:
@@ -255,8 +255,8 @@ class Models:
         return "Any", PLAIN, None
 
     def item(self, base: str, inline: list[dict]) -> str:
-        """The class of a list item: its base model with the fields the item adds, such as the list's `key`, so the
-        base model, which also types a single object, never promises them."""
+        """The class of a list item: its base model with the fields the item adds, so the base model, which also types
+        a single object, never promises them."""
         shape = json.dumps([base, strip(inline)], sort_keys=True)
         known = self.by_shape.get(shape)
         if known:

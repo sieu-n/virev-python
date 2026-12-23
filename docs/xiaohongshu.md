@@ -54,10 +54,10 @@ A list part takes a count, such as `comments:200`.
 answer = client.xiaohongshu.note("https://www.xiaohongshu.com/explore/6a75b1550000000025008644", note=True, comments=20)
 ```
 
-| Input                         | What it takes                                                                                                                                                                                                                          |
-| ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `note_id`, the first argument | A note id or `https://www.xiaohongshu.com/explore/<id>` link from a recent explore answer, on rednote.com too. Xiaohongshu serves a note only with the token its explore feed gave out, so another note answers 400 and costs nothing. |
-| `url`                         | A link instead of `note_id`, read the same way.                                                                                                                                                                                        |
+| Input                         | What it takes                                                                     |
+| ----------------------------- | --------------------------------------------------------------------------------- |
+| `note_id`, the first argument | A note id or `https://www.xiaohongshu.com/explore/<id>` link, on rednote.com too. |
+| `url`                         | A link instead of `note_id`, read the same way.                                   |
 
 With no part named, the call reads `note` and `comments`. Each part bills on its own, and a part that fails is not billed.
 

@@ -1,6 +1,7 @@
-"""Every model class the SDK publishes is a model of crawler-v3's own shape files, the ones api.virev.ai answers from
-(apps/api-portal/src/lib/crawler-shapes/*.json), and reads only JSON keys that model has. 0.3.0 typed /v2 answers as the
-/v1 models (Profile, Post), so most typed attributes read None on the network-shaped answers (#1128 p888).
+"""Every model class the SDK publishes is a model of crawler-v3's own shape files, the ones api.virev.ai answers
+from (apps/api-portal/src/lib/crawler-copies/shapes/*.json), and reads only JSON keys that model has. 0.3.0 typed
+/v2 answers as the /v1 models (Profile, Post), so most typed attributes read None on the network-shaped answers
+(#1128 p888).
 SDK_TYPES=<folder that holds virev/> runs the check on another build, such as the published 0.3.0 wheel unpacked. The
 public repo has no shape files, so it skips there."""
 
@@ -17,7 +18,7 @@ import pytest
 from generate import ANSWERS, SNAPSHOT
 
 ROOT = Path(__file__).resolve().parent.parent
-SHAPES = ROOT.parent.parent / "apps" / "api-portal" / "src" / "lib" / "crawler-shapes"
+SHAPES = ROOT.parent.parent / "apps" / "api-portal" / "src" / "lib" / "crawler-copies" / "shapes"
 # The answer's own envelope and the two parts that are not a network's object: the email finder and the AI profile.
 OWN_MODELS = (
     "ApiError",
@@ -28,15 +29,12 @@ OWN_MODELS = (
     "ContactFindResult",
     "EnrichmentResponseData",
 )
-# The key each list item carries beside its model's fields (crawler-v3 jobs/item_key.py).
-LIST_KEY = "key"
 # Each model class with the JSON keys its attributes read, from a fresh interpreter so SDK_TYPES can name another build.
 DUMP = """
 import json, sys
 from virev import _generated as g
 from virev._models import Answer, Model
-from virev._query import Subject
-models, pages = {}, {}
+models = {}
 for name, cls in vars(g).items():
     own = isinstance(cls, type) and cls.__module__ == g.__name__
     if own and issubclass(cls, Model) and not issubclass(cls, Answer):
@@ -45,11 +43,7 @@ for name, cls in vars(g).items():
             "keys": [field[0] for field in cls._fields.values()],
             "base": base.__name__ if base.__module__ == g.__name__ else None,
         }
-    if isinstance(cls, Subject):
-        for attr, (key, kind, item, paged) in cls.answer._parts.items():
-            if paged and item is not None:
-                pages[cls.path + " " + key] = item.__name__
-json.dump({"models": models, "pages": pages}, sys.stdout)
+json.dump(models, sys.stdout)
 """
 
 
@@ -76,27 +70,21 @@ def shape_models() -> dict[str, set[str]]:
 @pytest.mark.skipif(not SHAPES.is_dir(), reason="the shape files live in Virev's main repo")
 def test_the_published_models_are_shape_models_with_only_their_fields() -> None:
     shapes = shape_models()
-    built = sdk_models()
-    models = built["models"]
+    models = sdk_models()
     assert models
     wrong = []
     for name, model in sorted(models.items()):
         # An own model's nested objects are classes of their own, such as V2MetaPartsItem, and so are the job's.
         if name.startswith(("Job", *OWN_MODELS)):
             continue
-        # A list item's class extends its shape model with the list's key; a single object has no list to be keyed in.
-        shape, allowed = (model["base"], {LIST_KEY}) if model["base"] else (name, set())
+        # A list item's class extends its shape model and adds no field of its own.
+        shape = model["base"] or name
         if shape not in shapes:
             wrong.append(f"{name} is no model of the shape files")
             continue
         wrong += [
-            f"{name}.{key} is not a field of the shape model"
-            for key in model["keys"]
-            if key not in shapes[shape] | allowed
+            f"{name}.{key} is not a field of the shape model" for key in model["keys"] if key not in shapes[shape]
         ]
-    for part, item in sorted(built["pages"].items()):
-        if LIST_KEY not in models.get(item, {}).get("keys", []):
-            wrong.append(f"{part} lists {item}, which has no {LIST_KEY}")
     assert wrong == []
 
 

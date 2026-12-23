@@ -28,5 +28,5 @@ client = Virev()  # reads VIREV_API_KEY
 | `GET /v2/stored/douyin/post/comments` | Douyin stored comments | Read saved comments on a video instantly            | $0.50 per 1,000 calls        |
 
 ```python
-data = client.request("GET", "/v2/raw/douyin/user_profile", {"sec_uid": "https://www.douyin.com/user/MS4wLjABAAAAsO7ytzQSxOjL9tqK5sqrA7E8-VjwYj_2TbObDS_ZOb4"})
+data = client.request("GET", "/v2/raw/douyin/user_profile", {"url": "https://www.douyin.com/user/MS4wLjABAAAAsO7ytzQSxOjL9tqK5sqrA7E8-VjwYj_2TbObDS_ZOb4"})
 ```
